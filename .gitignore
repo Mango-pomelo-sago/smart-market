@@ -1,2 +1,5 @@
 .vercel
 .preview
+
+.vercel
+.env*
