@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鲜市 · 智慧菜场</title>
+  <meta name="description" content="智慧菜场运营驾驶舱：实时客流、品类销售、菜价涨跌、农残检测等演示图表。">
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/echarts.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="var(--s3)"></rect>
+          <path d="M8 18.5c0-6.5 4.2-10.5 11.5-10.5 0 7.2-4.2 11.5-10.2 11.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M8 20.5l6.2-6.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <span>鲜市 · 智慧菜场</span>
+      </div>
+      <div class="topbar-right">
+        <span class="clock" id="clock" aria-live="off"></span>
+        <button class="pill pill-btn" id="themeToggle" type="button" aria-label="切换深浅色模式">深色模式</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Smart Wet Market · 运营驾驶舱</p>
+        <h1>智慧菜场</h1>
+        <p class="lede">从清晨进货到傍晚收摊，用数据看一座菜市场的烟火气与秩序。</p>
+      </div>
+      <div class="hero-meta">
+        <span class="pill" id="livePill"><span class="dot" aria-hidden="true"></span><span id="liveText">实时模拟数据</span></span>
+        <span class="pill" id="updatedPill">刚刚更新</span>
+        <button class="pill pill-btn" id="pauseBtn" type="button" aria-pressed="false">暂停刷新</button>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="核心指标">
+      <article class="kpi kpi-hero">
+        <div>
+          <p class="kpi-label">今日累计客流</p>
+          <p class="kpi-value"><span id="kpiVisitors" data-value="8642">8,642</span><span class="kpi-unit">人次</span></p>
+          <p class="kpi-delta"><span class="delta up">▲ 12.4%</span><span class="delta-note">较昨日同时段</span></p>
+        </div>
+        <svg id="spark" viewBox="0 0 140 40" width="140" height="40" aria-hidden="true">
+          <polyline fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
+          <circle r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
+        </svg>
+      </article>
+
+      <article class="kpi">
+        <p class="kpi-label">今日交易额</p>
+        <p class="kpi-value"><span id="kpiRevenue" data-value="186400">¥186,400</span></p>
+        <p class="kpi-delta"><span class="delta up">▲ 8.1%</span><span class="delta-note">较昨日同时段</span></p>
+      </article>
+
+      <article class="kpi">
+        <p class="kpi-label">平均客单价</p>
+        <p class="kpi-value"><span id="kpiBasket" data-value="21.57">¥21.57</span></p>
+        <p class="kpi-delta"><span class="delta up">▲ 2.3%</span><span class="delta-note">较昨日</span></p>
+      </article>
+
+      <article class="kpi">
+        <p class="kpi-label">摊位在线率</p>
+        <p class="kpi-value"><span>96.4%</span></p>
+        <p class="kpi-delta"><span class="status-dot good" aria-hidden="true"></span><span class="delta-note">63 / 66 摊营业</span></p>
+      </article>
+
+      <article class="kpi">
+        <p class="kpi-label">食安抽检合格率</p>
+        <p class="kpi-value"><span>99.6%</span></p>
+        <p class="kpi-delta"><span class="status-dot good" aria-hidden="true"></span><span class="delta-note">128 批次已检 · 0 不合格</span></p>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="可视化图表">
+      <article class="card span-7" data-chart="flow">
+        <header class="card-head">
+          <div>
+            <h2>实时客流趋势</h2>
+            <p class="card-sub">今日与昨日同时段对比 · 人次 / 小时</p>
+          </div>
+          <button class="table-toggle" type="button" data-table-toggle="flow" aria-pressed="false">表格</button>
+        </header>
+        <div class="chart" id="chart-flow" role="img" aria-label="实时客流趋势折线图：今日与昨日同时段每小时客流"></div>
+        <div class="table-view" hidden></div>
+      </article>
+
+      <article class="card span-5" data-chart="categories">
+        <header class="card-head">
+          <div>
+            <h2>品类今日销售额</h2>
+            <p class="card-sub">按销售额排序 · 万元</p>
+          </div>
+          <button class="table-toggle" type="button" data-table-toggle="categories" aria-pressed="false">表格</button>
+        </header>
+        <div class="chart" id="chart-categories" role="img" aria-label="品类今日销售额条形图：蔬菜、水果、肉禽、水产、粮油、蛋奶"></div>
+        <div class="table-view" hidden></div>
+      </article>
+
+      <article class="card span-4" data-chart="structure">
+        <header class="card-head">
+          <div>
+            <h2>品类销售结构</h2>
+            <p class="card-sub">今日 · 占销售额比重</p>
+          </div>
+          <button class="table-toggle" type="button" data-table-toggle="structure" aria-pressed="false">表格</button>
+        </header>
+        <div class="chart" id="chart-structure" role="img" aria-label="品类销售结构条：蔬菜、水果、肉禽、水产、粮油、蛋奶占比"></div>
+        <ul class="structure-legend" id="structure-legend" aria-label="品类图例"></ul>
+        <div class="table-view" hidden></div>
+      </article>
+
+      <article class="card span-4" data-chart="hot">
+        <header class="card-head">
+          <div>
+            <h2>热销品种 · 动态排行</h2>
+            <p class="card-sub">今日销量 · kg · 每 2.5 秒重排</p>
+          </div>
+          <button class="table-toggle" type="button" data-table-toggle="hot" aria-pressed="false">表格</button>
+        </header>
+        <div class="chart" id="chart-hot" role="img" aria-label="热销品种动态排行条形图：西红柿、土豆、黄瓜等八种菜品销量"></div>
+        <div class="table-view" hidden></div>
+      </article>
+
+      <article class="card span-4" data-chart="prices">
+        <header class="card-head">
+          <div>
+            <h2>今日菜价涨跌</h2>
+            <p class="card-sub">较昨日结算均价 · %（红涨蓝跌）</p>
+          </div>
+          <button class="table-toggle" type="button" data-table-toggle="prices" aria-pressed="false">表格</button>
+        </header>
+        <div class="chart" id="chart-prices" role="img" aria-label="今日菜价涨跌双向条形图：黄瓜、西红柿上涨，白菜、鸡蛋下跌等"></div>
+        <div class="table-view" hidden></div>
+      </article>
+
+      <article class="card span-7" data-chart="heat">
+        <header class="card-head">
+          <div>
+            <h2>时段客流热力</h2>
+            <p class="card-sub">时段 × 品类 · 进店人次</p>
+          </div>
+          <button class="table-toggle" type="button" data-table-toggle="heat" aria-pressed="false">表格</button>
+        </header>
+        <div class="chart" id="chart-heat" role="img" aria-label="时段客流热力图：07:00 至 19:00 各品类进店人次"></div>
+        <div class="table-view" hidden></div>
+      </article>
+
+      <article class="card span-5" data-chart="inspect">
+        <header class="card-head">
+          <div>
+            <h2>农残检测合格率</h2>
+            <p class="card-sub">近 7 日 · 目标 99.5%</p>
+          </div>
+          <button class="table-toggle" type="button" data-table-toggle="inspect" aria-pressed="false">表格</button>
+        </header>
+        <div class="chart" id="chart-inspect" role="img" aria-label="近 7 日农残检测合格率折线图"></div>
+        <div class="table-view" hidden></div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <p><strong>数据说明</strong>　本页为「智慧菜场」概念演示，所有数字均由前端脚本模拟生成，每 3 秒自动刷新，不代表任何真实市场。</p>
+      <p>图表基于 Apache ECharts（Apache-2.0）绘制，配色经过色觉无障碍校验，支持深浅色模式、悬停提示、键盘聚焦与表格视图。</p>
+    </footer>
+  </main>
+</body>
+</html>
