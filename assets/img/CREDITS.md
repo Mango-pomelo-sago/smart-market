@@ -6,7 +6,25 @@
 | 本地文件 | 页面位置 | 摄影师 | 平台 | 原页面 | 授权 |
 |---|---|---|---|---|---|
 | `produce.jpg` | 封面全幅背景 | Hans | Unsplash | https://unsplash.com/photos/a-large-display-of-fruits-and-vegetables-at-a-market-GZoEfNZHJhY | Unsplash License（免费商用） |
-| `hero-market.jpg` | 引子 01 全幅背景 | Damon Lam (@dayday95) | Unsplash | https://unsplash.com/photos/people-in-the-market-8JKt9ljLjo4 | Unsplash License（免费商用） |
+| `hero-market.jpg` | 引子 01、尾声全幅背景 | Damon Lam (@dayday95) | Unsplash | https://unsplash.com/photos/people-in-the-market-8JKt9ljLjo4 | Unsplash License（免费商用） |
 | `stall.jpg` | 第一幕封面全幅背景 | K8 (@_k8_) | Unsplash | https://unsplash.com/photos/two-woman-standing-on-vegetable-market-section-m8teMH6yI48 | Unsplash License（免费商用） |
+| `scale.jpg` | 第二幕封面全幅背景 | mathieu gauzy (@gozstudio) | Unsplash | https://unsplash.com/photos/tomatoes-and-green-peppers-at-a-market-scale-k_Th-PpWQ48 | Unsplash License（免费商用） |
+| `vendor.jpg` | 第三幕封面全幅背景 | Alexandr Podvalny | Unsplash | https://unsplash.com/photos/vegetable-stand-WOxddhzhC1w | Unsplash License（免费商用） |
+| `home.jpg` | 第四幕封面全幅背景 | Anna Zagranichna (@zagranyasha) | Unsplash | https://unsplash.com/photos/a-wooden-table-topped-with-bags-filled-with-vegetables-bswh789RNDw | Unsplash License（免费商用） |
 
 许可说明：https://unsplash.com/license
+
+## 走访实拍照片（小组拍摄，已做局部打码与裁切）
+
+位于 `assets/img/real/`，仅用于对应走访内容，不替代其他市场的事实；涉及个人信息处已用实心色块遮挡。
+
+| 本地文件 | 原图 | 页面位置 | 处理 |
+|---|---|---|---|
+| `receipt.jpg` | 乌中_溯源小票.jpg | 第四幕 01 购物小票 | 裁去小票编号、收银员、摊位电话等抬头信息 |
+| `scan.jpg` | 乌中_溯源结果.jpg | 第四幕 01 扫码结果 | 裁取商品信息与追溯信息；供应商、联系人、地址已打码 |
+| `complaint.jpg` | 乌中_客诉本1.jpg | 第四幕 03 客诉本 | 裁取投诉内容与处理结果，裁去经办人署名 |
+| `service.jpg` | 乌中_左上角服务.jpg | 第二幕 04 秤上彩蛋 | 裁取双语服务提示区域，裁去下方摊位与人员信息 |
+| `price-paper.jpg` | 花木_手写价目1.jpg | 第一幕 03 纸质价目表 | 裁取价目板主体 |
+| `price-eink.jpg` | 花木_平价菜价目1.jpg | 第一幕 03 电子价目表 | 裁取电子价目屏主体 |
+| `scale-ai.jpg` | 花木_商户使用AI识别秤.jpg | 第二幕 02 识别流程旁 | 裁取操作屏与手部区域，避开人脸 |
+| `bigscreen.jpg` | 花木_入口大屏.jpg | 备用（入口大屏） | 裁取大屏中部图表，避开电话与商户姓名 |
