@@ -3,173 +3,574 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>鲜市 · 智慧菜场</title>
-  <meta name="description" content="智慧菜场运营驾驶舱：实时客流、品类销售、菜价涨跌、农残检测等演示图表。">
+  <title>上海菜场变「智慧」的第十年 · 数据新闻</title>
+  <meta name="description" content="一个价格，几种设备，几多实效？——上海菜场变「智慧」的第十年，滚动叙事数据新闻（引子 · 第一幕 找价）。">
   <link rel="stylesheet" href="styles.css">
-  <script src="vendor/echarts.min.js" defer></script>
+  <script>document.documentElement.classList.add('js');</script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <svg class="logo" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-          <rect width="28" height="28" rx="8" fill="var(--s3)"></rect>
-          <path d="M8 18.5c0-6.5 4.2-10.5 11.5-10.5 0 7.2-4.2 11.5-10.2 11.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"></path>
-          <path d="M8 20.5l6.2-6.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"></path>
-        </svg>
-        <span>鲜市 · 智慧菜场</span>
+
+<!-- 图形符号 -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-shop" viewBox="0 0 64 56">
+      <path d="M6 20 L12 6 H52 L58 20 Z" fill="#B85236" stroke="#293B2D" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="8" y="20" width="48" height="30" fill="#F4EEDD" stroke="#293B2D" stroke-width="3"/>
+      <rect x="14" y="28" width="14" height="16" fill="#B7C581" stroke="#293B2D" stroke-width="2.5"/>
+      <rect x="36" y="28" width="14" height="22" fill="#C7A34D" stroke="#293B2D" stroke-width="2.5"/>
+      <path d="M12 6 V20 M24 6 V20 M40 6 V20 M52 6 V20" stroke="#293B2D" stroke-width="2.5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+<a class="skip" href="#s-intro-1">跳到正文</a>
+
+<!-- 目录：只保留三个大章节 -->
+<nav class="rail" aria-label="章节导航">
+  <ol>
+    <li><a href="#s-cover" data-chapter="cover">封面</a></li>
+    <li><a href="#s-intro-1" data-chapter="intro">引子</a></li>
+    <li><a href="#s-act1" data-chapter="act1">第一幕</a></li>
+  </ol>
+</nav>
+
+<main>
+
+  <!-- ========== 01 封面：全幅照片背景 ========== -->
+  <section class="slide slide--photo slide--cover" id="s-cover" data-chapter="cover">
+    <figure class="slide__bg">
+      <img src="assets/img/produce.jpg" width="2000" height="3000" alt="菜摊上成排的番茄、胡萝卜、青菜与手写价签" fetchpriority="high" decoding="async">
+    </figure>
+    <div class="slide__scrim slide__scrim--cover" aria-hidden="true"></div>
+
+    <div class="cover__top">
+      <a class="brand" href="#s-cover"><span class="brand__mark">菜</span> 菜场观察</a>
+      <span class="cover__years">2016 <i>→</i> 2026</span>
+    </div>
+
+    <div class="cover__main">
+      <h1 class="cover__title" data-split-lines>
+        <span class="line">上海菜场</span>
+        <span class="line">变<em>「智慧」</em>的</span>
+        <span class="line">第十年</span>
+      </h1>
+      <p class="cover__sub">一个价格，几种设备，<strong>几多实效？</strong></p>
+    </div>
+
+    <div class="cover__art" aria-hidden="true">
+      <svg viewBox="0 0 560 520" fill="none">
+        <defs><pattern id="seedprint" width="13" height="17" patternUnits="userSpaceOnUse"><path d="M4 4l2 3-1 3-2-2z" fill="#293B2D" opacity=".16"/></pattern></defs>
+        <g class="veg veg--leaf"><path d="M260 357C199 341 124 293 125 225L156 201 137 166 177 139 180 99 223 109 250 73 280 101 318 83 335 130 374 142 358 185 384 216C365 295 320 327 260 357Z" fill="#7F9050"/><path d="M258 351L252 124M254 195L202 153M255 240L168 202M258 289L166 255M254 179L301 135M257 227L335 172M259 279L345 224" stroke="#D9DCAD" stroke-width="7"/><path d="M260 357C199 341 124 293 125 225L156 201 137 166 177 139 180 99 223 109 250 73 280 101 318 83 335 130 374 142 358 185 384 216C365 295 320 327 260 357Z" fill="url(#seedprint)"/></g>
+        <g class="veg veg--carrot"><path d="M344 240L390 245 416 279 395 316 287 440 267 452 270 423 305 276Z" fill="#C68842"/><path d="M354 245L350 182 369 152 380 175 369 235 400 185 425 176 424 201 385 251 435 220 453 230 430 248 394 265" fill="#435C37"/><path d="M315 299l31 18m-48 24l25 14m-39 22l18 9" stroke="#F4EEDD" stroke-width="6"/></g>
+        <g class="veg veg--tomato"><path d="M92 331C109 300 145 296 168 309 199 288 232 307 241 334 269 382 233 433 188 444 135 464 81 417 82 373Z" fill="#B85236"/><path d="M164 321l-39-16 35-5 5-32 14 31 35-4-25 21 19 22-35-12-22 17z" fill="#3D5739"/><path d="M113 352l-9 22 3 24m13 16l8 7" stroke="#EBD7B9" stroke-width="7"/></g>
+        <g class="veg veg--onion"><path d="M408 324C415 352 475 377 472 419 470 464 402 479 375 443 345 400 398 362 408 324Z" fill="#D2B9AA"/><path d="M408 343C412 378 454 405 450 427 445 456 391 459 382 429 374 401 406 378 408 343Zm0 28c-5 27-27 43-14 61 14 18 43 4 42-12-2-16-23-32-28-49Z" stroke="#F4EEDD" stroke-width="4"/></g>
+        <path d="M65 474H492" stroke="#293B2D" stroke-opacity=".25"/>
+      </svg>
+      <div class="seal">民生<br>观察</div>
+    </div>
+
+    <a class="scroll-cue" href="#s-intro-1"><span>向下滚动</span><i aria-hidden="true">↓</i></a>
+  </section>
+
+  <!-- ========== 02 引子 01：全幅照片 + 四件设备 ========== -->
+  <section class="slide slide--photo slide--intro1" id="s-intro-1" data-chapter="intro">
+    <figure class="slide__bg">
+      <img src="assets/img/hero-market.jpg" width="2400" height="1800" alt="俯拍菜市场入口：红色遮阳棚下人流穿行" loading="lazy" decoding="async">
+    </figure>
+    <div class="slide__scrim slide__scrim--intro" aria-hidden="true"></div>
+
+    <div class="intro1__head">
+      <p class="eyebrow eyebrow--light"><span class="tag">引子 / 01</span> 熟悉的菜市场</p>
+      <h2 class="intro1__title">买菜，似乎是一件几十年都没怎么变过的事。</h2>
+    </div>
+
+    <div class="intro1__sheet">
+      <p class="bubble">老板，这菜多少钱一斤？</p>
+      <ul class="devices" aria-label="智慧菜场里的四件设备">
+        <li>
+          <svg viewBox="0 0 420 360" aria-hidden="true">
+            <ellipse cx="210" cy="330" rx="150" ry="16" fill="#293B2D" opacity=".12"/>
+            <rect x="70" y="250" width="280" height="60" rx="10" fill="#F4EEDD" stroke="#293B2D" stroke-width="6"/>
+            <rect x="96" y="238" width="228" height="22" rx="6" fill="#B7C581" stroke="#293B2D" stroke-width="6"/>
+            <path d="M120 238 C120 180 200 180 210 238 Z" fill="#B85236" stroke="#293B2D" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M210 238 C200 170 290 170 300 238 Z" fill="#C7A34D" stroke="#293B2D" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M160 190 l-14 -26 M240 182 l10 -28" stroke="#293B2D" stroke-width="6" stroke-linecap="round"/>
+            <rect x="270" y="266" width="62" height="30" fill="#293B2D"/>
+            <path d="M280 282 h12 M298 282 h12 M316 282 h8" stroke="#B7C581" stroke-width="4"/>
+            <path d="M300 250 V150" stroke="#293B2D" stroke-width="8" stroke-linecap="round"/>
+            <rect x="252" y="76" width="96" height="64" rx="8" fill="#586447" stroke="#293B2D" stroke-width="6"/>
+            <circle cx="300" cy="108" r="14" fill="#F4EEDD" stroke="#293B2D" stroke-width="5"/>
+            <circle cx="300" cy="108" r="5" fill="#293B2D"/>
+          </svg>
+          <span>电子秤</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 420 360" aria-hidden="true">
+            <rect x="60" y="46" width="300" height="196" rx="6" fill="#293B2D"/>
+            <rect x="72" y="58" width="276" height="172" fill="#F4EEDD"/>
+            <rect x="84" y="70" width="150" height="12" fill="#293B2D"/>
+            <rect x="84" y="92" width="124" height="126" fill="#B7C581" opacity=".55"/>
+            <path d="M84 200 L112 168 L136 180 L164 130 L190 150 L208 116" fill="none" stroke="#B85236" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="222" y="92" width="114" height="20" fill="#B85236"/>
+            <rect x="222" y="120" width="114" height="12" fill="#293B2D" opacity=".75"/>
+            <rect x="222" y="142" width="86" height="12" fill="#293B2D" opacity=".45"/>
+            <rect x="222" y="164" width="100" height="12" fill="#293B2D" opacity=".65"/>
+            <rect x="222" y="186" width="70" height="12" fill="#293B2D" opacity=".4"/>
+            <path d="M180 242 V300 M240 242 V300" stroke="#293B2D" stroke-width="10"/>
+            <rect x="140" y="300" width="140" height="16" fill="#293B2D"/>
+            <circle cx="336" cy="228" r="22" fill="#586447" stroke="#293B2D" stroke-width="5"/>
+          </svg>
+          <span>市场数据大屏</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 420 360" aria-hidden="true">
+            <rect x="78" y="60" width="264" height="200" rx="8" fill="#293B2D"/>
+            <rect x="92" y="74" width="236" height="172" fill="#F4EEDD"/>
+            <rect x="92" y="74" width="236" height="44" fill="#C7A34D" stroke="#293B2D" stroke-width="4"/>
+            <path d="M112 104 h92" stroke="#293B2D" stroke-width="12" stroke-linecap="round"/>
+            <path d="M112 150 h92 M112 170 h92" stroke="#293B2D" stroke-width="14" stroke-linecap="round" opacity=".8"/>
+            <path d="M112 198 h150 M112 218 h120 M112 238 h70" stroke="#293B2D" stroke-width="6" stroke-linecap="round" opacity=".35"/>
+            <rect x="232" y="146" width="80" height="84" fill="#B7C581" stroke="#293B2D" stroke-width="5"/>
+            <path d="M252 188 l12 12 l24 -30" fill="none" stroke="#293B2D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M210 260 V310" stroke="#293B2D" stroke-width="10"/>
+            <rect x="150" y="310" width="120" height="14" fill="#293B2D"/>
+          </svg>
+          <span>电子价目表</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 420 360" aria-hidden="true">
+            <path d="M110 40 H310 V300 l-20 20 l-20 -20 l-20 20 l-20 -20 l-20 20 l-20 -20 l-20 20 l-20 -20 l-20 20 Z" fill="#F4EEDD" stroke="#293B2D" stroke-width="6" stroke-linejoin="round"/>
+            <rect x="136" y="64" width="148" height="10" fill="#293B2D"/>
+            <rect x="136" y="88" width="104" height="8" fill="#293B2D" opacity=".4"/>
+            <path d="M136 112 h148 M136 130 h148" stroke="#293B2D" stroke-width="3" stroke-dasharray="6 6" opacity=".5"/>
+            <rect x="136" y="150" width="92" height="76" fill="#293B2D"/>
+            <g fill="#F4EEDD">
+              <rect x="144" y="158" width="16" height="16"/><rect x="168" y="158" width="16" height="16"/><rect x="200" y="158" width="16" height="16"/>
+              <rect x="144" y="182" width="16" height="16"/><rect x="184" y="182" width="16" height="16"/>
+              <rect x="168" y="200" width="16" height="16"/><rect x="200" y="200" width="16" height="16"/>
+            </g>
+            <rect x="244" y="150" width="40" height="40" fill="#B85236" stroke="#293B2D" stroke-width="4"/>
+            <path d="M252 170 l8 8 l16 -18" fill="none" stroke="#293B2D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="136" y="246" width="120" height="9" fill="#293B2D" opacity=".55"/>
+            <rect x="136" y="264" width="84" height="9" fill="#293B2D" opacity=".3"/>
+            <circle cx="322" cy="66" r="24" fill="#B7C581" stroke="#293B2D" stroke-width="5"/>
+            <path d="M312 66 l7 7 l13 -14" fill="none" stroke="#293B2D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>溯源二维码</span>
+        </li>
+      </ul>
+      <p class="intro1__close">它们都是<strong>「智慧菜场」</strong>的一部分。</p>
+    </div>
+  </section>
+
+  <!-- ========== 03 引子 02：年度柱状图 ========== -->
+  <section class="slide slide--decade" id="s-intro-2" data-chapter="intro">
+    <div class="slide__inner">
+      <div class="slide__head">
+        <p class="eyebrow"><span class="tag">引子 / 02</span> 从试点到铺开</p>
+        <h2 class="h-xl">十年，上海菜场怎么变「智慧」？</h2>
+        <p class="lede">2016 年起推进社区智慧微菜场；2021 年后，数字化改造走进传统菜市场。</p>
       </div>
-      <div class="topbar-right">
-        <span class="clock" id="clock" aria-live="off"></span>
-        <button class="pill pill-btn" id="themeToggle" type="button" aria-label="切换深浅色模式">深色模式</button>
+
+      <div class="barchart" role="img" aria-label="2022 至 2026 年上海智慧菜场年度数量：20、25、98、93、51 家">
+        <div class="barchart__plot">
+          <div class="bar bar--node" data-reveal>
+            <div class="bar__note"><b>2016</b><span>初步探索</span><small>社区智慧微菜场兴起</small></div>
+            <div class="bar__stem"></div>
+            <div class="bar__year">2016</div>
+          </div>
+          <div class="bar bar--node" data-reveal>
+            <div class="bar__note"><b>2021</b><span>正式启动</span><small>智慧菜场建设试点</small></div>
+            <div class="bar__stem"></div>
+            <div class="bar__year">2021</div>
+          </div>
+          <div class="bar" style="--h:20.4%" data-reveal>
+            <div class="bar__val"><span data-count="20">20</span><small>家</small></div>
+            <div class="bar__fill"></div>
+            <div class="bar__year">2022</div>
+            <p class="bar__cap">全市开展创建，20 家示范性智慧菜场</p>
+          </div>
+          <div class="bar" style="--h:25.5%" data-reveal>
+            <div class="bar__val"><span data-count="25">25</span><small>家</small></div>
+            <div class="bar__fill"></div>
+            <div class="bar__year">2023</div>
+            <p class="bar__cap">纳入为民办实事项目，建成 25 家</p>
+          </div>
+          <div class="bar bar--hot" style="--h:100%" data-reveal>
+            <div class="bar__val"><span data-count="98">98</span><small>家</small></div>
+            <div class="bar__fill"></div>
+            <div class="bar__year">2024</div>
+            <p class="bar__cap">升级改造 98 家标准化菜市场</p>
+          </div>
+          <div class="bar" style="--h:94.9%" data-reveal>
+            <div class="bar__val"><span data-count="93">93</span><small>家</small></div>
+            <div class="bar__fill"></div>
+            <div class="bar__year">2025</div>
+            <p class="bar__cap">升级改造 93 家标准化菜市场</p>
+          </div>
+          <div class="bar bar--pending" style="--h:52%" data-reveal>
+            <div class="bar__val"><span data-count="51">51</span><small>家</small></div>
+            <div class="bar__fill"></div>
+            <div class="bar__year">2026</div>
+            <p class="bar__cap">新一批升级改造名单<strong>公示</strong></p>
+          </div>
+        </div>
+        <div class="barchart__axis" aria-hidden="true"><span>家</span></div>
+      </div>
+
+      <div class="slide__foot">
+        <p class="footnote">2022—2023 年统计示范性智慧菜场，2024 年起统计标准化菜市场升级改造项目。2026 年为公示数据，按当批名单统计、各年不累计。<span class="pending">各区逐年数据待补</span></p>
+        <p class="aside-note"><b>2026.10</b> 五部门发布《关于加强消费基础设施建设促进消费投资良性互动的指导意见》，提出推动城乡商品交易市场智慧化改造。</p>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Smart Wet Market · 运营驾驶舱</p>
-        <h1>智慧菜场</h1>
-        <p class="lede">从清晨进货到傍晚收摊，用数据看一座菜市场的烟火气与秩序。</p>
+  <!-- ========== 04 引子 03：66 条评价 ========== -->
+  <section class="slide slide--reviews" id="s-intro-3" data-chapter="intro">
+    <div class="slide__inner reviews">
+      <div class="reviews__visual" data-reveal>
+        <div class="dots" id="reviewDots" aria-hidden="true"></div>
+        <p class="dots__label"><b>66</b><span>条大众点评<br>消费者评价<small>一个点 = 一条评价</small></span></p>
       </div>
-      <div class="hero-meta">
-        <span class="pill" id="livePill"><span class="dot" aria-hidden="true"></span><span id="liveText">实时模拟数据</span></span>
-        <span class="pill" id="updatedPill">刚刚更新</span>
-        <button class="pill pill-btn" id="pauseBtn" type="button" aria-pressed="false">暂停刷新</button>
+      <div class="reviews__text">
+        <p class="eyebrow"><span class="tag">引子 / 03</span> 四家菜场</p>
+        <p class="pullquote">价格、环境和商品种类占据了讨论的主要部分，<mark>但很少有人直接评价智慧化设备。</mark></p>
+        <ul class="topics" aria-label="评论话题分类">
+          <li>价格</li><li>环境</li><li>商品种类</li><li>智慧化设备</li>
+        </ul>
+        <p class="footnote">话题提及次数待补（附录未提供）；单条评论可涉及多个话题。</p>
+        <p class="reviews__ask">随着越来越多的数字技术走进菜市场，买菜这件事究竟改变了多少？</p>
+        <a class="next-link" href="#s-act1">让我们从一次普通的买菜经历开始寻找答案 <span aria-hidden="true">→</span></a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="kpis" aria-label="核心指标">
-      <article class="kpi kpi-hero">
-        <div>
-          <p class="kpi-label">今日累计客流</p>
-          <p class="kpi-value"><span id="kpiVisitors" data-value="8642">8,642</span><span class="kpi-unit">人次</span></p>
-          <p class="kpi-delta"><span class="delta up">▲ 12.4%</span><span class="delta-note">较昨日同时段</span></p>
+  <!-- ========== 05 第一幕封面：全幅照片背景 ========== -->
+  <section class="slide slide--photo slide--act" id="s-act1" data-chapter="act1">
+    <figure class="slide__bg">
+      <img src="assets/img/stall.jpg" width="2000" height="3000" alt="灯光下的菜摊：摊主整理着成排的蔬果" loading="lazy" decoding="async">
+    </figure>
+    <div class="slide__scrim slide__scrim--act" aria-hidden="true"></div>
+    <div class="act__overlay">
+      <p class="act__no">第一幕</p>
+      <h2 class="act__title" data-split-lines><span class="line">找价</span></h2>
+    </div>
+    <p class="photo-credit">图：K8 / Unsplash</p>
+  </section>
+
+  <!-- ========== 06 找价 01：大屏 ========== -->
+  <section class="slide slide--find1" id="s-find-1" data-chapter="act1">
+    <div class="slide__inner">
+      <div class="slide__head">
+        <p class="eyebrow"><span class="tag">第一幕 / 01</span> 门口的屏幕</p>
+        <h2 class="h-xl">同一块屏幕上，与菜价有关的栏目可能就有好几个。</h2>
+      </div>
+
+      <div class="find1">
+        <div class="find1__side">
+          <p class="lede">阳光明媚的清晨，你要买的第一样东西，是一把青菜。在智慧菜场，你一般会在门口就看到一块电子大屏。</p>
+          <div class="list-card" aria-label="购物目标单">
+            <p class="list-card__title">今日目标单</p>
+            <ul>
+              <li><span class="check" aria-hidden="true"></span>青菜</li>
+              <li><span class="check" aria-hidden="true"></span>&nbsp;</li>
+              <li><span class="check" aria-hidden="true"></span>&nbsp;</li>
+            </ul>
+          </div>
         </div>
-        <svg id="spark" viewBox="0 0 140 40" width="140" height="40" aria-hidden="true">
-          <polyline fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points=""></polyline>
-          <circle r="3.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"></circle>
-        </svg>
-      </article>
 
-      <article class="kpi">
-        <p class="kpi-label">今日交易额</p>
-        <p class="kpi-value"><span id="kpiRevenue" data-value="186400">¥186,400</span></p>
-        <p class="kpi-delta"><span class="delta up">▲ 8.1%</span><span class="delta-note">较昨日同时段</span></p>
-      </article>
-
-      <article class="kpi">
-        <p class="kpi-label">平均客单价</p>
-        <p class="kpi-value"><span id="kpiBasket" data-value="21.57">¥21.57</span></p>
-        <p class="kpi-delta"><span class="delta up">▲ 2.3%</span><span class="delta-note">较昨日</span></p>
-      </article>
-
-      <article class="kpi">
-        <p class="kpi-label">摊位在线率</p>
-        <p class="kpi-value"><span>96.4%</span></p>
-        <p class="kpi-delta"><span class="status-dot good" aria-hidden="true"></span><span class="delta-note">63 / 66 摊营业</span></p>
-      </article>
-
-      <article class="kpi">
-        <p class="kpi-label">食安抽检合格率</p>
-        <p class="kpi-value"><span>99.6%</span></p>
-        <p class="kpi-delta"><span class="status-dot good" aria-hidden="true"></span><span class="delta-note">128 批次已检 · 0 不合格</span></p>
-      </article>
-    </section>
-
-    <section class="grid" aria-label="可视化图表">
-      <article class="card span-7" data-chart="flow">
-        <header class="card-head">
-          <div>
-            <h2>实时客流趋势</h2>
-            <p class="card-sub">今日与昨日同时段对比 · 人次 / 小时</p>
+        <div class="find1__main">
+          <div class="bigscreen" aria-label="市场数据大屏四栏目示意">
+            <div class="bigscreen__body">
+              <div class="bs-panel bs-panel--1"><span class="bs-no">1</span><b>实时交易统计</b><div class="bs-rows"><i></i><i></i><i></i><i></i></div></div>
+              <div class="bs-panel bs-panel--2"><span class="bs-no">2</span><b>蔬菜价格走势</b><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M4 48 L30 36 L54 42 L80 24 L106 32 L132 14 L156 20" fill="none" stroke="#F4EEDD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="bs-panel bs-panel--3"><span class="bs-no">3</span><b>最新菜价</b><div class="bs-table"><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="bs-panel bs-panel--4"><span class="bs-no">4</span><b>平价菜公示</b><div class="bs-table bs-table--lite"><i></i><i></i><i></i><i></i></div></div>
+            </div>
+            <p class="bigscreen__cap">市场数据大屏 · 四栏目示意</p>
           </div>
-          <button class="table-toggle" type="button" data-table-toggle="flow" aria-pressed="false">表格</button>
-        </header>
-        <div class="chart" id="chart-flow" role="img" aria-label="实时客流趋势折线图：今日与昨日同时段每小时客流"></div>
-        <div class="table-view" hidden></div>
-      </article>
+          <p class="find1__kicker">因此，即便在屏幕上找到了青菜的价格，走到具体摊位前仍然可能需要再问一句。</p>
+        </div>
+      </div>
+      <p class="footnote">大屏示意据走访拍摄重绘，仅保留与菜价有关的四个栏目。图注：根据四家菜场现场观察及管理人员访谈整理，不同菜场的栏目设置、采集范围和更新频率有所差异。</p>
+    </div>
+  </section>
 
-      <article class="card span-5" data-chart="categories">
-        <header class="card-head">
-          <div>
-            <h2>品类今日销售额</h2>
-            <p class="card-sub">按销售额排序 · 万元</p>
+  <!-- ========== 07 找价 01 续：翻面卡 ========== -->
+  <section class="slide slide--find2" id="s-find-2" data-chapter="act1">
+    <div class="slide__inner">
+      <div class="slide__head slide__head--row">
+        <div>
+          <p class="eyebrow"><span class="tag">第一幕 / 01</span> 四个栏目</p>
+          <h2 class="h-lg">点击判断该数据是否可以为你今天的买菜之旅提供参考。</h2>
+        </div>
+      </div>
+
+      <div class="flip-grid">
+        <button class="flip" type="button" aria-pressed="false" data-reveal>
+          <span class="flip__inner">
+            <span class="flip__face flip__front">
+              <span class="flip__no">01</span>
+              <span class="flip__name">实时交易统计滚动表格</span>
+              <span class="mock mock--rows" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="flip__hint">点击翻面 →</span>
+            </span>
+            <span class="flip__face flip__back">
+              <span class="flip__backname">实时交易统计滚动表格</span>
+              <span class="flip__dl">
+                <span class="flip__dt">数据内容</span><span class="flip__dd">单价、交易时间</span>
+                <span class="flip__dt">覆盖范围</span><span class="flip__dd">所有摊位</span>
+                <span class="flip__dt">更新机制</span><span class="flip__dd">按购买情况实时滚动更新，同步率高度依赖电子秤与网络稳定度</span>
+              </span>
+              <span class="level level--low">买菜参考度：低</span>
+              <span class="flip__why">更新机制决定了较难找到特定菜品。</span>
+            </span>
+          </span>
+        </button>
+        <button class="flip" type="button" aria-pressed="false" data-reveal>
+          <span class="flip__inner">
+            <span class="flip__face flip__front">
+              <span class="flip__no">02</span>
+              <span class="flip__name">蔬菜价格走势折线图</span>
+              <span class="mock mock--line" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M8 62 L42 44 L76 52 L110 26 L146 38 L192 14" fill="none" stroke="#586447" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="flip__hint">点击翻面 →</span>
+            </span>
+            <span class="flip__face flip__back">
+              <span class="flip__backname">蔬菜价格走势折线图</span>
+              <span class="flip__dl">
+                <span class="flip__dt">数据内容</span><span class="flip__dd">历史走势参考价</span>
+                <span class="flip__dt">覆盖范围</span><span class="flip__dd">特定品类数据（以采样为主）</span>
+                <span class="flip__dt">更新机制</span><span class="flip__dd">按周更新</span>
+              </span>
+              <span class="level level--low">买菜参考度：低</span>
+              <span class="flip__why">只可判断涨跌大方向。</span>
+            </span>
+          </span>
+        </button>
+        <button class="flip" type="button" aria-pressed="false" data-reveal>
+          <span class="flip__inner">
+            <span class="flip__face flip__front">
+              <span class="flip__no">03</span>
+              <span class="flip__name">最新菜价滚动表格</span>
+              <span class="mock mock--price" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="flip__hint">点击翻面 →</span>
+            </span>
+            <span class="flip__face flip__back">
+              <span class="flip__backname">最新菜价滚动表格</span>
+              <span class="flip__dl">
+                <span class="flip__dt">价格性质</span><span class="flip__dd">当天菜品采集价 / 上报价</span>
+                <span class="flip__dt">覆盖范围</span><span class="flip__dd">部分菜场为全部摊位，部分菜场为市场方划定的部分特定摊位</span>
+                <span class="flip__dt">更新机制</span><span class="flip__dd">滚动展示</span>
+              </span>
+              <span class="level level--mid">买菜参考度：中</span>
+              <span class="flip__why">部分菜场未必包含目标摊位。</span>
+            </span>
+          </span>
+        </button>
+        <button class="flip" type="button" aria-pressed="false" data-reveal>
+          <span class="flip__inner">
+            <span class="flip__face flip__front">
+              <span class="flip__no">04</span>
+              <span class="flip__name">平价菜公示滚动表格</span>
+              <span class="mock mock--flat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="flip__hint">点击翻面 →</span>
+            </span>
+            <span class="flip__face flip__back">
+              <span class="flip__backname">平价菜公示滚动表格</span>
+              <span class="flip__dl">
+                <span class="flip__dt">价格性质</span><span class="flip__dd">平价区菜品采集价（平价专柜指导价或政策公示口径）</span>
+                <span class="flip__dt">覆盖范围</span><span class="flip__dd">平价区特定摊位</span>
+                <span class="flip__dt">更新机制</span><span class="flip__dd">滚动展示</span>
+              </span>
+              <span class="level level--low">买菜参考度：低</span>
+              <span class="flip__why">未必包含目标摊位。</span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <p class="footnote">根据四家菜场现场观察及管理人员访谈整理，不同菜场的栏目设置、采集范围和更新频率有所差异。</p>
+    </div>
+  </section>
+
+  <!-- ========== 08 找价 02：大屏状态 + 熟客网络 ========== -->
+  <section class="slide slide--find3" id="s-find-3" data-chapter="act1">
+    <div class="slide__inner find3">
+      <div class="find3__left">
+        <p class="eyebrow"><span class="tag">第一幕 / 02</span> 屏幕前，很少有人停下来</p>
+        <h2 class="h-lg">四家菜场，只有一块大屏正常展示信息。</h2>
+        <div class="status-grid" role="group" aria-label="四家走访菜场的大屏状态">
+          <div class="status-card status-card--broken" data-reveal><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><p>待维修</p><span>需要或正在更新维护</span></div>
+          <div class="status-card status-card--broken" data-reveal><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><p>待维修</p><span>需要或正在更新维护</span></div>
+          <div class="status-card status-card--lag" data-reveal><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><p>延迟 / 错误</p><span>数据更新有时存在延迟或错误</span></div>
+          <div class="status-card status-card--hidden" data-reveal><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><p>需找寻</p><span>大屏设在办公室内</span></div>
+        </div>
+        <div class="bigfact" data-reveal>
+          <p class="bigfact__num"><span data-count="5">5</span><small>%</small></p>
+          <p>即使在正常展示信息的屏幕前，专门停下来阅读的顾客总计<strong>不到路过总人数的 5%</strong>。</p>
+        </div>
+      </div>
+
+      <div class="find3__right">
+        <h2 class="quote-lg">“基本上所有人都是熟客。”</h2>
+        <figure class="network" data-reveal aria-label="熟客菜场关系网络示意：菜场中心节点连接社区、固定摊位与大量熟客；边缘一个孤立的新人消费者节点">
+          <svg viewBox="0 0 520 440" role="img" aria-hidden="true">
+            <g fill="none" stroke="#293B2D" stroke-width="2">
+              <path d="M260 220 L260 78"/><path d="M260 220 L404 110"/><path d="M260 220 L436 222"/>
+              <path d="M260 220 L410 330"/><path d="M260 220 L268 380"/><path d="M260 220 L120 352"/>
+              <path d="M260 220 L76 232"/><path d="M260 220 L106 122"/>
+            </g>
+            <g fill="none" stroke="#293B2D" stroke-width="1.5" opacity=".4">
+              <path d="M260 78 L404 110"/><path d="M404 110 L436 222"/><path d="M436 222 L410 330"/>
+              <path d="M410 330 L268 380"/><path d="M268 380 L120 352"/><path d="M120 352 L76 232"/>
+              <path d="M76 232 L106 122"/><path d="M106 122 L260 78"/>
+              <path d="M106 122 L404 110"/><path d="M76 232 L120 352"/>
+            </g>
+            <g fill="#B85236" stroke="#293B2D" stroke-width="2">
+              <circle cx="246" cy="58" r="9"/><circle cx="274" cy="62" r="7"/><circle cx="292" cy="86" r="8"/>
+              <circle cx="394" cy="94" r="8"/><circle cx="420" cy="118" r="7"/><circle cx="382" cy="122" r="6"/>
+              <circle cx="454" cy="214" r="9"/><circle cx="446" cy="244" r="6"/><circle cx="420" cy="236" r="8"/>
+              <circle cx="424" cy="338" r="7"/><circle cx="402" cy="356" r="8"/><circle cx="390" cy="318" r="6"/>
+              <circle cx="280" cy="398" r="8"/><circle cx="252" cy="406" r="6"/><circle cx="264" cy="364" r="7"/>
+              <circle cx="110" cy="366" r="7"/><circle cx="132" cy="334" r="8"/><circle cx="96" cy="338" r="6"/>
+              <circle cx="58" cy="240" r="7"/><circle cx="88" cy="214" r="8"/><circle cx="70" cy="204" r="6"/>
+              <circle cx="92" cy="106" r="8"/><circle cx="120" cy="100" r="6"/><circle cx="96" cy="138" r="7"/>
+            </g>
+            <g fill="#B7C581" stroke="#293B2D" stroke-width="3">
+              <rect x="150" y="150" width="22" height="22"/><rect x="350" y="160" width="22" height="22"/>
+              <rect x="176" y="272" width="22" height="22"/><rect x="330" y="272" width="22" height="22"/>
+            </g>
+            <circle cx="260" cy="220" r="54" fill="#586447" stroke="#293B2D" stroke-width="5"/>
+            <path d="M232 200 h56 l8 14 h-72 Z" fill="#F4EEDD" stroke="#293B2D" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="238" y="214" width="44" height="24" fill="#F4EEDD" stroke="#293B2D" stroke-width="3"/>
+            <text x="260" y="256" text-anchor="middle" font-size="15" font-weight="800" fill="#F4EEDD">菜场</text>
+            <circle cx="462" cy="392" r="26" fill="#F4EEDD" stroke="#293B2D" stroke-width="4" stroke-dasharray="7 6"/>
+            <text x="462" y="403" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#293B2D">?</text>
+            <text x="462" y="436" text-anchor="middle" font-size="14" font-weight="800" fill="#293B2D">新人消费者</text>
+          </svg>
+        </figure>
+        <p class="find3__kicker">因此，大屏有必要，却又没那么必要。</p>
+        <p class="footnote">关系示意图，圆点＝熟客，方块＝固定摊位。乌中市集的管理大屏设在办公室内而非菜场门口。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 09 找价 03：三种价目表对比 ========== -->
+  <section class="slide slide--find4" id="s-find-4" data-chapter="act1">
+    <div class="slide__inner">
+      <div class="slide__head">
+        <p class="eyebrow"><span class="tag">第一幕 / 03</span> 摊位前的价目表</p>
+        <h2 class="h-xl">菜价的呈现方式，比想象中更加多样。</h2>
+        <p class="lede">传统的纸质价目表和手写黑板仍然存在且每天更新，而电子价目屏的使用情况则因市场而异。</p>
+      </div>
+
+      <div class="boards">
+        <article class="board-col" data-reveal>
+          <div class="board-col__head"><h3>纸质价目表</h3><span class="board-col__tag">配备率 低</span></div>
+          <div class="board-ill board-ill--paper" aria-hidden="true">
+            <div class="paper-sheet"><p>今日菜价</p><i></i><i></i><i></i><i></i><i></i></div>
           </div>
-          <button class="table-toggle" type="button" data-table-toggle="categories" aria-pressed="false">表格</button>
-        </header>
-        <div class="chart" id="chart-categories" role="img" aria-label="品类今日销售额条形图：蔬菜、水果、肉禽、水产、粮油、蛋奶"></div>
-        <div class="table-view" hidden></div>
-      </article>
+          <dl class="metrics">
+            <div><dt>配备率</dt><dd><span class="pips" data-level="1"></span>低</dd></div>
+            <div><dt>更新频率</dt><dd><span class="pips" data-level="1"></span>低<em>打印出来后很少变动</em></dd></div>
+            <div><dt>呈现情况</dt><dd><span class="pips" data-level="2"></span>中<em>是否清晰随商户不同差异较大</em></dd></div>
+          </dl>
+        </article>
 
-      <article class="card span-4" data-chart="structure">
-        <header class="card-head">
-          <div>
-            <h2>品类销售结构</h2>
-            <p class="card-sub">今日 · 占销售额比重</p>
+        <article class="board-col" data-reveal>
+          <div class="board-col__head"><h3>小黑板价目表</h3><span class="board-col__tag">配备率 中</span></div>
+          <div class="board-ill board-ill--chalk" aria-hidden="true">
+            <div class="chalk-board"><i></i><i></i><i></i><i></i><span>今日</span></div>
           </div>
-          <button class="table-toggle" type="button" data-table-toggle="structure" aria-pressed="false">表格</button>
-        </header>
-        <div class="chart" id="chart-structure" role="img" aria-label="品类销售结构条：蔬菜、水果、肉禽、水产、粮油、蛋奶占比"></div>
-        <ul class="structure-legend" id="structure-legend" aria-label="品类图例"></ul>
-        <div class="table-view" hidden></div>
-      </article>
+          <dl class="metrics">
+            <div><dt>配备率</dt><dd><span class="pips" data-level="2"></span>中<em>走访的 4 个菜场中有 2 个配有</em></dd></div>
+            <div><dt>更新频率</dt><dd><span class="pips" data-level="3"></span>高<em>基本一天一更新</em></dd></div>
+            <div><dt>呈现情况</dt><dd><span class="pips" data-level="2"></span>中<em>多为标准化表格，字迹有差异</em></dd></div>
+          </dl>
+        </article>
 
-      <article class="card span-4" data-chart="hot">
-        <header class="card-head">
-          <div>
-            <h2>热销品种 · 动态排行</h2>
-            <p class="card-sub">今日销量 · kg · 每 2.5 秒重排</p>
+        <article class="board-col board-col--digital" data-reveal>
+          <div class="board-col__head"><h3>电子价目表</h3><span class="board-col__tag">配备率 高</span></div>
+          <div class="board-ill board-ill--eink" aria-hidden="true">
+            <div class="e-ink"><p><span></span><b>3.80</b></p><p><span></span><b>5.20</b></p><p><span></span><b>4.10</b></p></div>
           </div>
-          <button class="table-toggle" type="button" data-table-toggle="hot" aria-pressed="false">表格</button>
-        </header>
-        <div class="chart" id="chart-hot" role="img" aria-label="热销品种动态排行条形图：西红柿、土豆、黄瓜等八种菜品销量"></div>
-        <div class="table-view" hidden></div>
-      </article>
-
-      <article class="card span-4" data-chart="prices">
-        <header class="card-head">
-          <div>
-            <h2>今日菜价涨跌</h2>
-            <p class="card-sub">较昨日结算均价 · %（红涨蓝跌）</p>
+          <dl class="metrics">
+            <div><dt>配备率</dt><dd><span class="pips" data-level="3"></span>高<em>100% 配备</em></dd></div>
+            <div><dt>更新频率</dt><dd><span class="pips" data-level="3"></span>高<em>基本一天一更新</em></dd></div>
+            <div><dt>呈现情况</dt><dd><span class="pips" data-level="1"></span>低<em>部分菜场可用屏幕仅 8/52</em></dd></div>
+          </dl>
+          <div class="sharebar" aria-label="部分菜场电子价目表可用比例 8/52，约 15%">
+            <span class="sharebar__fill" style="--p:15.4%"></span>
+            <b>8 / 52</b><em>≈ <span data-count="15">15</span>% 可用</em>
           </div>
-          <button class="table-toggle" type="button" data-table-toggle="prices" aria-pressed="false">表格</button>
-        </header>
-        <div class="chart" id="chart-prices" role="img" aria-label="今日菜价涨跌双向条形图：黄瓜、西红柿上涨，白菜、鸡蛋下跌等"></div>
-        <div class="table-view" hidden></div>
-      </article>
+        </article>
+      </div>
 
-      <article class="card span-7" data-chart="heat">
-        <header class="card-head">
-          <div>
-            <h2>时段客流热力</h2>
-            <p class="card-sub">时段 × 品类 · 进店人次</p>
-          </div>
-          <button class="table-toggle" type="button" data-table-toggle="heat" aria-pressed="false">表格</button>
-        </header>
-        <div class="chart" id="chart-heat" role="img" aria-label="时段客流热力图：07:00 至 19:00 各品类进店人次"></div>
-        <div class="table-view" hidden></div>
-      </article>
+      <div class="slide__foot slide__foot--row">
+        <p class="find4__kicker">已经选定摊位的话，问一句就够了——走访过程中，这也是我们最常看到的问价方式。</p>
+        <p class="footnote">配备率来自走访观察，更新频率来自访谈；板面为示意，不含实际价格数据。</p>
+      </div>
+    </div>
+  </section>
 
-      <article class="card span-5" data-chart="inspect">
-        <header class="card-head">
-          <div>
-            <h2>农残检测合格率</h2>
-            <p class="card-sub">近 7 日 · 目标 99.5%</p>
-          </div>
-          <button class="table-toggle" type="button" data-table-toggle="inspect" aria-pressed="false">表格</button>
-        </header>
-        <div class="chart" id="chart-inspect" role="img" aria-label="近 7 日农残检测合格率折线图"></div>
-        <div class="table-view" hidden></div>
-      </article>
-    </section>
+  <!-- ========== 10 找价 04：复盘与结尾 ========== -->
+  <section class="slide slide--recap" id="s-find-5" data-chapter="act1">
+    <div class="slide__inner recap">
+      <div class="recap__head">
+        <p class="eyebrow"><span class="tag">第一幕 / 04</span> 复盘</p>
+        <h2 class="h-xl">既然终于找到了青菜的价格，再来复盘整段「找价」之旅。</h2>
+        <p class="lede">智慧设备的公示有其必要性；目前现场的使用和维护情况并不太尽如人意。</p>
+      </div>
 
-    <footer class="foot">
-      <p><strong>数据说明</strong>　本页为「智慧菜场」概念演示，所有数字均由前端脚本模拟生成，每 3 秒自动刷新，不代表任何真实市场。</p>
-      <p>图表基于 Apache ECharts（Apache-2.0）绘制，配色经过色觉无障碍校验，支持深浅色模式、悬停提示、键盘聚焦与表格视图。</p>
-    </footer>
-  </main>
+      <ol class="timeline" data-reveal>
+        <li><span class="timeline__no">1</span><b>门口大屏</b><small>四个栏目，参考度多为低</small></li>
+        <li><span class="timeline__no">2</span><b>四块大屏</b><small>仅一块正常展示，停留者不到 5%</small></li>
+        <li><span class="timeline__no">3</span><b>熟客网络</b><small>大屏有必要，却又没那么必要</small></li>
+        <li><span class="timeline__no">4</span><b>摊位价目表</b><small>纸质、黑板、电子并存</small></li>
+      </ol>
+
+      <div class="recap__end" data-reveal>
+        <p class="recap__line">当然，这一切对你来说问题不大，因为你已经成功地知道了青菜的价格。</p>
+        <p class="recap__cta">现在，你可以拿出钱包，开始今天的第一次交易了。<span aria-hidden="true">→</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 11 说明 ========== -->
+  <section class="slide slide--notes" id="s-notes" data-chapter="act1">
+    <div class="slide__inner notes">
+      <h2 class="notes__title">数据与图片来源</h2>
+      <div class="notes__grid">
+        <div>
+          <p class="notes__k">数据口径</p>
+          <ul>
+            <li>基于上海四家菜场的走访观察、商户与管理人员访谈，66 条大众点评消费者评价及公开报告。</li>
+            <li>年度数量按当批名单统计，各年不累计；2026 年为公示数据。</li>
+            <li>标注「待补」的数值在脚本附录中，附录未提供，本页未作推测。</li>
+          </ul>
+        </div>
+        <div>
+          <p class="notes__k">图片来源（Unsplash License，氛围示意，非上海走访实拍）</p>
+          <ul>
+            <li>封面：Damon Lam</li>
+            <li>蔬果摊：Hans</li>
+            <li>第一幕封面：K8</li>
+          </ul>
+        </div>
+        <div>
+          <p class="notes__k">页面</p>
+          <ul>
+            <li>纯静态：HTML + CSS + 原生 JS</li>
+            <li>无第三方脚本、无外部字体</li>
+            <li>支持键盘操作与减少动态效果</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
 </body>
 </html>
