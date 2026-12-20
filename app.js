@@ -125,6 +125,10 @@
       if (bar) bar.style.transform = `scaleX(${(index + 1) / slides.length})`;
       const chapter = slides[index].dataset.chapter;
       links.forEach((a) => a.classList.toggle('is-active', a.dataset.chapter === chapter));
+      const sl = slides[index];
+      const framed = !sl.classList.contains('slide--photo') && !sl.classList.contains('slide--notes');
+      document.body.classList.toggle('is-framed', framed);
+      document.body.dataset.chapter = chapter;
     };
     setCurrent(0);
 
