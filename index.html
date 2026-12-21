@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>上海菜场变「智慧」的第十年 · 数据新闻</title>
-  <meta name="description" content="一个价格，几种设备，几多实效？——上海菜场变「智慧」的第十年，滚动叙事数据新闻（引子 · 第一幕 找价）。">
-  <link rel="stylesheet" href="styles.css">
+  <title>上海菜场变「智慧」的第十年 · 绘本式数据报道</title>
+  <meta name="description" content="一个价格，几种设备，几多实效？——上海菜场变「智慧」的第十年，沿着一把青菜的买卖，看十年改造怎样落到一笔交易上。">
+  <link rel="preload" as="image" href="assets/img/resp/produce-960.webp" imagesrcset="assets/img/resp/produce-960.webp 960w, assets/img/resp/produce-1440.webp 1440w, assets/img/resp/produce-2000.webp 2000w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="book.css">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="app.js" defer></script>
+  <script src="vendor/gsap/gsap.min.js" defer></script>
+  <script src="vendor/gsap/SplitText.min.js" defer></script>
+  <script src="vendor/gsap/Draggable.min.js" defer></script>
+  <script src="vendor/lenis/lenis.min.js" defer></script>
+  <script src="book.js" defer></script>
 </head>
 <body class="is-loading">
 
-<!-- 开场 Loading：果蔬从顶部掉落 + 静音选择 -->
+<!-- 开场页：加载遮罩 + 环境音选择 -->
 <div class="loader" id="loader" role="dialog" aria-modal="true" aria-labelledby="loaderTitle">
   <div class="loader__fall" id="loaderFall" aria-hidden="true"></div>
   <div class="loader__panel">
@@ -19,26 +24,17 @@
     <h2 class="loader__title" id="loaderTitle">正在进入菜场</h2>
     <p class="loader__sub">先选一下：要不要听见菜场的声音？</p>
     <div class="loader__choices">
-      <button class="loader__btn loader__btn--sound" id="enterSound" type="button">开启环境音</button>
-      <button class="loader__btn loader__btn--mute" id="enterMute" type="button">静音浏览</button>
+      <button class="loader__btn loader__btn--sound" id="enterSound" type="button" disabled>开启环境音</button>
+      <button class="loader__btn loader__btn--mute" id="enterMute" type="button" disabled>静音浏览</button>
     </div>
+    <p class="loader__note" id="loaderNote" aria-live="polite">正在备菜…</p>
     <p class="loader__note">环境音是菜市场白噪音，已调到较轻的音量，进入后可随时用右上角的音符按钮关闭或重新打开。</p>
   </div>
 </div>
-<audio id="ambience" src="assets/audio/market-ambience.mp3" loop preload="none"></audio>
-<button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="开启环境音" title="环境音" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2.2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="2.7" ry="2.2" fill="currentColor"/><ellipse cx="16.6" cy="15.4" rx="2.7" ry="2.2" fill="currentColor"/></svg></button>
-<button class="note-btn" id="noteBtn" type="button" aria-label="数据说明" title="数据说明" hidden>i</button>
-<nav class="chapbar" id="chapbar" aria-label="章节导航">
-  <button class="chapbar__btn" id="chapBtn" type="button" aria-expanded="false" aria-controls="chapPanel">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><use id="chapIcon" href="#v-leaf"/></svg>
-    <span id="chapName">封面</span>
-    <em id="chapProg">01/01</em>
-    <i aria-hidden="true">▾</i>
-  </button>
-  <div class="chapbar__panel" id="chapPanel" hidden></div>
-</nav>
 
-<!-- 图形符号 -->
+<audio id="ambience" src="assets/audio/market-ambience.mp3" loop preload="none"></audio>
+<a class="skip" href="#intro-start">跳到正文</a>
+
 <svg class="sprite" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="i-shop" viewBox="0 0 64 56">
@@ -76,204 +72,112 @@
 </svg>
 
 <div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
-<a class="skip" href="#s-intro-1">跳到正文</a>
 
-<!-- 目录：只保留大章节 -->
-<nav class="rail" aria-label="章节导航">
+<button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="开启环境音" title="环境音">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.5l10-2.2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.6" rx="2.7" ry="2.2" fill="currentColor"/><ellipse cx="16.6" cy="15.4" rx="2.7" ry="2.2" fill="currentColor"/></svg>
+</button>
+<button class="note-btn" id="noteBtn" type="button" aria-label="数据说明" title="数据说明">i</button>
+
+<nav class="rail" aria-label="章节书签">
   <ol>
-    <li><a href="#s-cover" data-chapter="cover"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-basket"/></svg><span>封面</span></a></li>
-    <li><a href="#s-intro-1" data-chapter="intro"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-leaf"/></svg><span>引子</span></a></li>
-    <li><a href="#s-act1" data-chapter="act1"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-carrot"/></svg><span>找价</span></a></li>
-    <li><a href="#s-act2" data-chapter="act2"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-potato"/></svg><span>过秤</span></a></li>
-    <li><a href="#s-act3" data-chapter="act3"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-tomato"/></svg><span>算账</span></a></li>
-    <li><a href="#s-act4" data-chapter="act4"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-eggplant"/></svg><span>回家</span></a></li>
-    <li><a href="#s-ending-1" data-chapter="ending"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-corn"/></svg><span>尾声</span></a></li>
+    <li><a href="#act-intro" data-act="intro"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-leaf"/></svg><span>引子</span><i>01</i></a></li>
+    <li><a href="#act-find" data-act="find"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-carrot"/></svg><span>找价</span><i>02</i></a></li>
+    <li><a href="#act-scale" data-act="scale"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-potato"/></svg><span>过秤</span><i>03</i></a></li>
+    <li><a href="#act-account" data-act="account"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-tomato"/></svg><span>算账</span><i>04</i></a></li>
+    <li><a href="#act-home" data-act="home"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-eggplant"/></svg><span>回家</span><i>05</i></a></li>
+    <li><a href="#act-ending" data-act="ending"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-corn"/></svg><span>尾声</span><i>06</i></a></li>
   </ol>
 </nav>
 
-<!-- 固定画框：纸张底纹 + 右上角蔬果 + 手绘边框（随滚动不动） -->
-<div class="stage" id="stage" aria-hidden="true">
-  <div class="stage__paper"></div>
-  <div class="stage__art">
-    <svg viewBox="0 0 560 520" fill="none">
+<nav class="chapbar" id="chapbar" aria-label="章节导航">
+  <button class="chapbar__btn" id="chapBtn" type="button" aria-expanded="false" aria-controls="chapPanel">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use id="chapIcon" href="#v-leaf"/></svg>
+    <span id="chapName">引子</span>
+    <em id="chapProg">01/04</em>
+    <i aria-hidden="true">▾</i>
+  </button>
+  <div class="chapbar__panel" id="chapPanel" hidden></div>
+</nav>
+
+<!-- 纸张与固定书页绿框：框永远压在正文上，照片永远压在框上 -->
+<div class="paper" aria-hidden="true"></div>
+<svg class="book-frame" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#4C8A4F" fill-rule="evenodd" d="M0 0H1000V700H0Z M30 24 C120 20 210 28 300 22 C420 16 520 26 660 21 C780 17 880 25 972 22 C976 160 968 280 974 420 C978 520 970 600 973 678 C860 682 760 674 640 680 C520 686 420 676 300 681 C200 686 110 678 28 680 C24 560 32 440 26 320 C22 220 28 130 30 24Z"/>
+  <path fill="none" stroke="#2F5A38" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" d="M30 24 C120 20 210 28 300 22 C420 16 520 26 660 21 C780 17 880 25 972 22 C976 160 968 280 974 420 C978 520 970 600 973 678 C860 682 760 674 640 680 C520 686 420 676 300 681 C200 686 110 678 28 680 C24 560 32 440 26 320 C22 220 28 130 30 24Z"/>
+  <path fill="none" stroke="#8DB58A" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity=".55" d="M58 50 C160 44 250 52 340 47 C460 41 560 50 700 46 C800 43 880 50 946 48"/>
+</svg>
+<div class="book-corner" aria-hidden="true"><svg viewBox="0 0 560 520" fill="none">
       <defs><pattern id="seedprint-stage" width="13" height="17" patternUnits="userSpaceOnUse"><path d="M4 4l2 3-1 3-2-2z" fill="#293B2D" opacity=".16"/></pattern></defs>
       <g><path d="M260 357C199 341 124 293 125 225L156 201 137 166 177 139 180 99 223 109 250 73 280 101 318 83 335 130 374 142 358 185 384 216C365 295 320 327 260 357Z" fill="#7F9050"/><path d="M258 351L252 124M254 195L202 153M255 240L168 202M258 289L166 255M254 179L301 135M257 227L335 172M259 279L345 224" stroke="#D9DCAD" stroke-width="7"/><path d="M260 357C199 341 124 293 125 225L156 201 137 166 177 139 180 99 223 109 250 73 280 101 318 83 335 130 374 142 358 185 384 216C365 295 320 327 260 357Z" fill="url(#seedprint-stage)"/></g>
       <g><path d="M344 240L390 245 416 279 395 316 287 440 267 452 270 423 305 276Z" fill="#C68842"/><path d="M354 245L350 182 369 152 380 175 369 235 400 185 425 176 424 201 385 251 435 220 453 230 430 248 394 265" fill="#435C37"/><path d="M315 299l31 18m-48 24l25 14m-39 22l18 9" stroke="#F4EEDD" stroke-width="6"/></g>
       <g><path d="M92 331C109 300 145 296 168 309 199 288 232 307 241 334 269 382 233 433 188 444 135 464 81 417 82 373Z" fill="#B85236"/><path d="M164 321l-39-16 35-5 5-32 14 31 35-4-25 21 19 22-35-12-22 17z" fill="#3D5739"/><path d="M113 352l-9 22 3 24m13 16l8 7" stroke="#EBD7B9" stroke-width="7"/></g>
       <g><path d="M408 324C415 352 475 377 472 419 470 464 402 479 375 443 345 400 398 362 408 324Z" fill="#D2B9AA"/><path d="M408 343C412 378 454 405 450 427 445 456 391 459 382 429 374 401 406 378 408 343Zm0 28c-5 27-27 43-14 61 14 18 43 4 42-12-2-16-23-32-28-49Z" stroke="#F4EEDD" stroke-width="4"/></g>
       <path d="M65 474H492" stroke="#293B2D" stroke-opacity=".25"/>
-    </svg>
-  </div>
-  <div class="stage__spice">
-    <svg class="spice" data-for="intro" viewBox="0 0 64 64"><use href="#v-mushroom"/></svg>
-    <svg class="spice" data-for="intro" viewBox="0 0 64 64"><use href="#v-lemon"/></svg>
-    <svg class="spice" data-for="act1" viewBox="0 0 64 64"><use href="#v-chili"/></svg>
-    <svg class="spice" data-for="act1" viewBox="0 0 64 64"><use href="#v-pear"/></svg>
-    <svg class="spice" data-for="act2" viewBox="0 0 64 64"><use href="#v-garlic"/></svg>
-    <svg class="spice" data-for="act2" viewBox="0 0 64 64"><use href="#v-potato"/></svg>
-    <svg class="spice" data-for="act3" viewBox="0 0 64 64"><use href="#v-pumpkin"/></svg>
-    <svg class="spice" data-for="act3" viewBox="0 0 64 64"><use href="#v-apple"/></svg>
-    <svg class="spice" data-for="act4" viewBox="0 0 64 64"><use href="#v-broccoli"/></svg>
-    <svg class="spice" data-for="act4" viewBox="0 0 64 64"><use href="#v-peach"/></svg>
-    <svg class="spice" data-for="ending" viewBox="0 0 64 64"><use href="#v-strawberry"/></svg>
-    <svg class="spice" data-for="ending" viewBox="0 0 64 64"><use href="#v-corn"/></svg>
-  </div>
-  <div class="stage__frame"></div>
-</div>
+    </svg></div>
 
-<main>
+<main class="book">
 
-  <!-- ========== 01 封面：全幅照片背景 ========== -->
-  <section class="slide slide--photo slide--cover" id="s-cover" data-chapter="cover">
-    <figure class="slide__bg">
-      <img src="assets/img/produce.jpg" width="2000" height="3000" alt="菜摊上成排的番茄、胡萝卜、青菜与手写价签" fetchpriority="high" decoding="async">
-    </figure>
-    <div class="slide__scrim slide__scrim--cover" aria-hidden="true"></div>
+<!-- 引子 -->
+<section class="act act--intro" id="act-intro" data-act="intro">
 
-    <div class="cover__top">
-      <a class="brand" href="#s-cover"><span class="brand__mark">菜</span> 菜场观察</a>
-      <span class="cover__years">2016 <i>→</i> 2026</span>
-    </div>
-
-    <div class="cover__main">
-      <h1 class="cover__title" data-split-lines>
-        <span class="line">上海菜场</span>
-        <span class="line">变<em>「智慧」</em>的</span>
-        <span class="line">第十年</span>
-      </h1>
-      <p class="cover__sub">一个价格，几种设备，<strong>几多实效？</strong></p>
-      <p class="cover__journey">今天，你去买一把青菜。</p>
-    </div>
-
-    <div class="cover__art" aria-hidden="true">
-      <svg viewBox="0 0 560 520" fill="none">
-        <defs><pattern id="seedprint" width="13" height="17" patternUnits="userSpaceOnUse"><path d="M4 4l2 3-1 3-2-2z" fill="#293B2D" opacity=".16"/></pattern></defs>
-        <g class="veg veg--leaf"><path d="M260 357C199 341 124 293 125 225L156 201 137 166 177 139 180 99 223 109 250 73 280 101 318 83 335 130 374 142 358 185 384 216C365 295 320 327 260 357Z" fill="#7F9050"/><path d="M258 351L252 124M254 195L202 153M255 240L168 202M258 289L166 255M254 179L301 135M257 227L335 172M259 279L345 224" stroke="#D9DCAD" stroke-width="7"/><path d="M260 357C199 341 124 293 125 225L156 201 137 166 177 139 180 99 223 109 250 73 280 101 318 83 335 130 374 142 358 185 384 216C365 295 320 327 260 357Z" fill="url(#seedprint)"/></g>
-        <g class="veg veg--carrot"><path d="M344 240L390 245 416 279 395 316 287 440 267 452 270 423 305 276Z" fill="#C68842"/><path d="M354 245L350 182 369 152 380 175 369 235 400 185 425 176 424 201 385 251 435 220 453 230 430 248 394 265" fill="#435C37"/><path d="M315 299l31 18m-48 24l25 14m-39 22l18 9" stroke="#F4EEDD" stroke-width="6"/></g>
-        <g class="veg veg--tomato"><path d="M92 331C109 300 145 296 168 309 199 288 232 307 241 334 269 382 233 433 188 444 135 464 81 417 82 373Z" fill="#B85236"/><path d="M164 321l-39-16 35-5 5-32 14 31 35-4-25 21 19 22-35-12-22 17z" fill="#3D5739"/><path d="M113 352l-9 22 3 24m13 16l8 7" stroke="#EBD7B9" stroke-width="7"/></g>
-        <g class="veg veg--onion"><path d="M408 324C415 352 475 377 472 419 470 464 402 479 375 443 345 400 398 362 408 324Z" fill="#D2B9AA"/><path d="M408 343C412 378 454 405 450 427 445 456 391 459 382 429 374 401 406 378 408 343Zm0 28c-5 27-27 43-14 61 14 18 43 4 42-12-2-16-23-32-28-49Z" stroke="#F4EEDD" stroke-width="4"/></g>
-        <path d="M65 474H492" stroke="#293B2D" stroke-opacity=".25"/>
-      </svg>
-      <div class="seal">民生<br>观察</div>
-    </div>
-
-    <a class="scroll-cue" href="#s-intro-1"><span>向下滚动</span><i aria-hidden="true">↓</i></a>
-  </section>
-
-  <!-- ========== 02 引子 01：全幅照片 + 四件设备 ========== -->
-  <section class="slide slide--photo slide--intro1" id="s-intro-1" data-chapter="intro">
-    <figure class="slide__bg">
-      <img src="assets/img/hero-market.jpg" width="2400" height="1800" alt="俯拍菜市场入口：红色遮阳棚下人流穿行" loading="lazy" decoding="async">
-    </figure>
-    <div class="slide__scrim slide__scrim--intro" aria-hidden="true"></div>
-
-    <div class="intro1__head">
-      <p class="eyebrow eyebrow--light"><span class="tag">01</span> 熟悉的菜市场</p>
-      <h2 class="intro1__title">你去买一把青菜，菜市场还是老样子。</h2>
-    </div>
-
-    <div class="intro1__sheet">
-      <p class="bubble">老板，这菜多少钱一斤？</p>
-      <ul class="devices" aria-label="智慧菜场里的四件设备">
-        <li>
-          <svg viewBox="0 0 420 360" aria-hidden="true">
-            <ellipse cx="210" cy="330" rx="150" ry="16" fill="#293B2D" opacity=".12"/>
-            <rect x="70" y="250" width="280" height="60" rx="10" fill="#F4EEDD" stroke="#293B2D" stroke-width="6"/>
-            <rect x="96" y="238" width="228" height="22" rx="6" fill="#B7C581" stroke="#293B2D" stroke-width="6"/>
-            <path d="M120 238 C120 180 200 180 210 238 Z" fill="#B85236" stroke="#293B2D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M210 238 C200 170 290 170 300 238 Z" fill="#C7A34D" stroke="#293B2D" stroke-width="6" stroke-linejoin="round"/>
-            <path d="M160 190 l-14 -26 M240 182 l10 -28" stroke="#293B2D" stroke-width="6" stroke-linecap="round"/>
-            <rect x="270" y="266" width="62" height="30" fill="#293B2D"/>
-            <path d="M280 282 h12 M298 282 h12 M316 282 h8" stroke="#B7C581" stroke-width="4"/>
-            <path d="M300 250 V150" stroke="#293B2D" stroke-width="8" stroke-linecap="round"/>
-            <rect x="252" y="76" width="96" height="64" rx="8" fill="#586447" stroke="#293B2D" stroke-width="6"/>
-            <circle cx="300" cy="108" r="14" fill="#F4EEDD" stroke="#293B2D" stroke-width="5"/>
-            <circle cx="300" cy="108" r="5" fill="#293B2D"/>
-          </svg>
-          <span>电子秤</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 420 360" aria-hidden="true">
-            <rect x="60" y="46" width="300" height="196" rx="6" fill="#293B2D"/>
-            <rect x="72" y="58" width="276" height="172" fill="#F4EEDD"/>
-            <rect x="84" y="70" width="150" height="12" fill="#293B2D"/>
-            <rect x="84" y="92" width="124" height="126" fill="#B7C581" opacity=".55"/>
-            <path d="M84 200 L112 168 L136 180 L164 130 L190 150 L208 116" fill="none" stroke="#B85236" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="222" y="92" width="114" height="20" fill="#B85236"/>
-            <rect x="222" y="120" width="114" height="12" fill="#293B2D" opacity=".75"/>
-            <rect x="222" y="142" width="86" height="12" fill="#293B2D" opacity=".45"/>
-            <rect x="222" y="164" width="100" height="12" fill="#293B2D" opacity=".65"/>
-            <rect x="222" y="186" width="70" height="12" fill="#293B2D" opacity=".4"/>
-            <path d="M180 242 V300 M240 242 V300" stroke="#293B2D" stroke-width="10"/>
-            <rect x="140" y="300" width="140" height="16" fill="#293B2D"/>
-            <circle cx="336" cy="228" r="22" fill="#586447" stroke="#293B2D" stroke-width="5"/>
-          </svg>
-          <span>市场数据大屏</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 420 360" aria-hidden="true">
-            <rect x="78" y="60" width="264" height="200" rx="8" fill="#293B2D"/>
-            <rect x="92" y="74" width="236" height="172" fill="#F4EEDD"/>
-            <rect x="92" y="74" width="236" height="44" fill="#C7A34D" stroke="#293B2D" stroke-width="4"/>
-            <path d="M112 104 h92" stroke="#293B2D" stroke-width="12" stroke-linecap="round"/>
-            <path d="M112 150 h92 M112 170 h92" stroke="#293B2D" stroke-width="14" stroke-linecap="round" opacity=".8"/>
-            <path d="M112 198 h150 M112 218 h120 M112 238 h70" stroke="#293B2D" stroke-width="6" stroke-linecap="round" opacity=".35"/>
-            <rect x="232" y="146" width="80" height="84" fill="#B7C581" stroke="#293B2D" stroke-width="5"/>
-            <path d="M252 188 l12 12 l24 -30" fill="none" stroke="#293B2D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M210 260 V310" stroke="#293B2D" stroke-width="10"/>
-            <rect x="150" y="310" width="120" height="14" fill="#293B2D"/>
-          </svg>
-          <span>电子价目表</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 420 360" aria-hidden="true">
-            <path d="M110 40 H310 V300 l-20 20 l-20 -20 l-20 20 l-20 -20 l-20 20 l-20 -20 l-20 20 l-20 -20 l-20 20 Z" fill="#F4EEDD" stroke="#293B2D" stroke-width="6" stroke-linejoin="round"/>
-            <rect x="136" y="64" width="148" height="10" fill="#293B2D"/>
-            <rect x="136" y="88" width="104" height="8" fill="#293B2D" opacity=".4"/>
-            <path d="M136 112 h148 M136 130 h148" stroke="#293B2D" stroke-width="3" stroke-dasharray="6 6" opacity=".5"/>
-            <rect x="136" y="150" width="92" height="76" fill="#293B2D"/>
-            <g fill="#F4EEDD">
-              <rect x="144" y="158" width="16" height="16"/><rect x="168" y="158" width="16" height="16"/><rect x="200" y="158" width="16" height="16"/>
-              <rect x="144" y="182" width="16" height="16"/><rect x="184" y="182" width="16" height="16"/>
-              <rect x="168" y="200" width="16" height="16"/><rect x="200" y="200" width="16" height="16"/>
-            </g>
-            <rect x="244" y="150" width="40" height="40" fill="#B85236" stroke="#293B2D" stroke-width="4"/>
-            <path d="M252 170 l8 8 l16 -18" fill="none" stroke="#293B2D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="136" y="246" width="120" height="9" fill="#293B2D" opacity=".55"/>
-            <rect x="136" y="264" width="84" height="9" fill="#293B2D" opacity=".3"/>
-            <circle cx="322" cy="66" r="24" fill="#B7C581" stroke="#293B2D" stroke-width="5"/>
-            <path d="M312 66 l7 7 l13 -14" fill="none" stroke="#293B2D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>溯源二维码</span>
-        </li>
-      </ul>
-      <p class="intro1__close">它们都是<strong>「智慧菜场」</strong>的一部分。</p>
-    </div>
-  </section>
-
-<!-- ========== 03 引子 02：真实上海地图 + 可拖动时间轴 ========== -->
-  <section class="slide slide--map" id="s-intro-2" data-chapter="intro">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">02</span> 从试点到铺开</p>
-        <h2 class="h-xl">你去买菜，脚下的上海变了十年。</h2>
-        <p class="lede">你所在的上海，2016 年起推进社区智慧微菜场；2021 年后，数字化改造走进传统菜市场。拖动时间轴，看各区的当批改造名单。</p>
+  <article class="spread spread--photo spread--cover" id="cover" data-frame="off" data-act="intro" data-title="封面">
+    <figure class="photo-bg"><img srcset="assets/img/resp/produce-960.webp 960w, assets/img/resp/produce-1440.webp 1440w, assets/img/resp/produce-2000.webp 2000w" sizes="100vw" src="assets/img/resp/produce-2000.webp" width="2000" height="3000" alt="菜摊上成排的番茄、胡萝卜、青菜与手写价签" loading="eager" fetchpriority="high" decoding="async"></figure>
+    <div class="photo-scrim photo-scrim--cover" aria-hidden="true"></div>
+    <div class="cover-inner">
+      <header class="cover-top">
+        <a class="brand" href="#cover"><span class="brand__mark">菜</span> 菜场观察</a>
+        <span class="cover-years">2016 <i>→</i> 2026</span>
+      </header>
+      <div class="cover-main">
+        <h1 class="display display--cover" data-split>上海菜场<br>变「智慧」的<br>第十年</h1>
+        <p class="cover-sub">从问价到付款，再把一张小票带回家。我们走访上海四家菜场，沿着一把青菜的买卖，看十年改造怎样落到一笔交易上。</p>
       </div>
+      <a class="scroll-cue" href="#intro-start"><span>进菜场</span><i aria-hidden="true">↓</i></a>
+      <span class="cover-leaf" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#v-leaf"/></svg></span>
+    </div>
+  </article>
 
-      <div class="map-layout" data-map>
-        <div class="map-main">
-          <div class="map-tools">
-            <div class="map-mode" role="group" aria-label="地图模式">
-              <button class="mode-btn is-on" type="button" data-mode="years" aria-pressed="true">各区逐年</button>
-              <button class="mode-btn" type="button" data-mode="samples" aria-pressed="false">四家走访菜场</button>
-            </div>
-            <div class="map-actions">
+  <article class="spread spread--photo spread--pin spread--intro1" id="intro-start" data-frame="off" data-act="intro" data-title="从一把青菜开始" data-scene="intro1" style="--flow:60vh">
+    <div class="pin__stage">
+      <figure class="photo-bg"><img srcset="assets/img/resp/hero-market-960.webp 960w, assets/img/resp/hero-market-1440.webp 1440w, assets/img/resp/hero-market-2000.webp 2000w" sizes="100vw" src="assets/img/resp/hero-market-2000.webp" width="2400" height="1800" alt="俯拍菜市场入口：红色遮阳棚下人流穿行" loading="eager" decoding="async"></figure>
+      <div class="photo-scrim photo-scrim--intro" aria-hidden="true"></div>
+      <div class="intro1-inner">
+        <span class="spread__no spread__no--light">01</span>
+        <p class="eyebrow eyebrow--light">熟悉的菜市场</p>
+        <h2 class="display display--photo" data-split>从一把青菜开始</h2>
+        <p class="ask-line">“老板，这菜多少钱一斤？”</p>
+        <div class="device-notes" aria-label="智慧菜场的四件设备">
+          <div class="device device--1"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg><span>电子秤</span></div>
+          <div class="device device--2"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><span>市场数据大屏</span></div>
+          <div class="device device--3"><span class="device__glyph">▤</span><span>电子价目表</span></div>
+          <div class="device device--4"><span class="device__glyph">▦</span><span>溯源二维码</span></div>
+        </div>
+        <p class="intro1-line">它们都是「智慧菜场」的一部分。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="spread spread--pin spread--map" id="map" data-frame="on" data-act="intro" data-title="十年 · 16 区地图" data-scene="map" style="--flow:260vh">
+    <div class="pin__stage">
+      <div class="spread__inner map-spread">
+        <div class="map-copy">
+          <span class="spread__no">02</span>
+          <p class="eyebrow">从试点到铺开</p>
+          <h2 class="title">上海的菜场，十年间变在哪里？</h2>
+          <p class="narration">你所在的上海，2016 年起推进社区智慧微菜场；2021 年后，数字化改造走进传统菜市场。拖动时间轴，看各区的当批改造名单。</p>
+          <p class="narration map-nodes"><span><b>2016</b> 初步探索 · 社区智慧微菜场兴起</span><span><b>2021</b> 正式启动 · 智慧菜场建设试点</span></p>
+        </div>
+        <div class="map-layout" data-map>
+          <div class="map-main">
+            <div class="map-tools">
+              <div class="map-mode" role="group" aria-label="地图模式">
+                <button class="mode-btn is-on" type="button" data-mode="years" aria-pressed="true">各区逐年</button>
+                <button class="mode-btn" type="button" data-mode="samples" aria-pressed="false">四家走访菜场</button>
+              </div>
               <button class="play-btn" type="button" id="mapPlay" aria-pressed="false">▶ 播放 2022 → 2026</button>
             </div>
-          </div>
-
-          <div class="map-wrap">
-            <svg class="map-svg" viewBox="0 0 800 660" role="group" aria-label="上海 16 个行政区地图">
+            <div class="map-wrap">
+              <svg class="map-svg" viewBox="0 0 800 660" role="group" aria-label="上海 16 个行政区地图">
 <path class="district" data-d="黄浦区" d="M331.2,358.8 332.9,362.4 333.3,364.2 333.7,367.9 335.9,367.3 336.5,368.0 337.6,371.6 338.0,374.3 340.5,375.1 341.0,376.1 348.9,374.2 351.0,373.5 352.8,372.0 354.6,369.8 358.3,364.2 359.2,361.9 358.9,359.8 357.5,357.3 354.9,354.7 351.6,352.0 350.4,350.3 350.4,348.2 351.1,347.1 347.3,346.0 346.4,346.1 344.8,347.2 342.6,348.1 340.4,347.5 337.6,348.7 334.1,347.5 335.8,351.0 336.6,355.9 336.5,356.9 330.7,356.9 331.2,358.8Z"><title>黄浦区</title></path>
 <path class="district" data-d="徐汇区" d="M331.2,358.8 328.3,360.3 325.5,361.2 321.5,361.9 320.4,363.5 319.2,363.7 320.7,367.5 318.1,369.0 313.1,371.1 312.0,372.1 312.2,373.8 310.9,374.6 307.1,374.4 307.7,376.7 308.6,376.4 308.5,378.5 306.5,379.2 300.5,381.0 299.5,380.4 299.4,381.3 297.4,381.5 297.9,383.2 296.5,384.0 297.2,386.0 295.9,386.4 297.5,391.2 301.8,389.8 302.8,392.3 301.4,392.4 298.2,393.2 298.8,394.9 301.2,394.4 300.9,393.6 303.0,392.8 306.4,400.8 307.8,403.2 310.2,406.2 311.9,408.6 319.9,407.6 321.0,411.5 321.2,412.9 319.5,415.9 320.7,416.6 322.6,416.4 324.9,415.1 325.4,415.5 327.6,414.9 327.2,416.3 328.4,418.5 325.9,419.1 325.1,420.0 328.1,421.0 328.5,422.4 330.0,422.7 334.0,422.1 334.2,418.5 335.3,416.6 337.4,413.1 337.6,409.8 337.1,408.2 333.8,404.7 331.1,400.5 331.1,398.3 332.7,396.2 335.5,393.6 336.9,392.0 337.5,389.8 336.8,387.2 335.1,382.8 335.1,381.4 335.8,379.8 337.1,378.1 341.0,376.1 340.5,375.1 338.0,374.3 337.6,371.6 336.5,368.0 335.9,367.3 333.7,367.9 333.3,364.2 332.9,362.4 331.2,358.8Z"><title>徐汇区</title></path>
 <path class="district" data-d="长宁区" d="M321.5,361.9 319.7,358.6 319.3,356.2 318.7,355.8 315.9,357.3 315.2,356.7 315.1,354.0 312.9,354.6 311.1,356.2 308.7,354.4 308.3,354.6 308.9,356.6 308.0,357.2 305.1,357.7 302.4,358.6 300.6,358.5 300.2,359.6 294.3,359.7 288.1,358.6 286.1,358.9 285.1,357.6 282.6,356.8 282.3,355.7 280.1,355.8 278.5,353.7 275.9,349.8 275.2,349.1 273.0,348.6 273.7,347.3 273.1,346.2 272.2,346.6 272.0,347.7 270.8,346.4 271.3,348.3 268.8,348.3 267.4,349.6 270.2,351.3 271.2,353.4 271.2,354.7 269.2,355.6 268.9,356.7 271.3,357.1 270.0,357.3 269.6,360.1 268.0,360.8 268.3,363.1 267.5,363.1 267.5,366.1 267.7,371.4 266.9,371.9 267.3,373.6 263.9,375.2 267.4,380.3 269.1,380.6 274.4,378.5 275.4,379.5 277.4,378.9 278.1,377.1 279.2,377.5 282.2,377.4 289.7,375.0 295.8,374.0 307.1,374.4 310.9,374.6 312.2,373.8 312.0,372.1 313.1,371.1 318.1,369.0 320.7,367.5 319.2,363.7 320.4,363.5 321.5,361.9Z"><title>长宁区</title></path>
@@ -307,1047 +211,663 @@
 <text class="map-num" data-count-for="奉贤区" x="387.3" y="535.1" text-anchor="middle">0</text>
 <text class="map-num" data-count-for="崇明区" x="390.5" y="140.6" text-anchor="middle">0</text>
 </svg>
-            <div class="sample-layer" aria-label="四家走访菜场位置">
-              <button class="sample-pin" type="button" data-m="阳普国和" data-district="杨浦区" data-n="19" data-note="客诉本：投诉更多集中在菜品质量" style="--x:46.6%;--y:46.7%"><i>1</i><span>阳普国和</span></button>
-              <button class="sample-pin" type="button" data-m="花木樱花" data-district="浦东新区" data-n="16" data-note="平价菜专区 180 ㎡，每日供应 80 余种平价蔬菜" style="--x:48%;--y:55.6%"><i>2</i><span>花木樱花</span></button>
-              <button class="sample-pin" type="button" data-m="真如高陵" data-district="普陀区" data-n="16" data-note="2026 年再次启动升级改造：智慧管理平台、智能溯源秤" style="--x:37.4%;--y:51%"><i>3</i><span>真如高陵</span></button>
-              <button class="sample-pin" data-m="乌中市集" type="button" data-district="徐汇区" data-n="15" data-note="管理大屏设在办公室内而非菜场门口" style="--x:41%;--y:54.9%"><i>4</i><span>乌中市集</span></button>
+              <div class="sample-layer" aria-label="四家走访菜场位置">
+                <button class="sample-pin" type="button" data-m="阳普国和" data-district="杨浦区" data-n="19" data-note="客诉本：投诉更多集中在菜品质量" style="--x:46.6%;--y:46.7%"><i>1</i><span>阳普国和</span></button>
+                <button class="sample-pin" type="button" data-m="花木樱花" data-district="浦东新区" data-n="16" data-note="平价菜专区 180 ㎡，每日供应 80 余种平价蔬菜" style="--x:48%;--y:55.6%"><i>2</i><span>花木樱花</span></button>
+                <button class="sample-pin" type="button" data-m="真如高陵" data-district="普陀区" data-n="16" data-note="2026 年再次启动升级改造：智慧管理平台、智能溯源秤" style="--x:37.4%;--y:51%"><i>3</i><span>真如高陵</span></button>
+                <button class="sample-pin" type="button" data-m="乌中市集" data-district="徐汇区" data-n="15" data-note="管理大屏设在办公室内而非菜场门口" style="--x:41%;--y:54.9%"><i>4</i><span>乌中市集</span></button>
+              </div>
             </div>
-          </div>
-
-          <div class="map-timeline">
-            <input class="year-range" id="yearRange" type="range" min="2022" max="2026" step="1" value="2022" aria-label="年份时间轴：2022 至 2026">
-            <div class="map-ticks" role="group" aria-label="选择年份">
-              <button type="button" data-year="2022">2022<small>20 家</small></button>
-              <button type="button" data-year="2023">2023<small>25 家</small></button>
-              <button type="button" data-year="2024">2024<small>98 家</small></button>
-              <button type="button" data-year="2025">2025<small>93 家</small></button>
-              <button type="button" data-year="2026">2026<small>51 家 · 公示</small></button>
+            <div class="map-timeline">
+              <input class="year-range" id="yearRange" type="range" min="2022" max="2026" step="1" value="2022" aria-label="年份时间轴：2022 至 2026">
+              <div class="map-ticks" role="group" aria-label="选择年份">
+                <button type="button" data-year="2022">2022<small>20 家</small></button>
+                <button type="button" data-year="2023">2023<small>25 家</small></button>
+                <button type="button" data-year="2024">2024<small>98 家</small></button>
+                <button type="button" data-year="2025">2025<small>93 家</small></button>
+                <button type="button" data-year="2026">2026<small>51 家 · 公示</small></button>
+              </div>
             </div>
+            <div class="map-legend" aria-label="数量分级图例">
+              <span class="map-legend__k">数量（家）</span>
+              <i class="lg lg0">0</i><i class="lg lg1">1–2</i><i class="lg lg2">3–5</i><i class="lg lg3">6–10</i><i class="lg lg4">11–20</i><i class="lg lg5">21+</i>
+            </div>
+            <p class="footnote">2022—2023 年统计示范性智慧菜场，2024 年起统计标准化菜市场升级改造项目；2026 年为公示数据，按当批名单统计、各年不累计。点按地图上的数字或任一行政区，可查看区名、当年数量与菜场名单。</p>
           </div>
-
-          <div class="map-legend" aria-label="数量分级图例">
-            <span class="map-legend__k">数量（家）</span>
-            <i class="lg lg0">0</i><i class="lg lg1">1–2</i><i class="lg lg2">3–5</i><i class="lg lg3">6–10</i><i class="lg lg4">11–20</i><i class="lg lg5">21+</i>
-          </div>
-          <div class="map-nodes">
-            <span><b>2016</b> 初步探索 · 社区智慧微菜场兴起</span>
-            <span><b>2021</b> 正式启动 · 智慧菜场建设试点</span>
-          </div>
-          <p class="footnote">2022—2023 年统计示范性智慧菜场，2024 年起统计标准化菜市场升级改造项目；2026 年为公示数据，按当批名单统计、各年不累计。点按地图上的数字或任一行政区，可查看区名、当年数量与菜场名单。</p>
+          <aside class="map-side">
+            <div class="map-total">
+              <span class="map-total__k"><b id="mapYear">2022</b> <span id="mapYearSuffix">年 · 全市当批</span></span>
+              <p class="map-total__num"><span id="mapTotal">20</span><small id="mapTotalUnit">家</small></p>
+              <p class="map-total__cap" id="mapCap">全市开展创建，20 家示范性智慧菜场</p>
+            </div>
+            <figure class="year-compare"><figcaption>五批名单 · 全市 / 浦东新区（家）</figcaption><div id="annualRows"></div></figure>
+            <div class="map-detail">
+              <p class="map-detail__k"><b id="mapDName">浦东新区</b> · <span id="mapDCount">1</span> <span id="mapDUnit">家</span></p>
+              <ul id="mapNames" class="map-names"></ul>
+            </div>
+            <p class="aside-note"><b>2026.10</b> 五部门发布《关于加强消费基础设施建设促进消费投资良性互动的指导意见》，提出推动城乡商品交易市场智慧化改造。</p>
+          </aside>
         </div>
-
-        <aside class="map-side">
-          <div class="map-total">
-            <span class="map-total__k"><b id="mapYear">2022</b> <span id="mapYearSuffix">年 · 全市当批</span></span>
-            <p class="map-total__num"><span id="mapTotal">20</span><small id="mapTotalUnit">家</small></p>
-            <p class="map-total__cap" id="mapCap">全市开展创建，20 家示范性智慧菜场</p>
-          </div>
-          <div class="map-detail">
-            <p class="map-detail__k"><b id="mapDName">浦东新区</b> · <span id="mapDCount">1</span> <span id="mapDUnit">家</span></p>
-            <ul id="mapNames" class="map-names"></ul>
-          </div>
-          <p class="aside-note"><b>2026.10</b> 五部门发布《关于加强消费基础设施建设促进消费投资良性互动的指导意见》，提出推动城乡商品交易市场智慧化改造。</p>
-        </aside>
       </div>
     </div>
-  </section>
+  </article>
 
-
-
-<!-- ========== 04 引子 03：66 条评价 ========== -->
-  <section class="slide slide--reviews" id="s-intro-3" data-chapter="intro">
-    <div class="slide__inner reviews2" data-reviews>
-      <div class="reviews2__head">
-        <p class="eyebrow"><span class="tag">03</span> 四家菜场 · 66 条大众点评评价</p>
-        <h2 class="h-xl">你还没出门，大家已经聊开了。</h2>
-      </div>
-
-      <div class="reviews2__body">
-        <div class="topic-chart">
-          <p class="topic-chart__k">话题提及次数 <small>点选话题查看真实评论 · 共 129 次提及</small></p>
-          <ol class="topic-bars" role="tablist" aria-label="按话题查看评论">
-            <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="价格" style="--w:100%"><span>价格</span><i></i><b>37</b></button></li>
-            <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="环境" style="--w:91.9%"><span>环境</span><i></i><b>34</b></button></li>
-            <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="商品种类" style="--w:81.1%"><span>商品种类</span><i></i><b>30</b></button></li>
-            <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="服务" style="--w:27%"><span>服务</span><i></i><b>10</b></button></li>
-            <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="管理" style="--w:21.6%"><span>管理</span><i></i><b>8</b></button></li>
-            <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="质量" style="--w:18.9%"><span>质量</span><i></i><b>7</b></button></li>
-            <li role="presentation"><button type="button" role="tab" aria-selected="true" data-topic="智慧化设备" class="is-tech" style="--w:8.1%"><span>智慧化设备</span><i></i><b>3</b></button></li>
-          </ol>
-          <p class="topic-chart__takeaway">很少有人直接评价<strong>智慧化设备</strong>。</p>
+  <article class="spread spread--pin spread--reviews" id="reviews" data-frame="on" data-act="intro" data-title="66 条评价" data-scene="reviews" style="--flow:170vh">
+    <div class="pin__stage">
+      <div class="spread__inner reviews-spread" data-reviews>
+        <div class="reviews-head">
+          <span class="spread__no">03</span>
+          <p class="eyebrow">四家菜场 · 66 条大众点评评价</p>
+          <h2 class="title">说起菜场，顾客先提到价格</h2>
+          <p class="narration">在走访的四家菜场，我们整理了 66 条大众点评评价。同一条评价可能既谈价格，也谈环境，因此七类话题合起来有 129 次提及。其中价格占 37 次，直接提到智慧设备的只有 3 次。</p>
         </div>
-
-        <div class="review-stage" aria-live="polite">
-          <div class="review-dots" id="reviewDots" role="group" aria-label="66 条评价，每个点是一条"></div>
-          <p class="review-dots__legend"><span><i class="rd rd--a"></i>阳普国和 19</span><span><i class="rd rd--b"></i>花木樱花 16</span><span><i class="rd rd--c"></i>真如高陵 16</span><span><i class="rd rd--d"></i>乌中市集 15</span></p>
-          <article class="review-card" data-review="价格">
-            <header><span class="review-topic">价格 · 37 次</span><span class="review-stars">★ 3.5</span></header>
-            <p>“1楼进门右边一块是平价素菜，价格比较亲民。左边和原来一样，菜价比较高。”</p>
-            <footer>花木樱花 · 2026.9.2 · 大众点评</footer>
-          </article>
-          <article class="review-card" data-review="环境">
-            <header><span class="review-topic">环境 · 34 次</span><span class="review-stars">★ 5</span></header>
-            <p>“比超市还要干净，环境整洁敞亮，分区清晰，一应俱全。价格是比超市贵的。”</p>
-            <footer>花木樱花 · 2026.6.25 · 大众点评</footer>
-          </article>
-          <article class="review-card" data-review="商品种类">
-            <header><span class="review-topic">商品种类 · 30 次</span><span class="review-stars">★ 5</span></header>
-            <p>“品类特别齐全，摊位排布整齐，大部分摊主都很实在，称重公道，菜价亲民。”</p>
-            <footer>真如高陵 · 2026.11.24 · 大众点评</footer>
-          </article>
-          <article class="review-card" data-review="服务">
-            <header><span class="review-topic">服务 · 10 次</span><span class="review-stars">★ 5</span></header>
-            <p>“大门进去右边都是性价比很高的日常蔬菜，新鲜也便宜，所有摊位服务都很好，想怎么切就给你怎么切。”</p>
-            <footer>花木樱花 · 2026.8.1 · 大众点评</footer>
-          </article>
-          <article class="review-card" data-review="管理">
-            <header><span class="review-topic">管理 · 8 次</span><span class="review-stars">★ 3</span></header>
-            <p>“网红菜市场，硬件升级了，但软件还是没啥提升，既然品牌扩张了，就该管理起来。”</p>
-            <footer>真如高陵 · 2026.10.20 · 大众点评</footer>
-          </article>
-          <article class="review-card" data-review="质量">
-            <header><span class="review-topic">质量 · 7 次</span><span class="review-stars">★ 5</span></header>
-            <p>“东西都很新鲜，价格比家附近的菜场略贵一点点。老板们的外语很流利，时不时会有老外进来转转。”</p>
-            <footer>乌中市集 · 2026.7.25 · 大众点评</footer>
-          </article>
-          <article class="review-card is-active" data-review="智慧化设备">
-            <header><span class="review-topic">智慧化设备 · 3 次</span><span class="review-stars">★ 4.5</span></header>
-            <p>“品种丰富，被市场入口内的显示屏震撼了，分布注明，环境卫生很好。”</p>
-            <footer>阳普国和 · 2023.1.29 · 大众点评</footer>
+        <div class="reviews-stage">
+          <div class="topics-col">
+            <p class="micro">话题提及次数 · 点选查看</p>
+            <ol class="topic-bars" role="tablist" aria-label="按话题查看评论">
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="价格"><span>价格</span><i></i><b>37</b></button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="环境"><span>环境</span><i></i><b>34</b></button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="商品种类"><span>商品种类</span><i></i><b>30</b></button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="服务"><span>服务</span><i></i><b>10</b></button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="管理"><span>管理</span><i></i><b>8</b></button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="false" data-topic="质量"><span>质量</span><i></i><b>7</b></button></li>
+              <li role="presentation"><button type="button" role="tab" aria-selected="true" data-topic="智慧化设备"><span>智慧化设备</span><i></i><b>3</b></button></li>
+            </ol>
+            <p class="topics-gap"><b>37</b> <span>次价格</span> <em>vs</em> <b>3</b> <span>次智慧化设备</span></p>
+            <p class="micro">很少有人直接评价 <b>智慧化设备</b>。</p>
+          </div>
+          <div class="dots-col">
+            <div class="dots-viewport" id="reviewDots" aria-label="66 条评价点阵：点按查看评论"></div>
+            <p class="micro dots-legend"><span><i style="--c:#B85236"></i>阳普国和 19</span><span><i style="--c:#7F9050"></i>花木樱花 16</span><span><i style="--c:#C7A34D"></i>真如高陵 16</span><span><i style="--c:#6C4B8E"></i>乌中市集 15</span></p>
+          </div>
+          <article class="review-quote" id="reviewQuote" aria-live="polite">
+            <header><span class="review-topic" id="rdTopic">智慧化设备 · 3 次</span><span class="review-stars" id="rdStars">★ 4.5</span></header>
+            <p id="rdText">“品种丰富，被市场入口内的显示屏震撼了，分布注明，环境卫生很好。”</p>
+            <footer id="rdFoot">阳普国和 · 2023.1.29 · 大众点评</footer>
           </article>
         </div>
-      </div>
-
-      <div class="reviews2__foot">
-        <p class="reviews2__ask">你看到的评价里，价格、环境、种类被提得最多——智慧设备呢？</p>
-        <a class="next-link" href="#s-act1">从一次普通的买菜经历开始寻找答案 <span aria-hidden="true">→</span></a>
+        <p class="reviews-foot">你看到的评价里，价格、环境、种类被提得最多——智慧设备呢？<a class="next-link" href="#act-find">从一次普通的买菜经历开始寻找答案 →</a></p>
         <p class="footnote">数据来自附录 2：小组手动收集的 66 条大众点评评论，按评论内容分类，单条可涉及多个话题；仅反映本次收集的样本。</p>
       </div>
     </div>
-  </section>
+  </article>
+</section>
 
+<!-- 第一幕 · 找价 -->
+<section class="act act--find" id="act-find" data-act="find">
 
-
-  <!-- ========== 05 第一幕封面：全幅照片背景 ========== -->
-  <section class="slide slide--photo slide--act" id="s-act1" data-chapter="act1">
-    <figure class="slide__bg">
-      <img src="assets/img/stall.jpg" width="2000" height="3000" alt="灯光下的菜摊：摊主整理着成排的蔬果" loading="lazy" decoding="async">
-    </figure>
-    <div class="slide__scrim slide__scrim--act" aria-hidden="true"></div>
-    <div class="act__overlay">
-      <p class="act__no">第一幕</p>
-      <h2 class="act__title" data-split-lines><span class="line">找价</span></h2>
-      <p class="act__sub">你站在摊位前，先找青菜的价格。</p>
+  <article class="spread spread--photo spread--act-cover" id="find-cover" data-frame="off" data-act="find" data-title="第一幕 找价" data-scene="cover1">
+    <figure class="photo-bg"><img srcset="assets/img/resp/stall-960.webp 960w, assets/img/resp/stall-1440.webp 1440w, assets/img/resp/stall-2000.webp 2000w" sizes="100vw" src="assets/img/resp/stall-2000.webp" width="2000" height="3000" alt="灯光下的菜摊：摊主整理着成排的蔬果" loading="lazy" decoding="async"></figure>
+    <div class="photo-scrim photo-scrim--act" aria-hidden="true"></div>
+    <div class="act-cover__inner">
+      <p class="act-no">第一幕</p>
+      <h2 class="act-title" data-split>找价</h2>
+      <p class="act-line">你站在摊位前，先找青菜的价格。</p>
     </div>
     <p class="photo-credit">图：K8 / Unsplash</p>
-  </section>
+  </article>
 
-  <!-- ========== 06 找价 01：大屏 ========== -->
-  <section class="slide slide--find1" id="s-find-1" data-chapter="act1">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">01</span> 门口的屏幕</p>
-        <h2 class="h-xl">你走到门口，抬头就是一块大屏。</h2>
-      </div>
-
-      <div class="find1">
-        <div class="find1__side">
-          <p class="lede">清晨，你去买今天的第一样东西：一把青菜。在智慧菜场，你一般会在门口就看到一块电子大屏。</p>
-          <div class="list-card" aria-label="购物目标单">
-            <p class="list-card__title">今日目标单</p>
-            <ul>
-              <li><span class="check" aria-hidden="true"></span>青菜</li>
-              <li><span class="check" aria-hidden="true"></span>&nbsp;</li>
-              <li><span class="check" aria-hidden="true"></span>&nbsp;</li>
-            </ul>
-          </div>
+  <article class="spread spread--pin spread--screen" id="find-screen" data-frame="on" data-act="find" data-title="门口大屏" data-scene="screen" style="--flow:230vh">
+    <div class="pin__stage">
+      <div class="spread__inner screen-spread">
+        <div class="screen-copy">
+          <span class="spread__no">01</span>
+          <p class="eyebrow">门口的屏幕</p>
+          <h2 class="title">门口的大屏上，有几种菜价</h2>
+          <p class="narration">你要买一把青菜，先在门口看了一眼屏幕。有的栏目记录刚刚成交的价格，有的刊登市场采集的报价，还有一栏专门公示平价菜。即使找到“青菜”两个字，也得弄清楚这个数对应的是哪一处摊位。</p>
+          <p class="target-note"><span>今日目标单</span><b>青菜</b><i></i><i></i><i></i></p>
         </div>
-
-        <div class="find1__main">
-          <div class="bigscreen" aria-label="市场数据大屏四栏目示意">
-            <div class="bigscreen__body">
-              <div class="bs-panel bs-panel--1"><span class="bs-no">1</span><b>实时交易统计</b><div class="bs-rows"><i></i><i></i><i></i><i></i></div></div>
-              <div class="bs-panel bs-panel--2"><span class="bs-no">2</span><b>蔬菜价格走势</b><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M4 48 L30 36 L54 42 L80 24 L106 32 L132 14 L156 20" fill="none" stroke="#F4EEDD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-              <div class="bs-panel bs-panel--3"><span class="bs-no">3</span><b>最新菜价</b><div class="bs-table"><i></i><i></i><i></i><i></i><i></i></div></div>
-              <div class="bs-panel bs-panel--4"><span class="bs-no">4</span><b>平价菜公示</b><div class="bs-table bs-table--lite"><i></i><i></i><i></i><i></i></div></div>
+        <div class="bigscreen" data-screen>
+          <div class="bigscreen__frame">
+            <div class="bigscreen__bar"><span>市场数据大屏 · 四栏目示意</span><em>点按栏目查看</em></div>
+            <div class="cols" role="tablist" aria-label="大屏四个栏目">
+              <button class="col is-on" type="button" role="tab" aria-selected="true" data-col="0"><span class="col__no">1</span><b>实时交易统计</b><i>滚动表格</i></button>
+              <button class="col" type="button" role="tab" aria-selected="false" data-col="1"><span class="col__no">2</span><b>蔬菜价格走势</b><i>折线图</i></button>
+              <button class="col" type="button" role="tab" aria-selected="false" data-col="2"><span class="col__no">3</span><b>最新菜价</b><i>滚动表格</i></button>
+              <button class="col" type="button" role="tab" aria-selected="false" data-col="3"><span class="col__no">4</span><b>平价菜公示</b><i>滚动表格</i></button>
             </div>
-            <p class="bigscreen__cap">市场数据大屏 · 四栏目示意</p>
+            <div class="col-detail" data-col-detail aria-live="polite">
+              <div class="col-detail__head"><b id="colName">实时交易统计</b><span id="colKind">滚动表格</span></div>
+              <dl id="colFacts"></dl>
+              <p class="col-detail__verdict"><span>买菜参考度</span><b id="colVerdict">低</b><em id="colWhy">更新机制决定了较难找到特定菜品。</em></p>
+            </div>
           </div>
-          <p class="find1__kicker">因此，即便在屏幕上找到了青菜的价格，走到具体摊位前仍然可能需要再问一句。</p>
+          <p class="bigscreen__foot">因此，即便在屏幕上找到了青菜的价格，走到具体摊位前仍然可能需要再问一句。</p>
+          <p class="footnote">大屏示意据走访拍摄重绘，仅保留与菜价有关的四个栏目。图注：根据四家菜场现场观察及管理人员访谈整理，不同菜场的栏目设置、采集范围和更新频率有所差异。</p>
         </div>
       </div>
-      <p class="footnote">大屏示意据走访拍摄重绘，仅保留与菜价有关的四个栏目。图注：根据四家菜场现场观察及管理人员访谈整理，不同菜场的栏目设置、采集范围和更新频率有所差异。</p>
     </div>
-  </section>
+  </article>
 
-  <!-- ========== 07 找价 01 续：翻面卡 ========== -->
-  <section class="slide slide--find2" id="s-find-2" data-chapter="act1">
-    <div class="slide__inner">
-      <div class="slide__head slide__head--row">
-        <div>
-          <p class="eyebrow"><span class="tag">01</span> 四个栏目</p>
-          <h2 class="h-lg">点击判断该数据是否可以为你今天的买菜之旅提供参考。</h2>
-        </div>
+  <article class="spread spread--dark spread--under" id="find-under" data-frame="on" data-act="find" data-title="屏幕前" data-scene="under">
+    <div class="spread__inner under-spread">
+      <span class="spread__no spread__no--light">02</span>
+      <p class="eyebrow eyebrow--light">屏幕前，很少有人停下来</p>
+      <div class="under-anchor">
+        <span class="big-empty">&lt;<b>5</b><small>%</small></span>
+        <p class="narration nap--light">即使在正常展示信息的屏幕前，专门停下来阅读的顾客总计不到路过总人数的 <b>5%</b>。</p>
       </div>
-
-      <div class="flip-grid">
-        <button class="flip" type="button" aria-pressed="false" data-reveal>
-          <span class="flip__inner">
-            <span class="flip__face flip__front">
-              <span class="flip__no">01</span>
-              <span class="flip__name">实时交易统计滚动表格</span>
-              <span class="mock mock--rows" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="flip__hint">点击翻面 →</span>
-            </span>
-            <span class="flip__face flip__back">
-              <span class="flip__backname">实时交易统计滚动表格</span>
-              <span class="flip__dl">
-                <span class="flip__dt">数据内容</span><span class="flip__dd">单价、交易时间</span>
-                <span class="flip__dt">覆盖范围</span><span class="flip__dd">所有摊位</span>
-                <span class="flip__dt">更新机制</span><span class="flip__dd">按购买情况实时滚动更新，同步率高度依赖电子秤与网络稳定度</span>
-              </span>
-              <span class="level level--low">买菜参考度：低</span>
-              <span class="flip__why">更新机制决定了较难找到特定菜品。</span>
-            </span>
-          </span>
-        </button>
-        <button class="flip" type="button" aria-pressed="false" data-reveal>
-          <span class="flip__inner">
-            <span class="flip__face flip__front">
-              <span class="flip__no">02</span>
-              <span class="flip__name">蔬菜价格走势折线图</span>
-              <span class="mock mock--line" aria-hidden="true"><svg viewBox="0 0 200 80"><path d="M8 62 L42 44 L76 52 L110 26 L146 38 L192 14" fill="none" stroke="#586447" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="flip__hint">点击翻面 →</span>
-            </span>
-            <span class="flip__face flip__back">
-              <span class="flip__backname">蔬菜价格走势折线图</span>
-              <span class="flip__dl">
-                <span class="flip__dt">数据内容</span><span class="flip__dd">历史走势参考价</span>
-                <span class="flip__dt">覆盖范围</span><span class="flip__dd">特定品类数据（以采样为主）</span>
-                <span class="flip__dt">更新机制</span><span class="flip__dd">按周更新</span>
-              </span>
-              <span class="level level--low">买菜参考度：低</span>
-              <span class="flip__why">只可判断涨跌大方向。</span>
-            </span>
-          </span>
-        </button>
-        <button class="flip" type="button" aria-pressed="false" data-reveal>
-          <span class="flip__inner">
-            <span class="flip__face flip__front">
-              <span class="flip__no">03</span>
-              <span class="flip__name">最新菜价滚动表格</span>
-              <span class="mock mock--price" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="flip__hint">点击翻面 →</span>
-            </span>
-            <span class="flip__face flip__back">
-              <span class="flip__backname">最新菜价滚动表格</span>
-              <span class="flip__dl">
-                <span class="flip__dt">价格性质</span><span class="flip__dd">当天菜品采集价 / 上报价</span>
-                <span class="flip__dt">覆盖范围</span><span class="flip__dd">部分菜场为全部摊位，部分菜场为市场方划定的部分特定摊位</span>
-                <span class="flip__dt">更新机制</span><span class="flip__dd">滚动展示</span>
-              </span>
-              <span class="level level--mid">买菜参考度：中</span>
-              <span class="flip__why">部分菜场未必包含目标摊位。</span>
-            </span>
-          </span>
-        </button>
-        <button class="flip" type="button" aria-pressed="false" data-reveal>
-          <span class="flip__inner">
-            <span class="flip__face flip__front">
-              <span class="flip__no">04</span>
-              <span class="flip__name">平价菜公示滚动表格</span>
-              <span class="mock mock--flat" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="flip__hint">点击翻面 →</span>
-            </span>
-            <span class="flip__face flip__back">
-              <span class="flip__backname">平价菜公示滚动表格</span>
-              <span class="flip__dl">
-                <span class="flip__dt">价格性质</span><span class="flip__dd">平价区菜品采集价（平价专柜指导价或政策公示口径）</span>
-                <span class="flip__dt">覆盖范围</span><span class="flip__dd">平价区特定摊位</span>
-                <span class="flip__dt">更新机制</span><span class="flip__dd">滚动展示</span>
-              </span>
-              <span class="level level--low">买菜参考度：低</span>
-              <span class="flip__why">未必包含目标摊位。</span>
-            </span>
-          </span>
-        </button>
+      <div class="status-marks" aria-label="四家走访菜场的大屏状态">
+        <div class="mark mark--1"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><b>待维修</b><span>需要或正在更新维护</span></div>
+        <div class="mark mark--2"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><b>待维修</b><span>需要或正在更新维护</span></div>
+        <div class="mark mark--3"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><b>延迟 / 错误</b><span>数据更新有时存在延迟或错误</span></div>
+        <div class="mark mark--4"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><b>需找寻</b><span>大屏设在办公室内</span></div>
       </div>
-      <p class="footnote">根据四家菜场现场观察及管理人员访谈整理，不同菜场的栏目设置、采集范围和更新频率有所差异。</p>
+      <p class="footnote footnote--light">四家菜场，只有一块大屏正常展示信息。</p>
     </div>
-  </section>
+  </article>
 
-  <!-- ========== 08 找价 02：大屏状态 + 熟客网络 ========== -->
-  <section class="slide slide--find3" id="s-find-3" data-chapter="act1">
-    <div class="slide__inner find3">
-      <div class="find3__left">
-        <p class="eyebrow"><span class="tag">02</span> 屏幕前，很少有人停下来</p>
-        <h2 class="h-lg">四家菜场，只有一块大屏正常展示信息。</h2>
-        <div class="status-grid" role="group" aria-label="四家走访菜场的大屏状态">
-          <div class="status-card status-card--broken" data-reveal><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><p>待维修</p><span>需要或正在更新维护</span></div>
-          <div class="status-card status-card--broken" data-reveal><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><p>待维修</p><span>需要或正在更新维护</span></div>
-          <div class="status-card status-card--lag" data-reveal><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><p>延迟 / 错误</p><span>数据更新有时存在延迟或错误</span></div>
-          <div class="status-card status-card--hidden" data-reveal><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-shop"/></svg><p>需找寻</p><span>大屏设在办公室内</span></div>
-        </div>
-        <div class="bigfact" data-reveal>
-          <p class="bigfact__num"><span class="bigfact__lt">&lt;</span><span data-count="5">5</span><small>%</small></p>
-          <p>即使在正常展示信息的屏幕前，专门停下来阅读的顾客总计<strong>不到路过总人数的 5%</strong>。</p>
-        </div>
+  <article class="spread spread--route" id="find-route" data-frame="on" data-act="find" data-title="熟客路线" data-scene="route">
+    <div class="spread__inner route-spread">
+      <div class="route-copy">
+        <span class="spread__no">03</span>
+        <p class="eyebrow">第一幕 · 摊位之间</p>
+        <h2 class="title">熟客有自己的路线</h2>
+        <p class="narration">对于在附近生活了多年的居民，摊位的位置和常买的菜价已经熟悉。走访时，管理人员反复提到熟客。往里走一段，信息又变了模样：摊位上挂着纸牌、小黑板，也摆着电子价目屏。</p>
+        <blockquote class="bigquote">“基本上所有人都是熟客。”</blockquote>
+        <p class="narration">因此，大屏有必要，却又没那么必要。</p>
       </div>
-
-      <div class="find3__right">
-        <h2 class="quote-lg">“基本上所有人都是熟客。”</h2>
-        <figure class="network" data-reveal aria-label="熟客菜场关系网络示意：菜场中心节点连接社区、固定摊位与大量熟客；边缘一个孤立的新人消费者节点">
-          <svg viewBox="0 0 520 440" role="img" aria-hidden="true">
-            <g fill="none" stroke="#293B2D" stroke-width="2">
-              <path d="M260 220 L260 78"/><path d="M260 220 L404 110"/><path d="M260 220 L436 222"/>
-              <path d="M260 220 L410 330"/><path d="M260 220 L268 380"/><path d="M260 220 L120 352"/>
-              <path d="M260 220 L76 232"/><path d="M260 220 L106 122"/>
-            </g>
-            <g fill="none" stroke="#293B2D" stroke-width="1.5" opacity=".4">
-              <path d="M260 78 L404 110"/><path d="M404 110 L436 222"/><path d="M436 222 L410 330"/>
-              <path d="M410 330 L268 380"/><path d="M268 380 L120 352"/><path d="M120 352 L76 232"/>
-              <path d="M76 232 L106 122"/><path d="M106 122 L260 78"/>
-              <path d="M106 122 L404 110"/><path d="M76 232 L120 352"/>
-            </g>
-            <g fill="#B85236" stroke="#293B2D" stroke-width="2">
-              <circle cx="246" cy="58" r="9"/><circle cx="274" cy="62" r="7"/><circle cx="292" cy="86" r="8"/>
-              <circle cx="394" cy="94" r="8"/><circle cx="420" cy="118" r="7"/><circle cx="382" cy="122" r="6"/>
-              <circle cx="454" cy="214" r="9"/><circle cx="446" cy="244" r="6"/><circle cx="420" cy="236" r="8"/>
-              <circle cx="424" cy="338" r="7"/><circle cx="402" cy="356" r="8"/><circle cx="390" cy="318" r="6"/>
-              <circle cx="280" cy="398" r="8"/><circle cx="252" cy="406" r="6"/><circle cx="264" cy="364" r="7"/>
-              <circle cx="110" cy="366" r="7"/><circle cx="132" cy="334" r="8"/><circle cx="96" cy="338" r="6"/>
-              <circle cx="58" cy="240" r="7"/><circle cx="88" cy="214" r="8"/><circle cx="70" cy="204" r="6"/>
-              <circle cx="92" cy="106" r="8"/><circle cx="120" cy="100" r="6"/><circle cx="96" cy="138" r="7"/>
-            </g>
-            <g fill="#B7C581" stroke="#293B2D" stroke-width="3">
-              <rect x="150" y="150" width="22" height="22"/><rect x="350" y="160" width="22" height="22"/>
-              <rect x="176" y="272" width="22" height="22"/><rect x="330" y="272" width="22" height="22"/>
-            </g>
-            <circle cx="260" cy="220" r="54" fill="#586447" stroke="#293B2D" stroke-width="5"/>
-            <path d="M232 200 h56 l8 14 h-72 Z" fill="#F4EEDD" stroke="#293B2D" stroke-width="3" stroke-linejoin="round"/>
-            <rect x="238" y="214" width="44" height="24" fill="#F4EEDD" stroke="#293B2D" stroke-width="3"/>
-            <text x="260" y="256" text-anchor="middle" font-size="15" font-weight="800" fill="#F4EEDD">菜场</text>
-            <circle cx="462" cy="392" r="26" fill="#F4EEDD" stroke="#293B2D" stroke-width="4" stroke-dasharray="7 6"/>
-            <text x="462" y="403" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#293B2D">?</text>
-            <text x="462" y="436" text-anchor="middle" font-size="14" font-weight="800" fill="#293B2D">新人消费者</text>
-          </svg>
-        </figure>
-        <p class="find3__kicker">因此，大屏有必要，却又没那么必要。</p>
-        <p class="footnote">关系示意图，圆点＝熟客，方块＝固定摊位。乌中市集的管理大屏设在办公室内而非菜场门口。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 09 找价 03：三种价目表对比 ========== -->
-  <section class="slide slide--find4" id="s-find-4" data-chapter="act1">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">03</span> 摊位前的价目表</p>
-        <h2 class="h-xl">你走到摊位前，菜价的写法比想象中更多。</h2>
-        <p class="lede">你面前的纸质价目表和手写黑板仍然每天更新，电子价目屏的使用情况则因市场而异。</p>
-      </div>
-
-      <div class="boards">
-        <article class="board-col" data-reveal>
-          <div class="board-col__head"><h3>纸质价目表</h3><span class="board-col__tag">配备率 低</span></div>
-          <div class="board-ill board-ill--paper zoomable" data-zoom data-caption="花木市集摊位上的打印价目表，手写填写日期、产地与单价" tabindex="0" role="button" aria-label="点击放大：纸质价目表实拍"><span class="zoom-cta">点击放大</span>
-            <img class="board-photo" src="assets/img/real/price-paper.jpg" width="840" height="1450" alt="花木市集摊位上的打印价目表，手写填写日期、产地与单价" loading="lazy" decoding="async">
-          </div>
-          <dl class="metrics">
-            <div><dt>配备率</dt><dd><span class="pips" data-level="1"></span>低</dd></div>
-            <div><dt>更新频率</dt><dd><span class="pips" data-level="1"></span>低<em>打印出来后很少变动</em></dd></div>
-            <div><dt>呈现情况</dt><dd><span class="pips" data-level="2"></span>中<em>是否清晰随商户不同差异较大</em></dd></div>
-          </dl>
-        </article>
-
-        <article class="board-col" data-reveal>
-          <div class="board-col__head"><h3>小黑板价目表</h3><span class="board-col__tag">配备率 中</span></div>
-          <div class="board-ill board-ill--chalk" aria-hidden="true">
-            <div class="chalk-board"><i></i><i></i><i></i><i></i><span>今日</span></div>
-          </div>
-          <dl class="metrics">
-            <div><dt>配备率</dt><dd><span class="pips" data-level="2"></span>中<em>走访的 4 个菜场中有 2 个配有</em></dd></div>
-            <div><dt>更新频率</dt><dd><span class="pips" data-level="3"></span>高<em>基本一天一更新</em></dd></div>
-            <div><dt>呈现情况</dt><dd><span class="pips" data-level="2"></span>中<em>多为标准化表格，字迹有差异</em></dd></div>
-          </dl>
-        </article>
-
-        <article class="board-col board-col--digital" data-reveal>
-          <div class="board-col__head"><h3>电子价目表</h3><span class="board-col__tag">配备率 高</span></div>
-          <div class="board-ill board-ill--eink zoomable" data-zoom data-caption="花木市集摊位上的电子价目屏：上海青 5.98 元、芥菜 4.98 元、球生菜 6.80 元 / 500g" tabindex="0" role="button" aria-label="点击放大：电子价目屏实拍"><span class="zoom-cta">点击放大</span>
-            <img class="board-photo board-photo--eink" src="assets/img/real/price-eink.jpg" width="930" height="1200" alt="花木市集摊位上的电子价目屏，显示上海青、芥菜、球生菜的零售价" loading="lazy" decoding="async">
-          </div>
-          <dl class="metrics">
-            <div><dt>配备率</dt><dd><span class="pips" data-level="3"></span>高<em>100% 配备</em></dd></div>
-            <div><dt>更新频率</dt><dd><span class="pips" data-level="3"></span>高<em>基本一天一更新</em></dd></div>
-            <div><dt>呈现情况</dt><dd><span class="pips" data-level="1"></span>低<em>部分菜场可用屏幕仅 8/52</em></dd></div>
-          </dl>
-          <div class="sharebar" aria-label="部分菜场电子价目表可用比例 8/52，约 15%">
-            <span class="sharebar__fill" style="--p:15.4%"></span>
-            <b>8 / 52</b><em>≈ <span data-count="15">15</span>% 可用</em>
-          </div>
-        </article>
-      </div>
-
-      <div class="slide__foot slide__foot--row">
-        <p class="find4__kicker">你选定摊位后，问一句就够了——走访中，这也是最常见的问价方式。</p>
-        <p class="footnote">配备率来自走访观察，更新频率来自访谈；板面为走访实拍，价格仅作呈现方式示例。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 10 找价 04：复盘与结尾 ========== -->
-  <section class="slide slide--recap" id="s-find-5" data-chapter="act1">
-    <div class="slide__inner recap">
-      <div class="recap__head">
-        <p class="eyebrow"><span class="tag">04</span> 复盘</p>
-        <h2 class="h-xl">你找到了青菜的价格，再回头看看这一路。</h2>
-        <p class="lede">你看到的公示有其必要性；但目前现场的使用和维护情况并不太尽如人意。</p>
-      </div>
-
-      <div class="scurve" data-recap data-reveal>
-        <svg class="scurve__svg" viewBox="0 0 1000 200" aria-hidden="true">
-          <path class="scurve__path" d="M60 56 C 200 56, 210 152, 360 152 S 520 56, 660 56 S 820 152, 940 152" fill="none" stroke="#293B2D" stroke-width="2" stroke-dasharray="7 8"/>
+      <figure class="route-art">
+        <svg viewBox="0 0 560 520" aria-hidden="true">
+          <path class="route-line" d="M54 430 C130 392 150 318 232 322 C318 326 306 236 382 222 C452 208 482 150 474 78" fill="none" stroke="#293B2D" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 16"/>
+          <g fill="#DCE0C8" stroke="#293B2D" stroke-width="4">
+            <rect x="62" y="398" width="58" height="52" rx="4"/><rect x="196" y="288" width="58" height="52" rx="4"/>
+            <rect x="346" y="188" width="58" height="52" rx="4"/><rect x="436" y="46" width="58" height="52" rx="4"/>
+          </g>
+          <g fill="#B85236" stroke="#293B2D" stroke-width="3">
+            <circle cx="92" cy="360" r="12"/><circle cx="148" cy="332" r="10"/><circle cx="226" cy="246" r="13"/><circle cx="290" cy="262" r="10"/>
+            <circle cx="336" cy="150" r="12"/><circle cx="404" cy="160" r="10"/><circle cx="464" cy="120" r="11"/><circle cx="424" cy="96" r="8"/>
+          </g>
+          <path d="M510 360 c-16 8-16 36 0 44 c16-8 16-36 0-44Z" fill="#B7C581" stroke="#293B2D" stroke-width="4"/>
+          <path d="M510 404v16" stroke="#293B2D" stroke-width="4" stroke-linecap="round"/>
+          <text x="510" y="446" text-anchor="middle" font-size="15" fill="#293B2D">新人</text>
         </svg>
-        <div class="scurve__nodes" role="tablist" aria-label="复盘找价之旅四个节点">
-          <button class="scurve__node is-on" type="button" role="tab" aria-selected="true" data-recap="0" style="--x:6%;--y:28%"><span>1</span><b>门口大屏</b></button>
-          <button class="scurve__node" type="button" role="tab" aria-selected="false" tabindex="-1" data-recap="1" style="--x:36%;--y:76%"><span>2</span><b>四块大屏</b></button>
-          <button class="scurve__node" type="button" role="tab" aria-selected="false" tabindex="-1" data-recap="2" style="--x:66%;--y:28%"><span>3</span><b>熟客网络</b></button>
-          <button class="scurve__node" type="button" role="tab" aria-selected="false" tabindex="-1" data-recap="3" style="--x:94%;--y:76%"><span>4</span><b>摊位价目表</b></button>
-        </div>
-        <div class="scurve__pop" role="tabpanel" aria-live="polite"><b id="scurveTitle">1 · 门口大屏</b><span id="scurveText">四个栏目，参考度多为低；找到青菜价，走到摊位前仍可能要再问一句。</span></div>
-      </div>
+        <figcaption>关系示意图，圆点＝熟客，方块＝固定摊位。乌中市集的管理大屏设在办公室内而非菜场门口。</figcaption>
+      </figure>
+    </div>
+  </article>
 
-      <div class="recap__end" data-reveal>
-        <p class="recap__line">当然，这一切对你来说问题不大，因为你已经成功地知道了青菜的价格。</p>
-        <p class="recap__cta">现在，你可以拿出钱包，开始今天的第一次交易了。<span aria-hidden="true">→</span></p>
+  <article class="spread spread--pin spread--tags" id="find-tags" data-frame="on" data-act="find" data-title="三种价签" data-scene="tags" style="--flow:240vh">
+    <div class="pin__stage">
+      <div class="spread__inner tags-wrap">
+        <div class="tags-head">
+          <span class="spread__no">04</span>
+          <p class="eyebrow">摊位前的价目表</p>
+          <h2 class="title">到了摊前，再看价签</h2>
+          <p class="narration">你面前的纸质价目表和手写黑板仍然每天更新，电子价目屏的使用情况则因市场而异。</p>
+        </div>
+        <div class="tags-window">
+          <div class="tags-track" data-tags-track>
+            <section class="tag-panel tag-panel--paper" data-tag="0">
+              <figure class="tag-photo zoomable" data-zoom data-caption="花木市集摊位上的打印价目表，手写填写日期、产地与单价" tabindex="0" role="button" aria-label="点击放大：纸质价目表实拍">
+                <img srcset="assets/img/resp/price-paper-480.webp 480w, assets/img/resp/price-paper-640.webp 640w" sizes="(max-width: 768px) 92vw, 420px" src="assets/img/resp/price-paper-640.webp" width="840" height="1450" alt="花木市集摊位上的打印价目表，手写填写日期、产地与单价" loading="lazy" decoding="async">
+              </figure>
+              <div class="tag-note"><h3>纸质价目表</h3><dl><div><dt>配备率</dt><dd>低</dd></div><div><dt>更新频率</dt><dd>低 · 打印出来后很少变动</dd></div><div><dt>呈现情况</dt><dd>中 · 是否清晰随商户不同差异较大</dd></div></dl></div>
+            </section>
+            <section class="tag-panel tag-panel--chalk" data-tag="1">
+              <div class="chalkboard" aria-hidden="true">
+                <span>今日</span><b>价目表</b>
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+                <em>手写 · 一天一更新</em>
+              </div>
+              <div class="tag-note"><h3>小黑板价目表</h3><dl><div><dt>配备率</dt><dd>中 · 走访的 4 个菜场中有 2 个配有</dd></div><div><dt>更新频率</dt><dd>高 · 基本一天一更新</dd></div><div><dt>呈现情况</dt><dd>中 · 多为标准化表格，字迹有差异</dd></div></dl></div>
+            </section>
+            <section class="tag-panel tag-panel--eink" data-tag="2">
+              <figure class="tag-photo zoomable" data-zoom data-caption="花木市集摊位上的电子价目屏：上海青 5.98 元、芥菜 4.98 元、球生菜 6.80 元 / 500g" tabindex="0" role="button" aria-label="点击放大：电子价目屏实拍">
+                <img srcset="assets/img/resp/price-eink-480.webp 480w, assets/img/resp/price-eink-640.webp 640w" sizes="(max-width: 768px) 92vw, 420px" src="assets/img/resp/price-eink-640.webp" width="930" height="1200" alt="花木市集摊位上的电子价目屏，显示上海青、芥菜、球生菜的零售价" loading="lazy" decoding="async">
+              </figure>
+              <div class="tag-note">
+                <h3>电子价目表</h3>
+                <dl><div><dt>配备率</dt><dd>高 · 100% 配备</dd></div><div><dt>更新频率</dt><dd>高 · 基本一天一更新</dd></div><div><dt>呈现情况</dt><dd>低 · 部分菜场可用屏幕仅 8 / 52</dd></div></dl>
+                <p class="tag-big">8 / 52 <small>≈ 15% 可用</small></p>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="tags-foot">
+          <p class="tags-line">你选定摊位后，问一句就够了——走访中，这也是最常见的问价方式。</p>
+          <p class="footnote">配备率来自走访观察，更新频率来自访谈；板面为走访实拍，价格仅作呈现方式示例。</p>
+        </div>
       </div>
     </div>
-  </section>
+  </article>
 
+  <article class="spread spread--quiet spread--recap" id="find-recap" data-frame="on" data-act="find" data-title="问过价" data-scene="recap">
+    <div class="spread__inner recap-spread">
+      <span class="spread__no">05</span>
+      <p class="eyebrow">复盘</p>
+      <h2 class="display display--line" data-split>问过价，<br>把青菜递给摊主。</h2>
+      <p class="narration recap-lede">你看到的公示有其必要性；但目前现场的使用和维护情况并不太尽如人意。</p>
+      <ol class="recap-notes">
+        <li><b>1 门口大屏</b>四个栏目，参考度多为低；找到青菜价，走到摊位前仍可能要再问一句。</li>
+        <li><b>2 四块大屏</b>仅一块正常展示；停留阅读者不到路过总人数的 5%。</li>
+        <li><b>3 熟客网络</b>大多数是熟客；大屏有必要，却又没那么必要。</li>
+        <li><b>4 摊位价目表</b>纸质、小黑板、电子并存；选定摊位后，问一句就够了。</li>
+      </ol>
+      <p class="recap-end">当然，这一切对你来说问题不大，因为你已经成功地知道了青菜的价格。现在，你可以拿出钱包，开始今天的第一次交易了。<a class="leaf-link" href="#act-scale" aria-label="进入第二幕 过秤"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-leaf"/></svg></a></p>
+    </div>
+  </article>
+</section>
 
-  <!-- ==================================================================
-       第二幕 · 过秤
-       ================================================================== -->
-  <section class="slide slide--photo slide--act slide--act2" id="s-act2" data-chapter="act2">
-    <figure class="slide__bg">
-      <img src="assets/img/scale.jpg" width="2400" height="3600" alt="菜摊上的秤，旁边是成筐的番茄和青椒" loading="lazy" decoding="async">
-    </figure>
-    <div class="slide__scrim slide__scrim--act" aria-hidden="true"></div>
-    <div class="act__overlay">
-      <p class="act__no">第二幕</p>
-      <h2 class="act__title" data-split-lines><span class="line">过秤</span></h2>
-      <p class="act__sub">你把青菜放上秤。</p>
+<!-- 第二幕 · 过秤 -->
+<section class="act act--scale" id="act-scale" data-act="scale">
+
+  <article class="spread spread--photo spread--act-cover" id="scale-cover" data-frame="off" data-act="scale" data-title="第二幕 过秤" data-scene="cover2">
+    <figure class="photo-bg"><img srcset="assets/img/resp/scale-960.webp 960w, assets/img/resp/scale-1440.webp 1440w, assets/img/resp/scale-2000.webp 2000w" sizes="100vw" src="assets/img/resp/scale-2000.webp" width="2400" height="3600" alt="菜摊上的秤，旁边是成筐的番茄和青椒" loading="lazy" decoding="async"></figure>
+    <div class="photo-scrim photo-scrim--act" aria-hidden="true"></div>
+    <div class="act-cover__inner">
+      <p class="act-no">第二幕</p>
+      <h2 class="act-title" data-split>过秤</h2>
+      <p class="act-line">你把青菜放上秤。</p>
     </div>
     <p class="photo-credit">图：mathieu gauzy / Unsplash</p>
-  </section>
+  </article>
 
-<!-- 第二幕 01：投资构成 -->
-  <section class="slide slide--invest" id="s-scale-1" data-chapter="act2">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">01</span> 改造账单</p>
-        <h2 class="h-xl">你还没走到摊位，先看看这台秤背后的账。</h2>
-        <p class="lede">以崇明区中兴镇农贸市场 2023 年改造方案为例：智慧管理系统约占整个工程投资的 11%，电子秤占智慧系统的 71.46%。</p>
-      </div>
-
-      <div class="invest" data-reveal>
-        <div class="invest__panel">
-          <p class="invest__label">整体改造工程</p>
-          <p class="invest__big">364.96<small>万元</small></p>
-          <div class="invest__bar">
-            <span class="invest__slice" style="--w:11%"><em>智慧管理系统 40.02 万元 · 约 11%</em></span>
-            <span class="invest__rest">其余改造及相关费用 324.94 万元</span>
-          </div>
+  <article class="spread spread--pin spread--weigh" id="scale-weigh" data-frame="on" data-act="scale" data-title="青菜上秤" data-scene="weigh" style="--flow:250vh">
+    <div class="pin__stage">
+      <div class="spread__inner weigh-spread">
+        <div class="weigh-head">
+          <span class="spread__no">01</span>
+          <p class="eyebrow">电子秤</p>
+          <h2 class="title">青菜上秤，谁来认菜？</h2>
+          <p class="narration">青菜到了秤盘上，摊主要做的第一件事是认菜。花木市集的识别秤能给出候选品类，最后仍由人点选。也有商户告诉我们，平时用得最多的还是称重和调参数。</p>
         </div>
-
-        <div class="invest__arrow" aria-hidden="true">→</div>
-
-        <div class="invest__panel invest__panel--zoom">
-          <p class="invest__label">智慧管理系统 · 放大</p>
-          <p class="invest__big">40.02<small>万元</small></p>
-          <div class="tm">
-            <div class="tm__block tm__block--scales">
-              <b>23.2<small>万元</small></b>
-              <span>普通智慧电子秤 · 57.97%</span>
-              <em>58 套 × 4000 元</em>
-            </div>
-            <div class="tm__col">
-              <div class="tm__block tm__block--identify">
-                <b>5.4<small>万元</small></b>
-                <span>带识别功能电子秤 · 13.49%</span>
-                <em>12 套 × 4500 元</em>
-              </div>
-              <div class="tm__block tm__block--bigdata">
-                <b>5<small>万元</small></b>
-                <span>大数据分析平台 · 12.49%</span>
-                <em>1 套 × 50000 元</em>
+        <div class="weigh-stage" data-weigh>
+          <div class="weigh-illustration" aria-hidden="true">
+            <span class="weigh-leaf" data-weigh-leaf><svg viewBox="0 0 64 64"><use href="#v-leaf"/></svg></span>
+            <div class="scale-box">
+              <div class="scale-pan"><i></i></div>
+              <div class="scale-display">
+                <span class="micro">识别流程 · 示意</span>
+                <b id="flowCount">第 1 步 / 7</b>
+                <span id="flowText">摄像头</span>
               </div>
             </div>
           </div>
-          <p class="tm-hint"><span class="cta-pill cta-pill--sm">点击色块</span> 查看采购数量、单价与占比</p>
-          <div class="tm-strip">
-            <div class="tm-mini" style="--w:6.3"><b>2.52 万</b><span>客流采集 · 6.3%</span><em>12 套 × 2100 元</em></div>
-            <div class="tm-mini" style="--w:3.75"><b>1.5 万</b><span>弱电布线 · 3.75%</span><em>1 项 × 15000 元</em></div>
-            <div class="tm-mini" style="--w:2.25"><b>0.9 万</b><span>农残检测 · 2.25%</span></div>
-            <div class="tm-mini" style="--w:1.25"><b>0.5 万</b><span>信息化平台 · 1.25%</span></div>
-            <div class="tm-mini tm-mini--hot" style="--w:1.25"><b>0.5 万</b><span>公示大屏 · 1.25%</span></div>
-            <div class="tm-mini" style="--w:1.25"><b>0.5 万</b><span>展示系统 · 1.25%</span></div>
-          </div>
-          <div class="tm-detail" id="tmDetail" aria-live="polite"><b>普通智慧电子秤</b><span>58 套 × 4000 元 = 23.2 万元 · 占 57.97%（电子秤合计 28.6 万元 · 71.46%）</span></div>
-        </div>
-      </div>
-
-      <div class="invest__viewbar" role="group" aria-label="费用视图">
-        <button class="view-btn is-on" type="button" data-view="flat" aria-pressed="true">平面矩形图</button>
-        <button class="view-btn" type="button" data-view="ledger" aria-pressed="false">账本隧道</button>
-      </div>
-      <div class="ledger-view" id="ledgerView" hidden>
-        <div class="ledger-stage" id="ledgerStage" aria-hidden="true"></div>
-        <div class="ledger-list" id="ledgerList" role="group" aria-label="智慧管理系统费用明细"></div>
-      </div>
-
-      <p class="footnote">数据来自《中兴镇农贸市场生态市集标准化改造工程可行性研究报告》（崇明区中兴镇人民政府 2023 年 7 月公开），正文第 40—44 页。市场信息公示大屏本身花费 5000 元；电子秤合计 28.6 万元（占智慧系统 71.46%）；其余改造及相关费用 324.94 万元。</p>
-    </div>
-  </section>
-
-
-  <!-- 第二幕 02：100% 与识别流程 -->
-  <section class="slide slide--hundred" id="s-scale-2" data-chapter="act2">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">02</span> 电子秤</p>
-        <h2 class="h-xl">四家菜场里，电子秤是配备最完善的智慧设备。</h2>
-      </div>
-
-      <div class="hundreds" data-reveal>
-        <div class="hundred"><b><span data-count="100">100</span>%</b><span>配备比例</span></div>
-        <div class="hundred"><b><span data-count="100">100</span>%</b><span>完好率</span></div>
-        <div class="hundred"><b><span data-count="100">100</span>%</b><span>使用率</span></div>
-      </div>
-
-      <div class="flow-wrap" data-flow data-reveal>
-        <div class="flow-left">
-          <p class="flow-hint"><span class="cta-pill cta-pill--sm">点击步骤</span> 或按「下一步」看识别流程</p>
-          <ol class="flow7 flow7--interactive" aria-label="电子秤识别流程">
-            <li><button type="button" data-step="0"><span>1</span><b>摄像头</b></button></li>
-            <li><button type="button" data-step="1"><span>2</span><b>菜品放到摄像头前</b></button></li>
-            <li><button type="button" data-step="2"><span>3</span><b>机器识别品类</b></button></li>
-            <li><button type="button" data-step="3"><span>4</span><b>屏幕显示细分产地与价格</b></button></li>
-            <li><button type="button" data-step="4"><span>5</span><b>人工选择</b></button></li>
-            <li><button type="button" data-step="5"><span>6</span><b>结合重量计算</b></button></li>
-            <li><button type="button" data-step="6"><span>7</span><b>最终结果</b></button></li>
-          </ol>
-          <div class="flow-bar">
+          <div class="weigh-steps" data-flow>
+            <ol class="flow7" aria-label="电子秤识别流程">
+              <li><button class="is-on" type="button" data-step="0"><span>1</span><b>摄像头</b></button></li>
+              <li><button type="button" data-step="1"><span>2</span><b>菜品放到摄像头前</b></button></li>
+              <li><button type="button" data-step="2"><span>3</span><b>机器识别品类</b></button></li>
+              <li><button type="button" data-step="3"><span>4</span><b>屏幕显示细分产地与价格</b></button></li>
+              <li><button type="button" data-step="4"><span>5</span><b>人工选择</b></button></li>
+              <li><button type="button" data-step="5"><span>6</span><b>结合重量计算</b></button></li>
+              <li><button type="button" data-step="6"><span>7</span><b>最终结果</b></button></li>
+            </ol>
             <button class="cta-btn" type="button" id="flowNext">下一步 →</button>
-            <p class="flow-now"><b id="flowCount">第 1 步 / 7</b><span id="flowText">摄像头</span></p>
+          </div>
+          <div class="weigh-photo" data-lens-wrap>
+            <figure class="real-photo zoomable" data-zoom data-caption="花木市集商户正在操作 AI 识别秤（局部裁切，已避开人脸）" tabindex="0" role="button" aria-label="点击放大：商户操作 AI 识别秤">
+              <img srcset="assets/img/resp/scale-ai-480.webp 480w, assets/img/resp/scale-ai-640.webp 640w" sizes="(max-width: 768px) 92vw, 420px" src="assets/img/resp/scale-ai-640.webp" width="850" height="640" alt="商户手指点选电子秤屏幕，秤盘上放着青菜，屏幕显示识别结果与价格" loading="lazy" decoding="async">
+            </figure>
+            <span class="lens" data-lens aria-hidden="true"></span>
+            <span class="micro lens-hint">实拍 · 拖动放大镜查看</span>
           </div>
         </div>
-        <figure class="real-photo flow-photo zoomable" data-zoom data-caption="花木市集商户正在操作 AI 识别秤（局部裁切，已避开人脸）" tabindex="0" role="button" aria-label="点击放大：商户操作 AI 识别秤">
-          <img src="assets/img/real/scale-ai.jpg" width="850" height="640" alt="商户手指点选电子秤屏幕，秤盘上放着青菜，屏幕显示识别结果与价格" loading="lazy" decoding="async">
-          <span class="zoom-cta">＋ 点击放大</span>
-          <figcaption>实拍 · 商户操作 AI 识别秤</figcaption>
-        </figure>
+        <div class="hundred-row" aria-label="四家菜场电子秤情况">
+          <span><b>100</b>% 配备比例</span><span><b>100</b>% 完好率</span><span><b>100</b>% 使用率</span>
+        </div>
+        <p class="footnote">商户只需在识别出的大类中细分产地，即可完成计价；但并非所有商户都会使用全部功能——有商户表示，自己只用称重和调整参数，日常操作和过去没有太大区别。</p>
       </div>
-
-      <p class="footnote">商户只需在识别出的大类中细分产地，即可完成计价；但并非所有商户都会使用全部功能——有商户表示，自己只用称重和调整参数，日常操作和过去没有太大区别。</p>
     </div>
-  </section>
+  </article>
 
-  <!-- 第二幕 03：成本 -->
-  <section class="slide slide--cost" id="s-scale-3" data-chapter="act2">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">03</span> 成本</p>
-        <h2 class="h-xl">这台秤的钱，由谁来出？</h2>
+  <article class="spread spread--facing" id="scale-facing" data-frame="on" data-act="scale" data-title="秤的另一面" data-scene="facing">
+    <div class="spread__inner facing-spread">
+      <span class="spread__no">02</span>
+      <p class="eyebrow">顾客一侧</p>
+      <h2 class="title">站在秤的另一面</h2>
+      <div class="scale-line" data-facing aria-label="10 台电子秤中 7 台正对消费者、3 台侧放">
+        <span class="scale-ico"><svg viewBox="0 0 64 56"><use href="#i-scale"/></svg></span>
+        <span class="scale-ico"><svg viewBox="0 0 64 56"><use href="#i-scale"/></svg></span>
+        <span class="scale-ico"><svg viewBox="0 0 64 56"><use href="#i-scale"/></svg></span>
+        <span class="scale-ico"><svg viewBox="0 0 64 56"><use href="#i-scale"/></svg></span>
+        <span class="scale-ico"><svg viewBox="0 0 64 56"><use href="#i-scale"/></svg></span>
+        <span class="scale-ico"><svg viewBox="0 0 64 56"><use href="#i-scale"/></svg></span>
+        <span class="scale-ico"><svg viewBox="0 0 64 56"><use href="#i-scale"/></svg></span>
+        <span class="scale-ico scale-ico--side"><svg viewBox="0 0 64 56"><use href="#i-scale"/></svg></span>
+        <span class="scale-ico scale-ico--side"><svg viewBox="0 0 64 56"><use href="#i-scale"/></svg></span>
+        <span class="scale-ico scale-ico--side"><svg viewBox="0 0 64 56"><use href="#i-scale"/></svg></span>
       </div>
-
-      <div class="cost" data-reveal>
-        <div class="receipts">
-          <div class="receipt">
-            <p class="receipt__k">商户承担</p>
-            <p class="receipt__name">智慧电子秤</p>
-            <p class="receipt__price"><span data-count="3750">3750</span><small>元 / 台</small></p>
-          </div>
-          <div class="receipt receipt--alt">
-            <p class="receipt__k">商户承担</p>
-            <p class="receipt__name">AI 智慧电子秤</p>
-            <p class="receipt__price"><span data-count="4600">4600</span><small>元 / 台</small></p>
-          </div>
-        </div>
-
-        <div class="cost__side">
-          <div class="cost__box">
-            <p class="cost__h">市场业主承担</p>
-            <ul class="chips"><li>智慧大屏</li><li>管理软件</li><li>巡检设备</li></ul>
-          </div>
-          <div class="cost__box cost__box--warn">
-            <p class="cost__h">持续的维护需求</p>
-            <ul class="chips"><li>设备老化</li><li>屏幕损坏</li><li>网络不稳定</li></ul>
-            <p class="cost__note">普陀区一份绩效评价报告记录：部分商户因使用不便而弃用电子秤。</p>
-          </div>
-        </div>
+      <div class="facing-figures">
+        <button class="ratio-toggle is-on" type="button" data-ratio="70" aria-pressed="true">70% 正对消费者</button>
+        <button class="ratio-toggle" type="button" data-ratio="30" aria-pressed="false">30% 侧放</button>
+        <p class="facing-big"><b>30</b><small>%</small></p>
+        <p class="narration">侧放在两个摊位中间的电子秤，很难直接看清屏幕；开口要求后，摊主随即转动了电子秤。</p>
       </div>
-
-      <p class="footnote">据澎湃研究所 2025 年调研，一台智慧电子秤售价 3750 元，AI 智慧电子秤 4600 元，均由商户自行承担。</p>
+      <div class="safe-notes">
+        <div class="safe-note safe-note--1"><span>安心</span><h3>防篡改</h3><p>出厂锁定后无法非法拆卸，否则自动报警且无法重新启用。</p></div>
+        <div class="safe-note safe-note--2"><span>安心</span><h3>统一联网</h3><p>所有电子秤统一联网，确保显示菜价一致，防范“鬼秤”。</p></div>
+      </div>
+      <figure class="fold-photo">
+        <div class="real-photo zoomable" data-zoom data-caption="乌中市集电子秤屏幕左上角的中英双语服务提示" tabindex="0" role="button" aria-label="点击放大：乌中市集电子秤双语服务提示">
+          <img srcset="assets/img/resp/service-480.webp 480w" sizes="(max-width: 768px) 92vw, 420px" src="assets/img/resp/service-480.webp" width="610" height="320" alt="乌中市集电子秤屏幕左上角的双语服务提示：退换货、切块等" loading="lazy" decoding="async">
+        </div>
+        <figcaption>乌中市集 · 秤上彩蛋（实拍） · 退换货 / 切块</figcaption>
+      </figure>
+      <p class="footnote">30% 的电子秤屏幕初始未朝向消费者，来自走访的一家菜场观察，不代表四家平均。防篡改与联网信息来源：菜场管理人员访谈口述。</p>
+      <p class="recap-end">称重、报价、付款——对你来说交易结束了；对菜场而言，一条新的交易记录刚刚产生。<span aria-hidden="true">→</span></p>
     </div>
-  </section>
+  </article>
 
-  <!-- 第二幕 04：70/30、安心与彩蛋 -->
-  <section class="slide slide--facing" id="s-scale-4" data-chapter="act2">
-    <div class="slide__inner">
-      <div class="find3">
-        <div>
-          <p class="eyebrow"><span class="tag">04</span> 顾客一侧</p>
-          <h2 class="h-lg">你递过青菜，30% 的秤面却没对着你。</h2>
-          <div class="scale-grid" data-reveal aria-label="10 台电子秤中 7 台正对消费者、3 台侧放">
-            <div class="scale-row">
-              <span class="scale-icon"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg></span>
-              <span class="scale-icon"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg></span>
-              <span class="scale-icon"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg></span>
-              <span class="scale-icon"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg></span>
-              <span class="scale-icon"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg></span>
-              <span class="scale-icon"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg></span>
-              <span class="scale-icon"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg></span>
-              <span class="scale-icon scale-icon--side"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg></span>
-              <span class="scale-icon scale-icon--side"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg></span>
-              <span class="scale-icon scale-icon--side"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#i-scale"/></svg></span>
-            </div>
-            <div class="scale-legend">
-              <button class="ratio-toggle is-on" type="button" data-ratio="70"><i class="dot dot--ink"></i>70% 正对消费者</button>
-              <button class="ratio-toggle" type="button" data-ratio="30"><i class="dot dot--tomato"></i>30% 侧放</button>
-              <b>30<small>%</small></b>
-            </div>
-          </div>
-          <p class="find3__kicker">侧放在两个摊位中间的电子秤，很难直接看清屏幕；开口要求后，摊主随即转动了电子秤。</p>
+  <article class="spread spread--pin spread--ledger" id="scale-ledger" data-frame="on" data-act="scale" data-title="改造账单" data-scene="ledger" style="--flow:260vh">
+    <div class="pin__stage">
+      <div class="spread__inner ledger-spread">
+        <div class="ledger-head">
+          <span class="spread__no">03</span>
+          <p class="eyebrow">改造账单</p>
+          <h2 class="title">一台秤在改造账上占多少？</h2>
+          <p class="narration">以崇明区中兴镇农贸市场 2023 年改造方案为例：智慧管理系统约占整个工程投资的 11%，电子秤占智慧系统的 71.46%。</p>
         </div>
-
-        <div class="facing__right">
-          <div class="safe-card" data-reveal>
-            <span class="safe-card__tag">安心</span>
-            <h3>防篡改</h3>
-            <p>出厂锁定后无法非法拆卸，否则自动报警且无法重新启用。</p>
+        <div class="ledger-sheet" data-ledger>
+          <div class="cost-stages" role="group" aria-label="费用层级">
+            <button type="button" aria-pressed="true">整体工程</button>
+            <button type="button" aria-pressed="false">智慧管理系统</button>
+            <button type="button" aria-pressed="false">电子秤</button>
           </div>
-          <div class="safe-card safe-card--alt" data-reveal>
-            <span class="safe-card__tag">安心</span>
-            <h3>统一联网</h3>
-            <p>所有电子秤统一联网，确保显示菜价一致，防范“鬼秤”。</p>
+          <div class="cost-focus" aria-live="polite">
+            <p id="costScope">整体改造工程</p>
+            <p class="cost-amount"><strong id="costAmount">364.96</strong><small>万元</small></p>
+            <div class="cost-track"><span></span></div>
+            <p id="costCaption">其中 40.02 万元用于智慧管理系统，约占工程投资的 11%。</p>
           </div>
-          <div class="egg" data-reveal>
-            <p class="egg__k">乌中市集 · 秤上彩蛋（实拍）</p>
-            <figure class="real-photo egg__photo zoomable" data-zoom data-caption="乌中市集电子秤屏幕左上角的中英双语服务提示" tabindex="0" role="button" aria-label="点击放大：乌中市集电子秤双语服务提示"><img src="assets/img/real/service.jpg" width="610" height="320" alt="乌中市集电子秤屏幕左上角的双语服务提示：退换货、切块等" loading="lazy" decoding="async"><span class="zoom-cta">点击放大</span></figure>
-            <div class="egg__tags"><span>退换货</span><span>切块</span></div>
-          </div>
-          <p class="footnote">防篡改与联网信息来源：菜场管理人员访谈口述。</p>
+          <details class="ledger-details">
+            <summary>查阅采购项目与单价</summary>
+            <div class="ledger-list" id="ledgerList" role="group" aria-label="智慧管理系统费用明细"></div>
+            <p class="ledger-detail" id="tmDetail"></p>
+          </details>
         </div>
+        <p class="footnote">数据来自《中兴镇农贸市场生态市集标准化改造工程可行性研究报告》（崇明区中兴镇人民政府 2023 年 7 月公开），正文第 40—44 页。市场信息公示大屏本身花费 5000 元；电子秤合计 28.6 万元（占智慧系统 71.46%）；其余改造及相关费用 324.94 万元。</p>
       </div>
-
-      <p class="recap__cta facing__end">称重、报价、付款——对你来说交易结束了；对菜场而言，一条新的交易记录刚刚产生。<span aria-hidden="true">→</span></p>
     </div>
-  </section>
+  </article>
 
-  <!-- ==================================================================
-       第三幕 · 算账
-       ================================================================== -->
-  <section class="slide slide--photo slide--act slide--act3" id="s-act3" data-chapter="act3">
-    <figure class="slide__bg">
-      <img src="assets/img/vendor.jpg" width="2400" height="1597" alt="菜摊上摆满番茄、彩椒、西兰花、南瓜与卷心菜" loading="lazy" decoding="async">
-    </figure>
-    <div class="slide__scrim slide__scrim--act" aria-hidden="true"></div>
-    <div class="act__overlay">
-      <p class="act__no">第三幕</p>
-      <h2 class="act__title" data-split-lines><span class="line">算账</span></h2>
-      <p class="act__sub">你付了钱，这笔交易去了哪里？</p>
+  <article class="spread spread--quiet spread--whopays" id="scale-cost" data-frame="on" data-act="scale" data-title="谁出钱" data-scene="whopays">
+    <div class="spread__inner whopays-spread">
+      <span class="spread__no">04</span>
+      <p class="eyebrow">成本</p>
+      <h2 class="title">这台秤的钱，由谁来出？</h2>
+      <div class="receipt-type">
+        <p><span>智慧电子秤</span><b>3750</b><small>元 / 台</small><em>商户承担</em></p>
+        <p><span>AI 智慧电子秤</span><b>4600</b><small>元 / 台</small><em>商户承担</em></p>
+        <p class="receipt-type__soft"><span>智慧大屏 · 管理软件 · 巡检设备</span><em>市场业主承担</em></p>
+      </div>
+      <p class="narration">据澎湃研究所 2025 年调研，一台智慧电子秤售价 3750 元，AI 智慧电子秤 4600 元，均由商户自行承担。</p>
+      <p class="maintain-words" aria-label="持续的维护需求">持续的维护需求 <i>设备老化</i> <i>屏幕损坏</i> <i>网络不稳定</i></p>
+      <p class="footnote">普陀区一份绩效评价报告记录：部分商户因使用不便而弃用电子秤。</p>
+    </div>
+  </article>
+</section>
+
+<!-- 第三幕 · 算账 -->
+<section class="act act--account" id="act-account" data-act="account">
+
+  <article class="spread spread--photo spread--act-cover" id="account-cover" data-frame="off" data-act="account" data-title="第三幕 算账" data-scene="cover3">
+    <figure class="photo-bg"><img srcset="assets/img/resp/vendor-960.webp 960w, assets/img/resp/vendor-1440.webp 1440w, assets/img/resp/vendor-2000.webp 2000w" sizes="100vw" src="assets/img/resp/vendor-2000.webp" width="2400" height="1597" alt="菜摊上摆满番茄、彩椒、西兰花、南瓜与卷心菜" loading="lazy" decoding="async"></figure>
+    <div class="photo-scrim photo-scrim--act" aria-hidden="true"></div>
+    <div class="act-cover__inner">
+      <p class="act-no">第三幕</p>
+      <h2 class="act-title" data-split>算账</h2>
+      <p class="act-line">你付了钱，这笔交易去了哪里？</p>
     </div>
     <p class="photo-credit">图：Alexandr Podvalny / Unsplash</p>
-  </section>
+  </article>
 
-  <!-- 第三幕 01：记录汇聚 -->
-  <section class="slide slide--record" id="s-account-1" data-chapter="act3">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">01</span> 销售记录</p>
-        <h2 class="h-xl">你付完钱，一条记录刚刚开始。</h2>
-      </div>
-
-      <div class="record" data-reveal>
-        <blockquote class="record__quote">
-          <p>“将霜打青菜和番茄摆在摊位最显眼的位置，是因为手机小程序里能看到每天的销售数据，备货、记账都有了参考。”</p>
-          <footer>景忠英 · 黄浦区巨鹿马立斯菜场蔬菜摊主 · 2023 年采访</footer>
-        </blockquote>
-
-        <div class="record__flow">
-          <div class="tx-card">
-            <p class="tx-card__k">一笔交易</p>
-            <ul><li>商品名称</li><li>单价</li><li>重量</li><li>金额</li><li>交易时间</li></ul>
-          </div>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <div class="sales-table">
-            <p class="sales-table__k">当天商品销售记录</p>
-            <div class="sales-table__row sales-table__row--head"><span>商品</span><span>单价</span><span>重量</span><span>金额</span><span>时间</span></div>
-            <div class="sales-table__row"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="sales-table__row"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="sales-table__row"><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <span class="flow-arrow" aria-hidden="true">→</span>
-          <div class="record__out">
-            <div class="record__pill">均价 / 中位数</div>
-            <div class="record__pill record__pill--tomato">校准平价区菜品定价</div>
-          </div>
+  <article class="spread spread--pin spread--record" id="account-record" data-frame="on" data-act="account" data-title="销售记录" data-scene="record" style="--flow:240vh">
+    <div class="pin__stage">
+      <div class="spread__inner record-spread">
+        <div class="record-head">
+          <span class="spread__no">01</span>
+          <p class="eyebrow">销售记录</p>
+          <h2 class="title">付过钱，后台添了一笔</h2>
+          <p class="narration">这笔钱从你手里付出去，在摊位上便多了一条销售记录。走访中，有管理人员介绍，他们会参考智能秤采集的成交价，计算均价或中位数，再据此校准平价区的菜价。</p>
         </div>
-      </div>
-
-      <p class="footnote">不同摊位的交易信息汇集到后台后，管理人员可了解各类商品的销售情况和价格变化；走访时，有管理人员介绍，会参考智能秤采集的成交价算出均价或中位数，用于校准平价区的菜品定价。</p>
-    </div>
-  </section>
-
-  <section class="slide slide--fair" id="s-account-2" data-chapter="act3">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">02</span> 平价菜</p>
-        <h2 class="h-xl">你路过平价区，价格为什么能更低？</h2>
-      </div>
-
-      <div class="fair fair--3" data-reveal>
-        <div class="fair__stat">
-          <p class="fair__who">花木幸福里樱花市集</p>
-          <b>180<small>㎡</small></b>
-          <span>平价菜专区</span>
-          <em>花木幸福里樱花市集</em>
-        </div>
-        <div class="fair__stat">
-          <p class="fair__who">花木幸福里樱花市集</p>
-          <b>80<small>余种</small></b>
-          <span>每日供应的平价蔬菜</span>
-          <em>花木幸福里樱花市集</em>
-        </div>
-        <div class="fair__range">
-          <p class="fair__k">江桥、西郊批发市场 · 加价幅度</p>
-          <div class="range">
-            <span class="range__fill"></span>
-            <span class="range__tick" style="left:15%">15%</span>
-            <span class="range__tick range__tick--end" style="left:20%">20%</span>
-          </div>
-          <em>依集团旗下江桥、西郊等批发市场</em>
-        </div>
-      </div>
-
-      <div class="fair2" data-reveal>
-        <div class="fair2__card">
-          <p class="fair2__k">浦东新区平价菜柜 · 20 个基本品种：约三成品种，约一半销量</p>
-          <div class="ratio">
-            <div class="ratio__row"><span>品种数</span><div class="ratio__bar"><i class="ratio__fill" style="--w:31%"></i></div><b>约 30%<small>20 / 六七十种</small></b></div>
-            <div class="ratio__row"><span>销量</span><div class="ratio__bar"><i class="ratio__fill ratio__fill--red" style="--w:50%"></i></div><b>约 50%<small>占总体销量</small></b></div>
-          </div>
-          <p class="fair2__note">在售品种平均六七十种；20 个基本品种全年均价比市场价低约 20%，每周按区发改委价格下调 20% 定指导价。</p>
-        </div>
-
-        <div class="fair2__card">
-          <p class="fair2__k">浦东新区平价菜柜 · 评分细则（满分 100 分）</p>
-          <div class="scorebar" role="img" aria-label="满分100分：管理规范20、食品安全15、保供稳价35、产销对接10、居民满意度20">
-            <span style="--w:20;--c:#B85236">管理规范 20</span>
-            <span style="--w:15;--c:#C7A34D">食品安全 15</span>
-            <span style="--w:35;--c:#586447">保供稳价 35</span>
-            <span style="--w:10;--c:#7F9050">产销对接 10</span>
-            <span style="--w:20;--c:#B7C581">满意度 20</span>
-          </div>
-          <ul class="score-rules">
-            <li><b>年零售量 ≥ 50 吨</b>，月均 ≥ 4.2 吨</li>
-            <li>使用率 100% 得 10 分</li>
-          </ul>
-          <button class="cta-btn" type="button" data-modal-title="平价菜柜评分细则" data-modal-body="&lt;p&gt;《2024 年度浦东新区“菜篮子”工作考核方案》附件 4，满分 100 分：&lt;/p&gt;&lt;ul class=&quot;modal-list&quot;&gt;&lt;li&gt;管理规范 20 分&lt;/li&gt;&lt;li&gt;食品安全 15 分&lt;/li&gt;&lt;li&gt;保供稳价 35 分：年零售量 ≥ 50 吨、月均 ≥ 4.2 吨；20 个监测品种均价低于区发改委均价 20% 得 15 分&lt;/li&gt;&lt;li&gt;产销对接 10 分：叶菜 ≥ 6 种、绿叶菜 ≥ 3 种、地产菜 6 种&lt;/li&gt;&lt;li&gt;居民满意度 20 分：满意度 &gt; 90 分得 15 分&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;使用率达 100% 得 10 分。&lt;/p&gt;">展开评分细则 →</button>
-        </div>
-      </div>
-
-      <p class="footnote">数据来源：浦东新区商务委 2024-08-29 报道（20 个基本品种、在售六七十种、销量约 50%）；《2024 年度浦东新区“菜篮子”工作考核方案》附件 4。花木数据来自 2026 年政府开放月活动报道。</p>
-    </div>
-  </section>
-
-
-  <!-- 第三幕 03：数据对接 -->
-  <section class="slide slide--access" id="s-account-3" data-chapter="act3">
-    <div class="slide__inner access">
-      <div class="access__left">
-        <p class="eyebrow"><span class="tag">03</span> 数据对接</p>
-        <h2 class="h-xl">你看到的价格，后台真的接上了吗？</h2>
-        <div class="access__dots" data-reveal aria-label="8 家菜场中 6 家未接入、2 家已接入">
-          <span class="acc-dot"></span><span class="acc-dot"></span><span class="acc-dot"></span><span class="acc-dot"></span>
-          <span class="acc-dot"></span><span class="acc-dot"></span>
-          <span class="acc-dot acc-dot--on"></span><span class="acc-dot acc-dot--on"></span>
-        </div>
-        <div class="access__legend">
-          <span><i class="dot dot--line"></i>未接入（6 家，含真如高陵集市）</span>
-          <span><i class="dot dot--ink"></i>已接入（2 家）</span>
-        </div>
-        <p class="access__note">其中 5 家仍保有当年 5 月的完整销售额——但市场自身的经营记录，未必都对接进了管理系统。</p>
-      </div>
-
-      <div class="access__right">
-        <div class="report-card" data-reveal>
-          <p class="report-card__k">绩效评价报告 · C313 数据对接能力（权重 2 分，实得 1 分）</p>
-          <p class="report-card__t">普陀区 · 2025 年 7 月</p>
-          <p class="report-summary">8 家菜场中，桂巷市场、甘泉农贸市场已接入；其余 6 家未接入，含真如高陵集市。</p>
-          <button class="cta-btn" type="button" data-modal-title="普陀区绩效评价报告原文" data-modal-body="&lt;blockquote class=&quot;modal-quote&quot;&gt;“桂巷市场和甘泉农贸市场接入数据，枫桥农贸市场、洪新泰集市、永昌集市蓝田店、永昌集市龙盛店、永昌集市泰山店、真如高陵集市未接入数据。”&lt;/blockquote&gt;&lt;p&gt;——《政策支出绩效评价报告——菜场智慧化改造补贴》（2025 年 7 月）第 63—65 页；C313 数据对接能力权重 2 分，实得 1 分。&lt;/p&gt;">查看报告原文 →</button>
-        </div>
-        <p class="aside-note"><b>2026</b> 真如高陵集市再次启动升级改造，更新内容包括智慧管理平台及智能溯源秤。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 第三幕 04：审计 -->
-  <section class="slide slide--audit" id="s-account-4" data-chapter="act3">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">04</span> 平价菜柜</p>
-        <h2 class="h-xl">平价菜柜的价格和销量，真的达标了吗？</h2>
-      </div>
-
-      <div class="audit" data-reveal>
-        <div class="audit__chart" role="img" aria-label="2021 年 48 个、2023 年 35 个平价菜柜全年零售量未达到 50 吨">
-          <p class="audit__k">全年零售量未达 <strong>50 吨</strong> 规定要求的平价菜柜数（个）</p>
-          <div class="audit__bars">
-            <div class="audit__col" style="--h:100%">
-              <b><span data-count="48">48</span><small>个</small></b>
-              <span class="audit__bar"></span>
-              <em>2021 年</em>
+        <div class="tape-window">
+          <div class="tape-track" data-tape>
+            <div class="tape-beat tape-beat--1">
+              <span class="tape-no">一笔交易</span>
+              <dl><div><dt>商品名称</dt><dd>青菜</dd></div><div><dt>单价</dt><dd>—</dd></div><div><dt>重量</dt><dd>—</dd></div><div><dt>金额</dt><dd>—</dd></div><div><dt>交易时间</dt><dd>—</dd></div></dl>
+              <p class="micro">字段示意</p>
             </div>
-            <div class="audit__col" style="--h:73%">
-              <b><span data-count="35">35</span><small>个</small></b>
-              <span class="audit__bar"></span>
-              <em>2023 年</em>
+            <div class="tape-beat tape-beat--2">
+              <span class="tape-no">当天商品销售记录</span>
+              <dl class="tape-rows"><div><dt>商品</dt><dd>单价</dd><dd>重量</dd><dd>金额</dd><dd>时间</dd></div><div><dt>青菜</dt><dd>—</dd><dd>—</dd><dd>—</dd><dd>—</dd></div><div><dt>番茄</dt><dd>—</dd><dd>—</dd><dd>—</dd><dd>—</dd></div><div><dt>—</dt><dd>—</dd><dd>—</dd><dd>—</dd><dd>—</dd></div></dl>
+            </div>
+            <div class="tape-beat tape-beat--3">
+              <span class="tape-no">均价 / 中位数</span>
+              <p class="tape-big">成交价 <i>→</i> 均价 / 中位数</p>
+              <p class="micro">不同摊位的交易信息汇集到后台后，管理人员可了解各类商品的销售情况和价格变化。</p>
+            </div>
+            <div class="tape-beat tape-beat--4">
+              <span class="tape-no">校准平价区菜品定价</span>
+              <p class="tape-quote">“将霜打青菜和番茄摆在摊位最显眼的位置，是因为手机小程序里能看到每天的销售数据，备货、记账都有了参考。”</p>
+              <p class="micro">景忠英 · 黄浦区巨鹿马立斯菜场蔬菜摊主 · 2023 年采访</p>
             </div>
           </div>
         </div>
-
-        <div class="audit__side">
-          <div class="audit__card">
-            <p class="audit__card-k">走访观察</p>
-            <p>四家菜场的平价区，价格确实都显著更低。</p>
-          </div>
-          <div class="audit__card audit__card--warn">
-            <p class="audit__card-k">审计报告原文</p>
-            <blockquote class="audit-quote">“个别基础菜品的销售单价高于指导价。”</blockquote>
-            <p class="audit-quote-src">审计年度内平价菜柜平均在营数约 90 个。</p>
-          </div>
-          <p class="footnote">2025 年 9 月，浦东新区审计局公开的 2024 年度本级预算执行和其他财政收支审计工作报告。</p>
-        </div>
       </div>
     </div>
-  </section>
+  </article>
 
-  <!-- 第三幕 05：小票转场 -->
-  <section class="slide slide--ticket" id="s-account-5" data-chapter="act3">
-    <div class="slide__inner ticket">
-      <div class="ticket__receipt" data-reveal aria-label="电子秤打印出的购物小票示意">
-        <div class="receipt-paper">
-          <p class="receipt-paper__title">购物小票</p>
-          <p class="receipt-paper__sub">电子秤打印 · 示意</p>
+  <article class="spread spread--fair" id="account-fair" data-frame="on" data-act="account" data-title="平价菜柜" data-scene="fair">
+    <div class="spread__inner fair-spread">
+      <span class="spread__no">02</span>
+      <p class="eyebrow">平价菜</p>
+      <h2 class="title">成交价怎样走进平价菜柜</h2>
+      <p class="narration">花木幸福里樱花市集辟出了 180 平方米的平价菜专区，每天供应 80 余种蔬菜。换到浦东新区平价菜柜的统计口径，20 个基本品种约占品种数的三成，却贡献了约一半的销量。</p>
+      <div class="balance-art" data-balance>
+        <div class="balance-side balance-side--a"><span>品种数</span><b>约 30%</b><small>20 / 六七十种</small></div>
+        <div class="balance-pivot" aria-hidden="true"><i></i><svg viewBox="0 0 64 64"><use href="#v-leaf"/></svg></div>
+        <div class="balance-side balance-side--b"><span>销量</span><b>约 50%</b><small>占总体销量</small></div>
+      </div>
+      <ul class="veg-row" aria-hidden="true">
+        <li><svg viewBox="0 0 64 64"><use href="#v-leaf"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-carrot"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-tomato"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-eggplant"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-cabbage"/></svg></li>
+        <li><svg viewBox="0 0 64 64"><use href="#v-potato"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-broccoli"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-corn"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-pumpkin"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-mushroom"/></svg></li>
+        <li><svg viewBox="0 0 64 64"><use href="#v-chili"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-garlic"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-scallion"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-pear"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-peach"/></svg></li>
+        <li><svg viewBox="0 0 64 64"><use href="#v-strawberry"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-lemon"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-apple"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-onion"/></svg></li><li><svg viewBox="0 0 64 64"><use href="#v-leaf"/></svg></li>
+      </ul>
+      <div class="fair-notes">
+        <p>花木幸福里樱花市集 · <b>180 ㎡</b> 平价菜专区 · 每日供应 <b>80 余种</b> 平价蔬菜</p>
+        <p>江桥、西郊批发市场 · 加价幅度 <b>15%–20%</b>（依集团旗下江桥、西郊等批发市场）</p>
+        <p>在售品种平均六七十种；20 个基本品种全年均价比市场价低约 20%，每周按区发改委价格下调 20% 定指导价。</p>
+        <button class="cta-btn" type="button" data-modal-title="平价菜柜评分细则" data-modal-body="&lt;p&gt;《2024 年度浦东新区“菜篮子”工作考核方案》附件 4，满分 100 分：&lt;/p&gt;&lt;ul class=&quot;modal-list&quot;&gt;&lt;li&gt;管理规范 20 分&lt;/li&gt;&lt;li&gt;食品安全 15 分&lt;/li&gt;&lt;li&gt;保供稳价 35 分：年零售量 ≥ 50 吨、月均 ≥ 4.2 吨；20 个监测品种均价低于区发改委均价 20% 得 15 分&lt;/li&gt;&lt;li&gt;产销对接 10 分：叶菜 ≥ 6 种、绿叶菜 ≥ 3 种、地产菜 6 种&lt;/li&gt;&lt;li&gt;居民满意度 20 分：满意度 &gt; 90 分得 15 分&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;使用率达 100% 得 10 分。&lt;/p&gt;">展开评分细则 →</button>
+        <p class="footnote">数据来源：浦东新区商务委 2024-08-29 报道（20 个基本品种、在售六七十种、销量约 50%）；《2024 年度浦东新区“菜篮子”工作考核方案》附件 4。花木数据来自 2026 年政府开放月活动报道。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="spread spread--dark spread--access" id="account-access" data-frame="on" data-act="account" data-title="数据对接" data-scene="access">
+    <div class="spread__inner access-spread">
+      <span class="spread__no spread__no--light">03</span>
+      <p class="eyebrow eyebrow--light">数据对接</p>
+      <h2 class="title title--light">摊位与后台之间</h2>
+      <div class="access-dots" data-access aria-label="8 家菜场中 6 家未接入、2 家已接入">
+        <span class="acc-dot acc-dot--on"></span><span class="acc-dot acc-dot--on"></span>
+        <span class="acc-dot"></span><span class="acc-dot"></span><span class="acc-dot"></span><span class="acc-dot"></span><span class="acc-dot"></span><span class="acc-dot"></span>
+      </div>
+      <div class="access-copy">
+        <p class="narration nap--light">未接入（6 家，含真如高陵集市） · 已接入（2 家）。其中 5 家仍保有当年 5 月的完整销售额——但市场自身的经营记录，未必都对接进了管理系统。</p>
+        <p class="narration nap--light">绩效评价报告 · C313 数据对接能力（权重 2 分，实得 1 分）<br>普陀区 · 2025 年 7 月：8 家菜场中，桂巷市场、甘泉农贸市场已接入；其余 6 家未接入，含真如高陵集市。</p>
+        <button class="cta-btn" type="button" data-modal-title="普陀区绩效评价报告原文" data-modal-body="&lt;blockquote class=&quot;modal-quote&quot;&gt;“桂巷市场和甘泉农贸市场接入数据，枫桥农贸市场、洪新泰集市、永昌集市蓝田店、永昌集市龙盛店、永昌集市泰山店、真如高陵集市未接入数据。”&lt;/blockquote&gt;&lt;p&gt;——《政策支出绩效评价报告——菜场智慧化改造补贴》（2025 年 7 月）第 63—65 页；C313 数据对接能力权重 2 分，实得 1 分。&lt;/p&gt;">查看报告原文 →</button>
+        <p class="footnote footnote--light">2026 真如高陵集市再次启动升级改造，更新内容包括智慧管理平台及智能溯源秤。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="spread spread--quiet spread--audit" id="account-audit" data-frame="on" data-act="account" data-title="审计" data-scene="audit">
+    <div class="spread__inner audit-spread">
+      <span class="spread__no">04</span>
+      <p class="eyebrow">平价菜柜</p>
+      <h2 class="title">平价菜柜的价格和销量，真的达标了吗？</h2>
+      <blockquote class="audit-quote" data-split>“个别基础菜品的销售单价高于指导价。”</blockquote>
+      <div class="audit-figures">
+        <p class="audit-k">规定要求的平价菜柜数（个）</p>
+        <p class="audit-num audit-num--48"><b>48</b><small>2021 年</small></p>
+        <p class="audit-num audit-num--35"><b>35</b><small>2023 年</small></p>
+        <p class="audit-note">全年零售量未达 50 吨</p>
+      </div>
+      <p class="narration">走访观察：四家菜场的平价区，价格确实都显著更低。</p>
+      <p class="narration">审计年度内平价菜柜平均在营数约 90 个。2025 年 9 月，浦东新区审计局公开的 2024 年度本级预算执行和其他财政收支审计工作报告。</p>
+    </div>
+  </article>
+
+  <article class="spread spread--pin spread--ticket" id="account-ticket" data-frame="on" data-act="account" data-title="小票" data-scene="ticket" style="--flow:160vh">
+    <div class="pin__stage">
+      <div class="spread__inner ticket-spread">
+        <div class="ticket-sheet">
+          <p class="ticket-sheet__title">购物小票</p>
+          <p class="ticket-sheet__sub">电子秤打印 · 示意</p>
           <ul>
-            <li><span>商品名称</span><i></i></li>
-            <li><span>单价</span><i></i></li>
-            <li><span>重量</span><i></i></li>
-            <li><span>金额</span><i></i></li>
-            <li><span>交易时间</span><i></i></li>
+            <li><span>商品名称</span><i></i></li><li><span>单价</span><i></i></li><li><span>重量</span><i></i></li><li><span>金额</span><i></i></li><li><span>交易时间</span><i></i></li>
           </ul>
-          <div class="qr" aria-hidden="true"></div>
-          <p class="receipt-paper__qr">追溯二维码</p>
+          <p class="ticket-sheet__qr">追溯二维码</p>
+        </div>
+        <div class="ticket-copy">
+          <span class="spread__no">05</span>
+          <p class="eyebrow">小票</p>
+          <h2 class="title">把这张小票带回家</h2>
+          <p class="narration">菜装进袋里，摊主一天的生意还在继续。对买菜的人来说，此刻要留下的是刚刚那一笔：买的是什么，称了多少，又是按什么单价付的钱。</p>
+          <ul class="ticket-roles">
+            <li><b>摊主</b><span>回看一天的生意</span></li>
+            <li><b>管理人员</b><span>制定一段时间的菜价</span></li>
+            <li><b>你</b><span>需要核对刚才那一笔</span></li>
+          </ul>
+          <a class="next-link" href="#act-home">收起小票，回家 ↗</a>
         </div>
       </div>
-
-      <div class="ticket__text">
-        <p class="eyebrow"><span class="tag">05</span> 小票</p>
-        <h2 class="h-xl">临走前，你拿小票了吗？</h2>
-        <ul class="ticket__roles">
-          <li><b>摊主</b><span>回看一天的生意</span></li>
-          <li><b>管理人员</b><span>制定一段时间的菜价</span></li>
-          <li><b>你</b><span>需要核对刚才那一笔</span></li>
-        </ul>
-        <p class="footnote">报告与后台记录淡出，只留下最初购买青菜的那笔交易。</p>
-      </div>
     </div>
-  </section>
+  </article>
+</section>
 
-  <!-- ==================================================================
-       第四幕 · 回家
-       ================================================================== -->
-  <section class="slide slide--photo slide--act slide--act4" id="s-act4" data-chapter="act4">
-    <figure class="slide__bg">
-      <img src="assets/img/home.jpg" width="2400" height="3600" alt="厨房木桌上的布袋蔬菜：生菜、胡萝卜、土豆、四季豆与番茄" loading="lazy" decoding="async">
-    </figure>
-    <div class="slide__scrim slide__scrim--act" aria-hidden="true"></div>
-    <div class="act__overlay">
-      <p class="act__no">第四幕</p>
-      <h2 class="act__title" data-split-lines><span class="line">回家</span></h2>
-      <p class="act__sub">你拎着青菜回家，小票还在口袋里。</p>
+<!-- 第四幕 · 回家 -->
+<section class="act act--home" id="act-home" data-act="home">
+
+  <article class="spread spread--photo spread--act-cover" id="home-cover" data-frame="off" data-act="home" data-title="第四幕 回家" data-scene="cover4">
+    <figure class="photo-bg"><img srcset="assets/img/resp/home-960.webp 960w, assets/img/resp/home-1440.webp 1440w, assets/img/resp/home-2000.webp 2000w" sizes="100vw" src="assets/img/resp/home-2000.webp" width="2400" height="3600" alt="厨房木桌上的布袋蔬菜：生菜、胡萝卜、土豆、四季豆与番茄" loading="lazy" decoding="async"></figure>
+    <div class="photo-scrim photo-scrim--act" aria-hidden="true"></div>
+    <div class="act-cover__inner">
+      <p class="act-no">第四幕</p>
+      <h2 class="act-title" data-split>回家</h2>
+      <p class="act-line">青菜放上桌，再看看口袋里的小票。</p>
     </div>
     <p class="photo-credit">图：Anna Zagranichna / Unsplash</p>
-  </section>
+  </article>
 
-  <!-- 第四幕 01：小票与溯源链 -->
-  <section class="slide slide--trace" id="s-home-1" data-chapter="act4">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">01</span> 小票与溯源</p>
-        <h2 class="h-xl">手机上只看到付了多少钱；小票才有重量和单价。</h2>
-      </div>
-
-      <div class="trace" data-reveal>
-        <div class="trace__compare">
-          <figure class="real-photo real-photo--portrait zoomable" data-zoom data-caption="乌中市集购物小票（局部，电话已打码）" tabindex="0" role="button" aria-label="点击放大：乌中市集购物小票">
-            <img src="assets/img/real/receipt.jpg" width="930" height="1042" alt="乌中市集购物小票：水果的重量、单价、金额与追溯二维码" loading="lazy" decoding="async">
-            <span class="zoom-cta">＋ 点击放大</span>
+  <article class="spread spread--pin spread--trace" id="home-trace" data-frame="on" data-act="home" data-title="展开小票" data-scene="trace" style="--flow:230vh">
+    <div class="pin__stage">
+      <div class="spread__inner trace-spread">
+        <div class="trace-copy">
+          <span class="spread__no">01</span>
+          <p class="eyebrow">小票与溯源</p>
+          <h2 class="title">展开小票，核对刚才那一笔</h2>
+          <p class="narration">回到家，付款记录能告诉你付了多少钱。想核对重量和单价，还得展开纸票。下面这张票来自我们在乌中市集购买水果的一笔交易：扫码后可以看到批发市场，页面没有继续给出具体产区和种植基地。</p>
+          <div class="trace-chain" data-chain aria-label="反向溯源链：从消费者回到批发市场，再往前查不到">
+            <button class="chain-node chain-node--top" type="button" data-node="0"><span>1</span><b>种植基地</b><small>生长在哪里？</small><em>无进一步信息</em></button>
+            <button class="chain-node" type="button" data-node="1"><span>2</span><b>批发市场</b><small>扫码止于此</small></button>
+            <button class="chain-node" type="button" data-node="2"><span>3</span><b>菜场摊位</b><small>购买地点</small></button>
+            <button class="chain-node is-lit" type="button" data-node="3"><span>4</span><b>消费者</b><small>你在这里 ← 反向追溯，到这里停止</small></button>
+          </div>
+          <p class="narration">管理人员需要明确上一级供应方，以便出现食安问题时继续追查；消费者理解的“溯源”，更接近这颗水果究竟生长在哪里。</p>
+        </div>
+        <div class="trace-papers">
+          <figure class="real-photo trace-paper trace-paper--receipt zoomable" data-zoom data-caption="乌中市集购物小票（局部，电话已打码）" tabindex="0" role="button" aria-label="点击放大：乌中市集购物小票">
+            <img srcset="assets/img/resp/receipt-480.webp 480w, assets/img/resp/receipt-640.webp 640w" sizes="(max-width: 768px) 92vw, 420px" src="assets/img/resp/receipt-640.webp" width="930" height="1042" alt="乌中市集购物小票：水果的重量、单价、金额与追溯二维码" loading="lazy" decoding="async">
             <figcaption>实拍 · 购物小票（局部）</figcaption>
           </figure>
-          <figure class="real-photo real-photo--portrait zoomable" data-zoom data-caption="乌中市集扫码结果（个人信息已打码）" tabindex="0" role="button" aria-label="点击放大：扫码结果页面">
-            <img src="assets/img/real/scan.jpg" width="1280" height="1580" alt="扫码后的食品追溯平台页面：商品为水果，显示入库信息和集市信息，个人信息已打码" loading="lazy" decoding="async">
-            <span class="zoom-cta">＋ 点击放大</span>
+          <figure class="real-photo trace-paper trace-paper--scan zoomable" data-zoom data-caption="乌中市集扫码结果（个人信息已打码）" tabindex="0" role="button" aria-label="点击放大：扫码结果页面">
+            <img srcset="assets/img/resp/scan-480.webp 480w, assets/img/resp/scan-640.webp 640w, assets/img/resp/scan-960.webp 960w" sizes="(max-width: 768px) 92vw, 420px" src="assets/img/resp/scan-960.webp" width="1280" height="1580" alt="扫码后的食品追溯平台页面：商品为水果，显示入库信息和集市信息，个人信息已打码" loading="lazy" decoding="async">
             <figcaption>实拍 · 扫码结果（已打码）</figcaption>
           </figure>
-          <div class="scan-card scan-card--notes">
-            <p class="phone-card__k">手机付款记录</p>
-            <p class="phone-card__big">只看到付了多少钱</p>
-            <p class="scan-card__row"><span>扫码显示</span><b>同一家批发市场</b></p>
-            <p class="scan-card__row scan-card__row--muted"><span>具体产区</span><b>无进一步信息</b></p>
-            <p class="scan-card__row scan-card__row--muted"><span>种植基地</span><b>无进一步信息</b></p>
-            <p class="scan-card__tag">乌中市集购买水果</p>
-          </div>
-        </div>
-
-        <div class="chain" aria-label="果蔬流通示意：种植基地、批发市场、菜场摊位、消费者，本次扫码可追溯到批发市场">
-          <p class="chain-hint"><span class="cta-pill cta-pill--sm">点击节点</span> 反向追溯：从消费者回到批发市场，再往前查不到</p>
-          <ol class="chain__list">
-            <li class="chain__node chain__node--off"><span>1</span><b>种植基地</b><em>生长在哪里？</em></li>
-            <li class="chain__node chain__node--on"><span>2</span><b>批发市场</b><em>扫码止于此</em></li>
-            <li class="chain__node chain__node--on"><span>3</span><b>菜场摊位</b><em>购买地点</em></li>
-            <li class="chain__node chain__node--on"><span>4</span><b>消费者</b><em>你在这里</em></li>
-          </ol>
-          <div class="chain__trace" aria-hidden="true"><span>← 反向追溯，到这里停止</span></div>
+          <p class="phone-note"><span>手机付款记录</span>只看到付了多少钱 <i></i> <span>扫码显示</span>同一家批发市场</p>
         </div>
       </div>
-
-      <p class="footnote">管理人员需要明确上一级供应方，以便出现食安问题时继续追查；消费者理解的“溯源”，更接近这颗水果究竟生长在哪里。</p>
     </div>
-  </section>
+  </article>
 
-  <!-- 第四幕 02：长宁蔬菜追溯 -->
-  <section class="slide slide--changning" id="s-home-2" data-chapter="act4">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">02</span> 追溯难点</p>
-        <h2 class="h-xl">你想追溯这把青菜，为什么这么难？</h2>
-      </div>
+  <article class="spread spread--quiet spread--hard" id="home-hard" data-frame="on" data-act="home" data-title="追溯难点" data-scene="hard">
+    <div class="spread__inner hard-spread">
+      <span class="spread__no">02</span>
+      <p class="eyebrow">追溯难点</p>
+      <h2 class="title">追到批发市场，再往前呢？</h2>
+      <p class="narration">已能通过不同方式追溯：猪肉 · 粮油　｜　蔬菜信息追溯无法完成</p>
+      <ul class="reasons">
+        <li><span>01</span>生产端追溯系统尚未建设完成</li>
+        <li><span>02</span>蔬菜品种多</li>
+        <li><span>03</span>摊位多</li>
+        <li><span>04</span>来源广</li>
+        <li><span>05</span>市场人手不足</li>
+      </ul>
+      <p class="hard-q" aria-hidden="true">？</p>
+      <p class="narration">长宁区一份针对 2022 年度的绩效评价报告。由于上述原因，无法完成蔬菜信息追溯。</p>
+    </div>
+  </article>
 
-      <div class="changning" data-reveal>
-        <div class="changning__done">
-          <p class="changning__k">已能通过不同方式追溯</p>
-          <div class="changning__tags"><span>猪肉</span><span>粮油</span></div>
-        </div>
-        <div class="changning__veg">
-          <div class="changning__vegicon" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><circle cx="60" cy="62" r="44" fill="#B7C581" stroke="#293B2D" stroke-width="4"/><path d="M60 24c-8-10-20-12-28-8 2 10 12 18 24 20M62 24c8-10 20-12 28-8-2 10-12 18-24 20" fill="#586447" stroke="#293B2D" stroke-width="4" stroke-linejoin="round"/><path d="M44 60c8 10 24 10 34 0" fill="none" stroke="#293B2D" stroke-width="4" stroke-linecap="round"/></svg>
-          </div>
-          <p class="changning__vegt">蔬菜信息追溯<strong>无法完成</strong></p>
-        </div>
-        <ul class="changning__reasons">
-          <li><span>01</span>生产端追溯系统尚未建设完成</li>
-          <li><span>02</span>蔬菜品种多</li>
-          <li><span>03</span>摊位多</li>
-          <li><span>04</span>来源广</li>
-          <li><span>05</span>市场人手不足</li>
+  <article class="spread spread--complaint" id="home-complaint" data-frame="on" data-act="home" data-title="客诉本" data-scene="complaint">
+    <div class="spread__inner complaint-spread">
+      <div class="complaint-copy">
+        <span class="spread__no">03</span>
+        <p class="eyebrow">客诉本</p>
+        <h2 class="title">如果缺斤少两，你该找谁？</h2>
+        <p class="narration">在这些添置了不少数字设备的菜场里，我们还找到了几本纸质的顾客投诉记录。</p>
+        <p class="complaint-mark complaint-mark--1"><b>真如高陵集市</b>约五至六成涉及价格争议，商品品质问题次之</p>
+        <p class="complaint-mark complaint-mark--2"><b>阳普国和菜市场</b>菜品质量：投诉更多集中在这里</p>
+        <p class="narration">大部分记录附有市场方处理结果及双方意见。核实一笔交易时，三者彼此参照：</p>
+        <ul class="three-q">
+          <li>摊位上标示的价格是多少？</li>
+          <li>称重时录入的单价是否一致？</li>
+          <li>最后实际支付了多少钱？</li>
         </ul>
       </div>
-
-      <p class="footnote">长宁区一份针对 2022 年度的绩效评价报告。由于上述原因，无法完成蔬菜信息追溯。</p>
+      <figure class="real-photo complaint-photo zoomable" data-zoom data-caption="乌中市集顾客投诉处理台帐（局部，经办人已裁去）" tabindex="0" role="button" aria-label="点击放大：顾客投诉处理台帐">
+        <img srcset="assets/img/resp/complaint-480.webp 480w, assets/img/resp/complaint-640.webp 640w, assets/img/resp/complaint-960.webp 960w" sizes="(max-width: 768px) 92vw, 420px" src="assets/img/resp/complaint-960.webp" width="1240" height="1780" alt="纸质顾客投诉处理台帐：投诉内容与市场方处理结果手写记录" loading="lazy" decoding="async">
+        <figcaption>实拍 · 投诉处理台帐（局部）</figcaption>
+      </figure>
     </div>
-  </section>
+  </article>
+</section>
 
-  <!-- 第四幕 03：客诉本 -->
-  <section class="slide slide--complaint" id="s-home-3" data-chapter="act4">
-    <div class="slide__inner">
-      <div class="slide__head">
-        <p class="eyebrow"><span class="tag">03</span> 客诉本</p>
-        <h2 class="h-xl">如果缺斤少两，你该找谁？</h2>
-        <p class="lede">在这些添置了不少数字设备的菜场里，我们还找到了几本纸质的顾客投诉记录。</p>
-      </div>
+<!-- 尾声 -->
+<section class="act act--ending" id="act-ending" data-act="ending">
 
-      <div class="complaint" data-reveal>
-        <figure class="real-photo complaint-photo zoomable" data-zoom data-caption="乌中市集顾客投诉处理台帐（局部，经办人已裁去）" tabindex="0" role="button" aria-label="点击放大：顾客投诉处理台帐">
-          <img src="assets/img/real/complaint.jpg" width="1240" height="1780" alt="纸质顾客投诉处理台帐：投诉内容与市场方处理结果手写记录" loading="lazy" decoding="async">
-          <span class="zoom-cta">＋ 点击放大</span>
-          <figcaption>实拍 · 投诉处理台帐（局部）</figcaption>
-        </figure>
-
-        <div class="complaint__data">
-          <div class="complaint__item">
-            <p class="complaint__market">真如高陵集市</p>
-            <p class="complaint__pct">约五至六成<small>涉及价格争议</small></p>
-            <div class="pctband" aria-hidden="true"><span class="pctband__fill"></span><i style="left:50%"></i><i style="left:60%"></i></div>
-            <p class="complaint__cap">商品品质问题次之</p>
-          </div>
-          <div class="complaint__item">
-            <p class="complaint__market">阳普国和菜市场</p>
-            <p class="complaint__pct">菜品质量<small>投诉更多集中在这里</small></p>
-            <p class="complaint__cap">大部分记录附有市场方处理结果及双方意见。</p>
-          </div>
+  <article class="spread spread--photo spread--pin spread--ending" id="ending-photo" data-frame="off" data-act="ending" data-title="尾声 · 回到菜场" data-scene="ending" style="--flow:50vh">
+    <div class="pin__stage">
+      <figure class="photo-bg"><img srcset="assets/img/resp/hero-market-960.webp 960w, assets/img/resp/hero-market-1440.webp 1440w, assets/img/resp/hero-market-2000.webp 2000w" sizes="100vw" src="assets/img/resp/hero-market-2000.webp" width="2400" height="1800" alt="俯拍菜市场入口：红色遮阳棚下人流穿行" loading="eager" decoding="async"></figure>
+      <div class="photo-scrim photo-scrim--ending" aria-hidden="true"></div>
+      <div class="ending-inner">
+        <p class="eyebrow eyebrow--light">尾声</p>
+        <h2 class="display display--photo" data-split>回到开头的菜市场</h2>
+        <div class="years-marks">
+          <span><b>2016</b>社区智慧微菜场</span>
+          <span><b>2021</b>市级试点</span>
+          <span><b>2026</b>今天</span>
         </div>
-      </div>
-
-      <div class="checks" data-reveal>
-        <span class="checks__k">核实一笔交易时，三者彼此参照：</span>
-        <span class="checks__q">摊位上标示的价格是多少？</span>
-        <span class="checks__q">称重时录入的单价是否一致？</span>
-        <span class="checks__q">最后实际支付了多少钱？</span>
+        <p class="ending-line">十年，五年。走进四家菜场，亲自买了一次菜，却发现这件事依然和记忆中十分相似。</p>
+        <p class="narration nap--light">消费者依旧习惯问价、凭经验挑选新鲜的蔬菜，在相熟的摊位前讨价还价。</p>
+        <p class="photo-credit">图：Damon Lam / Unsplash · 复用封面素材</p>
       </div>
     </div>
-  </section>
+  </article>
 
-  <!-- ==================================================================
-       尾声
-       ================================================================== -->
-  <section class="slide slide--photo slide--ending1" id="s-ending-1" data-chapter="ending">
-    <figure class="slide__bg">
-      <img src="assets/img/hero-market.jpg" width="2400" height="1800" alt="俯拍菜市场入口：红色遮阳棚下人流穿行" loading="lazy" decoding="async">
-    </figure>
-    <div class="slide__scrim slide__scrim--cover" aria-hidden="true"></div>
-
-    <div class="ending1__main">
-      <p class="eyebrow eyebrow--light"><span class="tag">尾声</span> 回到开头的菜市场</p>
-      <ol class="years-flash" aria-label="2016、2021、2026">
-        <li><b>2016</b><span>社区智慧微菜场</span></li>
-        <li><b>2021</b><span>市级试点</span></li>
-        <li><b>2026</b><span>今天</span></li>
-      </ol>
-      <p class="ending1__line">十年，五年。走进四家菜场，亲自买了一次菜，却发现这件事依然和记忆中十分相似。</p>
-      <p class="ending1__sub">消费者依旧习惯问价、凭经验挑选新鲜的蔬菜，在相熟的摊位前讨价还价。</p>
+  <article class="spread spread--quiet spread--after" id="ending-after" data-frame="on" data-act="ending" data-title="改变去了哪里" data-scene="after">
+    <div class="spread__inner after-spread">
+      <span class="spread__no">02</span>
+      <p class="eyebrow">改变去了哪里</p>
+      <h2 class="title">再经过门口那块屏幕</h2>
+      <div class="after-branches">
+        <p class="after-root">交易信息<small>电子秤与后台记录</small></p>
+        <ul>
+          <li><b>摊主</b>安排下一次进货</li>
+          <li><b>管理部门</b>掌握更大范围内的商品供应与价格变化</li>
+          <li><b>消费者</b>在平价菜供应、交易计量和食品安全管理中，间接享受到便利</li>
+        </ul>
+      </div>
+      <p class="narration">这些设想在不同菜场的实际落实程度并不相同。</p>
+      <p class="narration">当第一批完成智慧化改造的菜场逐渐进入设备维护、更新换代的阶段，如何让已经投入使用的设施持续发挥作用，也将成为与新建和改造同样重要的问题。</p>
     </div>
-    <p class="photo-credit">图：Damon Lam / Unsplash · 复用封面素材</p>
-  </section>
+  </article>
 
-  <section class="slide slide--ending2" id="s-ending-2" data-chapter="ending">
-    <div class="slide__inner ending2">
-      <div class="ending2__head">
-        <p class="eyebrow"><span class="tag">02</span> 改变去了哪里</p>
-        <h2 class="h-xl">你从未在大屏前停留，变化也来到了你身边。</h2>
-      </div>
-
-      <div class="ending2__flow" data-reveal>
-        <div class="e2-node e2-node--src"><b>交易信息</b><span>电子秤与后台记录</span></div>
-        <div class="e2-node"><b>摊主</b><span>安排下一次进货</span></div>
-        <div class="e2-node"><b>管理部门</b><span>掌握更大范围内的商品供应与价格变化</span></div>
-        <div class="e2-node e2-node--you"><b>消费者</b><span>在平价菜供应、交易计量和食品安全管理中，间接享受到便利</span></div>
-      </div>
-
-      <div class="ending2__end" data-reveal>
-        <p class="ending2__open">这些设想在不同菜场的实际落实程度并不相同。</p>
-        <p class="ending2__ask">当第一批完成智慧化改造的菜场逐渐进入设备维护、更新换代的阶段，如何让已经投入使用的设施持续发挥作用，也将成为与新建和改造同样重要的问题。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== 说明 ========== -->
-  <section class="slide slide--notes" id="s-notes" data-chapter="ending">
-    <div class="slide__inner notes">
+  <article class="spread spread--notes" id="notes" data-frame="off" data-act="ending" data-title="数据与图片来源" data-scene="notes">
+    <div class="spread__inner notes-inner">
       <h2 class="notes__title">数据与图片来源</h2>
       <div class="lineage" aria-label="数据血缘">
         <p class="notes__k">数据血缘 · 版本 2026-12-21</p>
@@ -1384,27 +904,19 @@
         <div>
           <p class="notes__k">页面</p>
           <ul>
-            <li>纯静态 HTML + CSS + 原生 JS</li>
+            <li>纯静态 HTML + CSS + JS，可离线双击打开</li>
+            <li>动效库：GSAP / SplitText / Draggable / Lenis（本地 vendor）</li>
             <li>标题字体：汉仪捷龙桃花源（本地子集）</li>
-            <li>支持键盘操作与减少动态效果</li>
+            <li>支持键盘操作与减少动态效果；库失效时降级为可读长卷</li>
           </ul>
         </div>
       </div>
     </div>
-  </section>
+  </article>
+</section>
 
 </main>
 
-<!-- 自定义光标：蔬菜 SVG，点击切换颜色 -->
-<div class="cursor" id="cursor" aria-hidden="true">
-  <svg viewBox="0 0 64 64">
-    <path class="cursor__leaf" d="M46 14C54 4 58 8 56 16M42 14C46 4 50 2 50 2M40 16C34 8 28 8 28 8" fill="none" stroke="var(--cur-leaf, #435C37)" stroke-width="5" stroke-linecap="round"/>
-    <path class="cursor__body" d="M16 20L48 12 40 50Z" fill="var(--cur-main, #C68842)" stroke="#293B2D" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M24 28h12M28 38h10" stroke="#FFF7E8" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
-  </svg>
-</div>
-
-<!-- 通用弹层：照片放大 / 报告原文 / 评分细则 -->
 <div class="modal" id="modal" hidden>
   <div class="modal__backdrop" data-close></div>
   <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1413,5 +925,6 @@
     <div class="modal__body" id="modalBody"></div>
   </div>
 </div>
+
 </body>
 </html>

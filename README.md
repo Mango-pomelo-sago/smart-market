@@ -6,10 +6,11 @@
 
 ## 技术
 
-- 纯静态：`index.html` + `styles.css` + `app.js`，无构建、无第三方脚本、无外部字体，双击 `index.html` 即可打开
-- 分页：CSS `scroll-snap` 单屏吸附，一屏一主题；`PageUp / PageDown / ↑ / ↓ / Home / End` 键盘翻屏
-- 图片：本地位于 `assets/img/`，均来自 Unsplash（Unsplash License，免费商用），全幅高清背景；署名见页脚和 `assets/img/CREDITS.md`，照片仅作氛围示意
-- 动效：CSS + IntersectionObserver + 少量 rAF，支持 `prefers-reduced-motion` 降级
+- 绘本式长卷：`index.html` + `book.css` + `book.js`，无构建、双击 `index.html` 可离线打开
+- 本地 vendor 动效库：GSAP 3.13（gsap / SplitText / Draggable / ScrollToPlugin）、Lenis 1.1.18；不访问 CDN、不引用外部字体（详见 `vendor/README.md`）
+- 滚动节奏：`book.js` 用 rAF + 实时几何进度驱动 pin（CSS sticky 固定舞台）、横向纸带/价签、3D 推近、clip-path 纸面揭开、逐字揭示与指针视差；章节照片永远压在书页绿框之上，绿框永远压在正文之上
+- 降级：库缺失、移动端（≤899px）与 `prefers-reduced-motion: reduce` 下关闭 pin、横向拖拽、逐字和 Lenis，页面保持完整可读的纵向绘本；图片加载失败显示文字占位
+- 交互：地图选年/区县、66 条评价点阵与话题、大屏四栏目、7 步识别与放大镜、70/30、费用三层与明细、溯源链、实拍/报告/评分细则弹层、章节书签与顶部章节条、环境音开关
 
 ## 屏目录
 
@@ -45,9 +46,9 @@
 
 | 文件 | 说明 |
 |---|---|
-| `index.html` | 28 屏叙事结构、文案、内联 SVG 插画与图表 |
-| `styles.css` | 配色/字体变量、单屏分页、组件与动效、响应式与降级 |
-| `app.js` | 标题逐字揭示、66 点矩阵、分页进度与目录、键盘翻屏、计数、翻面卡 |
-| `assets/img/` | 六张高清照片与 `CREDITS.md` |
-| `vendor/echarts.min.js` | 旧版驾驶舱遗留，本页已不再加载 |
-| `CLAUDE.md` | 页面制作原则，每次修改前必读 |
+| `index.html` | 6 幕 28 个跨页的绘本式结构、文案、内联绿框与图表 |
+| `book.css` | 暖纸 / 墨绿 / 陶土红视觉系统、跨页构图、响应式与降级 |
+| `book.js` | 数据与交互、rAF 滚动动效、SplitText / Draggable / Lenis 与兜底 |
+| `vendor/` | 本地 GSAP 插件与 Lenis（含说明与许可证） |
+| `assets/` | 照片、走访实拍、纸张纹理、本地字体与环境音 |
+| `README.md` / `CLAUDE.md` | 项目说明与制作原则 |
