@@ -145,8 +145,8 @@
     const note = $('#loaderNote', loader);
     const background = Array.from(document.querySelectorAll('.book, .skip, .rail, .chapbar, .sound-toggle, .note-btn'));
     background.forEach((el) => { el.inert = true; });
-    const SYMS = ['v-tomato', 'v-carrot', 'v-leaf', 'v-eggplant', 'v-pumpkin', 'v-corn', 'v-potato', 'v-strawberry', 'v-apple', 'v-pear', 'v-broccoli', 'v-mushroom', 'v-chili', 'v-peach', 'v-lemon', 'v-garlic', 'v-basket'];
-    const MAX_DROPS = 28;
+    const produce = ['tomato', 'carrot', 'bok-choy'];
+    const MAX_DROPS = 16;
     let finished = false;
     let running = true;
     let rafId = 0;
@@ -163,7 +163,10 @@
       el.className = 'drop';
       el.style.setProperty('--s', `${size}px`);
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      el.innerHTML = `<svg viewBox="0 0 64 64"><use href="#${SYMS[Math.floor(Math.random() * SYMS.length)]}"/></svg>`;
+      const img = document.createElement('img');
+      img.src = 'assets/img/prints/' + produce[Math.floor(Math.random() * produce.length)] + '.webp';
+      img.alt = '';
+      el.append(img);
       fall.appendChild(el);
       return el;
     };
@@ -283,8 +286,108 @@
     const spreads = $$('.spread');
     const acts = $$('.act');
     const railLinks = $$('.rail a');
+    const rail = $('.rail');
+    const tab = $('.rail-tab', rail);
+    const gates = $$('.spread--market-game');
     const bar = $('#progressBar');
-    if (!spreads.length) return;
+    const storageKey = 'shanghai-market-completed-v1';
+    let completed = 0;
+    try {
+      const saved = Number(sessionStorage.getItem(storageKey));
+      if (Number.isInteger(saved) && saved >= 0 && saved <= gates.length) completed = saved;
+    } catch { /* Local files may have session storage disabled. */ }
+
+    function railOpen(open) {
+      if (!open) {
+        $('#chapPanel').hidden = true;
+        $('#chapBtn').setAttribute('aria-expanded', 'false');
+      }
+      rail.classList.toggle('is-open', open);
+      tab.setAttribute('aria-expanded', String(open));
+    }
+    function syncLocks() {
+      const boundary = gates[completed] ? spreads.indexOf(gates[completed]) : spreads.length;
+      spreads.forEach((spread, i) => { spread.hidden = i > boundary; });
+      acts.forEach((act) => { act.hidden = !act.querySelector('.spread:not([hidden])'); });
+      gates.forEach((gate, i) => {
+        const done = i < completed;
+        gate.classList.toggle('game-done', done);
+        $('.game-unlock', gate).disabled = !done;
+        if (done) $('.game-message', gate).textContent = gate.dataset.result;
+      });
+      tab.disabled = completed === 0;
+      tab.textContent = completed ? '章节目录' : '目录待解锁';
+      tab.title = completed ? '展开或收起章节目录' : '完成找价互动后开启目录';
+      rail.classList.toggle('rail-locked', !completed);
+      $$('#chapPanel [data-goto]').forEach(item => {
+        const dest = document.getElementById(item.dataset.goto);
+        const gateIndex = gates.findIndex(g => g.dataset.act === dest?.dataset.act);
+        item.disabled = !dest || dest.hidden || (gateIndex >= completed && gateIndex >= 0);
+      });
+      const chapterUnlocked = key => key === 'intro' ? completed > 0 :
+        key === 'ending' ? completed === gates.length : gates.findIndex(g => g.dataset.act === key) < completed;
+      railLinks.forEach(link => {
+        const locked = !chapterUnlocked(link.dataset.act);
+        link.setAttribute('aria-disabled', String(locked));
+        link.title = locked ? '完成对应互动后解锁' : link.querySelector('span').textContent;
+        link.tabIndex = locked ? -1 : 0;
+      });
+      $$('.cover-index a').forEach(link => {
+        const blocked = !!document.getElementById(link.hash.slice(1))?.hidden;
+        link.setAttribute('aria-disabled', String(blocked));
+        link.title = blocked ? '请先完成前一幕的互动' : '';
+      });
+      requestAnimationFrame(() => { window.__lenis?.resize(); frame.schedule(); });
+    }
+    tab.addEventListener('click', () => railOpen(!rail.classList.contains('is-open')));
+    document.addEventListener('click', e => { if (!rail.contains(e.target)) railOpen(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && rail.classList.contains('is-open')) { railOpen(false); tab.focus(); }
+    });
+    gates.forEach((gate, i) => {
+      const source = $('[data-role="source"]', gate);
+      const target = $('[data-role="target"]', gate);
+      const message = $('.game-message', gate);
+      const next = $('.game-unlock', gate);
+      let picked = false;
+      function play(choice) {
+        if (i !== completed) return;
+        const role = choice.dataset.role;
+        if (role === 'source') picked = true;
+        if (role === 'target' && source && !picked) {
+          message.textContent = '先选「' + source.textContent.trim() + '」，再点「' + target.textContent.trim() + '」。';
+          return;
+        }
+        message.textContent = choice.dataset.hint;
+        $$('.game-choice', gate).forEach(item => item.setAttribute('aria-pressed', String(item === choice)));
+        if (role !== 'target') return;
+        completed++;
+        try { sessionStorage.setItem(storageKey, String(completed)); } catch { /* In-memory progress still works. */ }
+        syncLocks();
+        next.focus({ preventScroll: true });
+      }
+      $$('.game-choice', gate).forEach(choice => choice.addEventListener('click', () => play(choice)));
+      if (source?.draggable) {
+        source.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', gate.id);
+          e.dataTransfer.effectAllowed = 'move';
+        });
+        target.addEventListener('dragover', e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
+        target.addEventListener('drop', e => {
+          e.preventDefault();
+          if (e.dataTransfer.getData('text/plain') === gate.id) { picked = true; play(target); }
+        });
+      }
+      next.addEventListener('click', () => {
+        const dest = spreads[spreads.indexOf(gate) + 1];
+        if (i < completed && dest) {
+          dest.tabIndex = -1;
+          dest.focus({ preventScroll: true });
+          scrollToEl(dest);
+        }
+      });
+    });
+    syncLocks();
 
     const chapbar = { built: false, groups: [], navBtns: [] };
     function buildChapbar() {
@@ -307,6 +410,7 @@
         const el = document.getElementById(t.dataset.goto);
         if (el) scrollToEl(el);
         close();
+        railOpen(false);
       });
       document.addEventListener('click', (e) => { if (!chapbarWrap.contains(e.target)) close(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
@@ -344,6 +448,7 @@
       updateChapbar(spread.dataset.act, spread);
     }
     buildChapbar();
+    syncLocks();
     activate(spreads[0]);
 
     /* 当前屏判定交给 IntersectionObserver，滚动时不再逐屏读 rect */
@@ -372,7 +477,8 @@
     }
 
     function scrollToEl(el) {
-      el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      const destination = el.closest('[hidden]') ? gates[completed] : el;
+      destination?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
     }
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href^="#"]');
@@ -380,6 +486,8 @@
       const target = document.querySelector(a.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
+      if (a.closest('.rail') && a.getAttribute('aria-disabled') === 'true') return;
+      railOpen(false);
       scrollToEl(target);
     });
   }
@@ -848,7 +956,7 @@
       if (vars.rotate !== undefined) from.rotate = vars.rotate;
       gsap.set(el, from);
       frame.add(
-        (h) => !done && el.getBoundingClientRect().top < h * threshold,
+        (h) => !done && !el.closest('[hidden]') && el.getBoundingClientRect().top < h * threshold,
         (hit) => {
           if (!hit || done) return;
           done = true;
@@ -865,7 +973,7 @@
       gsap.set(list, from);
       let done = false;
       frame.add(
-        (h) => !done && list[0].getBoundingClientRect().top < h * threshold,
+        (h) => !done && !list[0].closest('[hidden]') && list[0].getBoundingClientRect().top < h * threshold,
         (hit) => {
           if (!hit || done) return;
           done = true;
@@ -876,14 +984,14 @@
 
     /* 逐字 / 逐行揭示（SplitText） */
     function splitReveal(el, opts = {}) {
-      if (!window.SplitText || !el) return;
+      if (!window.SplitText || !el || el.closest('[hidden]')) return;
       let chars;
       try { chars = new window.SplitText(el, { type: 'lines,chars', linesClass: 'split-line' }).chars; }
       catch (e) { return; }
       gsap.set(chars, { yPercent: 112, opacity: 0 });
       let done = false;
       frame.add(
-        (h) => !done && el.getBoundingClientRect().top < h * .9,
+        (h) => !done && !el.closest('[hidden]') && el.getBoundingClientRect().top < h * .9,
         (hit) => {
           if (!hit || done) return;
           done = true;

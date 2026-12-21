@@ -86,7 +86,8 @@
 <button class="note-btn" id="noteBtn" type="button" aria-label="数据说明" title="数据说明">i</button>
 
 <nav class="rail" aria-label="章节书签">
-  <ol>
+  <button class="rail-tab" type="button" aria-expanded="false" aria-controls="rail-list">章节目录</button>
+  <ol id="rail-list">
     <li><a href="#act-intro" data-act="intro"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-leaf"/></svg><span>引子</span><i>01</i></a></li>
     <li><a href="#act-find" data-act="find"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-carrot"/></svg><span>找价</span><i>02</i></a></li>
     <li><a href="#act-scale" data-act="scale"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-potato"/></svg><span>过秤</span><i>03</i></a></li>
@@ -94,9 +95,7 @@
     <li><a href="#act-home" data-act="home"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-eggplant"/></svg><span>回家</span><i>05</i></a></li>
     <li><a href="#act-ending" data-act="ending"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-corn"/></svg><span>尾声</span><i>06</i></a></li>
   </ol>
-</nav>
-
-<nav class="chapbar" id="chapbar" aria-label="章节导航">
+<div class="chapbar" id="chapbar" role="group" aria-label="页签目录">
   <button class="chapbar__btn" id="chapBtn" type="button" aria-expanded="false" aria-controls="chapPanel">
     <svg viewBox="0 0 64 64" aria-hidden="true"><use id="chapIcon" href="#v-leaf"/></svg>
     <span id="chapName">引子</span>
@@ -104,7 +103,10 @@
     <i aria-hidden="true">▾</i>
   </button>
   <div class="chapbar__panel" id="chapPanel" hidden></div>
+</div>
 </nav>
+
+
 
 <!-- 纸张与固定书页绿框：框永远压在正文上，照片永远压在框上 -->
 <div class="paper" aria-hidden="true"></div>
@@ -113,15 +115,6 @@
   <path fill="none" stroke="#2F5A38" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" d="M30 24 C120 20 210 28 300 22 C420 16 520 26 660 21 C780 17 880 25 972 22 C976 160 968 280 974 420 C978 520 970 600 973 678 C860 682 760 674 640 680 C520 686 420 676 300 681 C200 686 110 678 28 680 C24 560 32 440 26 320 C22 220 28 130 30 24Z"/>
   <path fill="none" stroke="#8DB58A" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity=".55" d="M58 50 C160 44 250 52 340 47 C460 41 560 50 700 46 C800 43 880 50 946 48"/>
 </svg>
-<div class="book-corner" aria-hidden="true"><svg viewBox="0 0 560 520" fill="none">
-      <defs><pattern id="seedprint-stage" width="13" height="17" patternUnits="userSpaceOnUse"><path d="M4 4l2 3-1 3-2-2z" fill="#293B2D" opacity=".16"/></pattern></defs>
-      <g><path d="M260 357C199 341 124 293 125 225L156 201 137 166 177 139 180 99 223 109 250 73 280 101 318 83 335 130 374 142 358 185 384 216C365 295 320 327 260 357Z" fill="#7F9050"/><path d="M258 351L252 124M254 195L202 153M255 240L168 202M258 289L166 255M254 179L301 135M257 227L335 172M259 279L345 224" stroke="#D9DCAD" stroke-width="7"/><path d="M260 357C199 341 124 293 125 225L156 201 137 166 177 139 180 99 223 109 250 73 280 101 318 83 335 130 374 142 358 185 384 216C365 295 320 327 260 357Z" fill="url(#seedprint-stage)"/></g>
-      <g><path d="M344 240L390 245 416 279 395 316 287 440 267 452 270 423 305 276Z" fill="#C68842"/><path d="M354 245L350 182 369 152 380 175 369 235 400 185 425 176 424 201 385 251 435 220 453 230 430 248 394 265" fill="#435C37"/><path d="M315 299l31 18m-48 24l25 14m-39 22l18 9" stroke="#F4EEDD" stroke-width="6"/></g>
-      <g><path d="M92 331C109 300 145 296 168 309 199 288 232 307 241 334 269 382 233 433 188 444 135 464 81 417 82 373Z" fill="#B85236"/><path d="M164 321l-39-16 35-5 5-32 14 31 35-4-25 21 19 22-35-12-22 17z" fill="#3D5739"/><path d="M113 352l-9 22 3 24m13 16l8 7" stroke="#EBD7B9" stroke-width="7"/></g>
-      <g><path d="M408 324C415 352 475 377 472 419 470 464 402 479 375 443 345 400 398 362 408 324Z" fill="#D2B9AA"/><path d="M408 343C412 378 454 405 450 427 445 456 391 459 382 429 374 401 406 378 408 343Zm0 28c-5 27-27 43-14 61 14 18 43 4 42-12-2-16-23-32-28-49Z" stroke="#F4EEDD" stroke-width="4"/></g>
-      <path d="M65 474H492" stroke="#293B2D" stroke-opacity=".25"/>
-    </svg></div>
-
 <main class="book">
 
 <!-- 引子 -->
@@ -302,15 +295,28 @@
 <section class="act act--find" id="act-find" data-act="find">
 
   <article class="spread spread--photo spread--act-cover" id="find-cover" data-frame="off" data-act="find" data-title="第一幕 找价" data-scene="cover1">
-    <figure class="photo-bg"><img srcset="assets/img/resp/stall-960.webp 960w, assets/img/resp/stall-1440.webp 1440w, assets/img/resp/stall-2000.webp 2000w" sizes="100vw" src="assets/img/resp/stall-2000.webp" width="2000" height="3000" alt="灯光下的菜摊：摊主整理着成排的蔬果" loading="eager" fetchpriority="low" decoding="sync"></figure>
+<figure class="photo-bg"><img srcset="assets/img/resp/stall-960.webp 960w, assets/img/resp/stall-1440.webp 1440w, assets/img/resp/stall-2000.webp 2000w" sizes="100vw" src="assets/img/resp/stall-2000.webp" width="2000" height="3000" alt="灯光下的菜摊：摊主整理着成排的蔬果" loading="eager" fetchpriority="low" decoding="sync"></figure>
     <div class="photo-scrim photo-scrim--act" aria-hidden="true"></div>
     <div class="act-cover__inner">
       <p class="act-no">第一幕</p>
       <h2 class="act-title">找价</h2>
       <p class="act-line">你站在摊位前，先找青菜的价格。</p>
+      <a class="play-entry" href="#game-find">开始买菜互动 ↓</a>
     </div>
     <figure class="act-print"><img src="assets/img/prints/price-greens.webp" alt="" loading="lazy"><figcaption>第一幕 · 找价</figcaption></figure>
     <p class="photo-credit">图：K8 / Unsplash</p>
+  </article>
+
+  <article class="spread spread--market-game" id="game-find" data-act="find" data-frame="on" data-title="去菜摊找价签" data-result="价签对应眼前摊位的青菜。">
+    <div class="game-page">
+      <header class="game-heading"><p class="game-kicker">第一幕 · 找价　/　买菜互动</p><h2 class="game-title">去菜摊找价签</h2>
+        <p class="game-direction">你想买一把青菜。点开摊上的物件，找出能告诉你这把菜单价的那一个。</p></header>
+      <div class="game-board" role="group" aria-label="菜摊探访">
+        <div class="game-choices"><button class="game-choice" data-role="other" data-hint="门口的大屏汇集了不同栏目的价格。" type="button" aria-pressed="false"><img src="assets/img/prints/market-board.webp" alt="" draggable="false"><span>门口大屏</span></button><button class="game-choice" data-role="target" data-hint="价签对应眼前摊位的青菜。" type="button" aria-pressed="false"><img src="assets/img/prints/price-greens.webp" alt="" draggable="false"><span>摊位价签</span></button><button class="game-choice" data-role="other" data-hint="小票记录的是已经完成的交易。" type="button" aria-pressed="false"><img src="assets/img/prints/receipt.webp" alt="" draggable="false"><span>购物小票</span></button></div>
+      </div>
+      <footer class="game-footer"><p class="game-message" aria-live="polite">完成互动，解锁本幕正文和目录。</p>
+        <button class="game-unlock" type="button" disabled>继续读「找价」 →</button></footer>
+    </div>
   </article>
 
   <article class="spread spread--pin spread--screen" id="find-screen" data-frame="on" data-act="find" data-title="门口大屏" data-scene="screen" style="--flow:230vh">
@@ -440,7 +446,7 @@
   </article>
 
   <article class="spread spread--quiet spread--recap" id="find-recap" data-frame="on" data-act="find" data-title="问过价" data-scene="recap">
-    <div class="spread__inner recap-spread">
+    <div class="spread__inner recap-spread illustrated-text"><figure class="margin-print" aria-hidden="true"><img src="assets/img/prints/price-greens.webp" alt="" loading="lazy"></figure>
       <p class="eyebrow page-kicker"><span class="spread__no">05</span><span>复盘</span></p>
       <h2 class="display display--line" data-split>问过价，<br>把青菜递给摊主。</h2>
       <p class="narration recap-lede">你看到的公示有其必要性；但目前现场的使用和维护情况并不太尽如人意。</p>
@@ -459,15 +465,28 @@
 <section class="act act--scale" id="act-scale" data-act="scale">
 
   <article class="spread spread--photo spread--act-cover" id="scale-cover" data-frame="off" data-act="scale" data-title="第二幕 过秤" data-scene="cover2">
-    <figure class="photo-bg"><img srcset="assets/img/resp/scale-960.webp 960w, assets/img/resp/scale-1440.webp 1440w, assets/img/resp/scale-2000.webp 2000w" sizes="100vw" src="assets/img/resp/scale-2000.webp" width="2400" height="3600" alt="菜摊上的秤，旁边是成筐的番茄和青椒" loading="eager" fetchpriority="low" decoding="sync"></figure>
+<figure class="photo-bg"><img srcset="assets/img/resp/scale-960.webp 960w, assets/img/resp/scale-1440.webp 1440w, assets/img/resp/scale-2000.webp 2000w" sizes="100vw" src="assets/img/resp/scale-2000.webp" width="2400" height="3600" alt="菜摊上的秤，旁边是成筐的番茄和青椒" loading="eager" fetchpriority="low" decoding="sync"></figure>
     <div class="photo-scrim photo-scrim--act" aria-hidden="true"></div>
     <div class="act-cover__inner">
       <p class="act-no">第二幕</p>
       <h2 class="act-title">过秤</h2>
       <p class="act-line">你把青菜放上秤。</p>
+      <a class="play-entry" href="#game-scale">开始买菜互动 ↓</a>
     </div>
     <figure class="act-print"><img src="assets/img/prints/market-scale.webp" alt="" loading="lazy"><figcaption>第二幕 · 过秤</figcaption></figure>
     <p class="photo-credit">图：mathieu gauzy / Unsplash</p>
+  </article>
+
+  <article class="spread spread--market-game" id="game-scale" data-act="scale" data-frame="on" data-title="把青菜放上秤" data-result="青菜已上秤，接下来核对品类和重量。">
+    <div class="game-page">
+      <header class="game-heading"><p class="game-kicker">第二幕 · 过秤　/　买菜互动</p><h2 class="game-title">把青菜放上秤</h2>
+        <p class="game-direction">点选青菜，再点秤盘。也可以直接把青菜拖上去。</p></header>
+      <div class="game-board" role="group" aria-label="上秤练习">
+        <div class="game-choices"><button class="game-choice" data-role="source" data-hint="你选中了青菜，现在点秤盘。" type="button" aria-pressed="false" draggable="true"><img src="assets/img/prints/bok-choy.webp" alt="" draggable="false"><span>青菜</span></button><button class="game-choice" data-role="target" data-hint="青菜已上秤，接下来核对品类和重量。" type="button" aria-pressed="false"><img src="assets/img/prints/market-scale.webp" alt="" draggable="false"><span>秤盘</span></button><button class="game-choice" data-role="other" data-hint="这次买的是青菜，再挑一挑。" type="button" aria-pressed="false"><img src="assets/img/prints/carrot.webp" alt="" draggable="false"><span>胡萝卜</span></button></div>
+      </div>
+      <footer class="game-footer"><p class="game-message" aria-live="polite">完成互动，解锁本幕正文和目录。</p>
+        <button class="game-unlock" type="button" disabled>继续读「过秤」 →</button></footer>
+    </div>
   </article>
 
   <article class="spread spread--pin spread--weigh" id="scale-weigh" data-frame="on" data-act="scale" data-title="青菜上秤" data-scene="weigh" style="--flow:250vh">
@@ -612,15 +631,28 @@
 <section class="act act--account" id="act-account" data-act="account">
 
   <article class="spread spread--photo spread--act-cover" id="account-cover" data-frame="off" data-act="account" data-title="第三幕 算账" data-scene="cover3">
-    <figure class="photo-bg"><img srcset="assets/img/resp/vendor-960.webp 960w, assets/img/resp/vendor-1440.webp 1440w, assets/img/resp/vendor-2000.webp 2000w" sizes="100vw" src="assets/img/resp/vendor-2000.webp" width="2400" height="1597" alt="菜摊上摆满番茄、彩椒、西兰花、南瓜与卷心菜" loading="eager" fetchpriority="low" decoding="sync"></figure>
+<figure class="photo-bg"><img srcset="assets/img/resp/vendor-960.webp 960w, assets/img/resp/vendor-1440.webp 1440w, assets/img/resp/vendor-2000.webp 2000w" sizes="100vw" src="assets/img/resp/vendor-2000.webp" width="2400" height="1597" alt="菜摊上摆满番茄、彩椒、西兰花、南瓜与卷心菜" loading="eager" fetchpriority="low" decoding="sync"></figure>
     <div class="photo-scrim photo-scrim--act" aria-hidden="true"></div>
     <div class="act-cover__inner">
       <p class="act-no">第三幕</p>
       <h2 class="act-title">算账</h2>
       <p class="act-line">你付了钱，这笔交易去了哪里？</p>
+      <a class="play-entry" href="#game-account">开始买菜互动 ↓</a>
     </div>
     <figure class="act-print"><img src="assets/img/prints/receipt.webp" alt="" loading="lazy"><figcaption>第三幕 · 算账</figcaption></figure>
     <p class="photo-credit">图：Alexandr Podvalny / Unsplash</p>
+  </article>
+
+  <article class="spread spread--market-game" id="game-account" data-act="account" data-frame="on" data-title="把小票收好" data-result="小票收好了，回家也能核对这笔交易。">
+    <div class="game-page">
+      <header class="game-heading"><p class="game-kicker">第三幕 · 算账　/　买菜互动</p><h2 class="game-title">把小票收好</h2>
+        <p class="game-direction">你刚付完钱，想带走能核对单价和重量的凭据。选中它，再点菜篮；也可以直接拖进篮子。</p></header>
+      <div class="game-board" role="group" aria-label="收好凭据">
+        <div class="game-choices"><button class="game-choice" data-role="source" data-hint="小票上有单价、重量和金额。现在把它放进菜篮。" type="button" aria-pressed="false" draggable="true"><img src="assets/img/prints/receipt.webp" alt="" draggable="false"><span>购物小票</span></button><button class="game-choice" data-role="target" data-hint="小票收好了，回家也能核对这笔交易。" type="button" aria-pressed="false"><img src="assets/img/prints/market-basket.webp" alt="" draggable="false"><span>菜篮</span></button><button class="game-choice" data-role="other" data-hint="价签只说明摊位报价。再找找这笔交易的凭据。" type="button" aria-pressed="false"><img src="assets/img/prints/price-greens.webp" alt="" draggable="false"><span>摊位价签</span></button></div>
+      </div>
+      <footer class="game-footer"><p class="game-message" aria-live="polite">完成互动，解锁本幕正文和目录。</p>
+        <button class="game-unlock" type="button" disabled>继续读「算账」 →</button></footer>
+    </div>
   </article>
 
   <article class="spread spread--pin spread--record" id="account-record" data-frame="on" data-act="account" data-title="销售记录" data-scene="record" style="--flow:240vh">
@@ -760,15 +792,28 @@
 <section class="act act--home" id="act-home" data-act="home">
 
   <article class="spread spread--photo spread--act-cover" id="home-cover" data-frame="off" data-act="home" data-title="第四幕 回家" data-scene="cover4">
-    <figure class="photo-bg"><img srcset="assets/img/resp/home-960.webp 960w, assets/img/resp/home-1440.webp 1440w, assets/img/resp/home-2000.webp 2000w" sizes="100vw" src="assets/img/resp/home-2000.webp" width="2400" height="3600" alt="厨房木桌上的布袋蔬菜：生菜、胡萝卜、土豆、四季豆与番茄" loading="eager" fetchpriority="low" decoding="sync"></figure>
+<figure class="photo-bg"><img srcset="assets/img/resp/home-960.webp 960w, assets/img/resp/home-1440.webp 1440w, assets/img/resp/home-2000.webp 2000w" sizes="100vw" src="assets/img/resp/home-2000.webp" width="2400" height="3600" alt="厨房木桌上的布袋蔬菜：生菜、胡萝卜、土豆、四季豆与番茄" loading="eager" fetchpriority="low" decoding="sync"></figure>
     <div class="photo-scrim photo-scrim--act" aria-hidden="true"></div>
     <div class="act-cover__inner">
       <p class="act-no">第四幕</p>
       <h2 class="act-title">回家</h2>
       <p class="act-line">青菜放上桌，再看看口袋里的小票。</p>
+      <a class="play-entry" href="#game-home">开始买菜互动 ↓</a>
     </div>
     <figure class="act-print"><img src="assets/img/prints/rice-bowl.webp" alt="" loading="lazy"><figcaption>第四幕 · 回家</figcaption></figure>
     <p class="photo-credit">图：Anna Zagranichna / Unsplash</p>
+  </article>
+
+  <article class="spread spread--market-game" id="game-home" data-act="home" data-frame="on" data-title="沿小票往回找" data-result="扫码能查到批发市场，具体产区和种植基地未显示。">
+    <div class="game-page">
+      <header class="game-heading"><p class="game-kicker">第四幕 · 回家　/　买菜互动</p><h2 class="game-title">沿小票往回找</h2>
+        <p class="game-direction">回家后翻出乌中市集的小票。先点购买地点，再找出扫码能追到的上一级。</p></header>
+      <div class="game-board" role="group" aria-label="小票溯源">
+        <div class="game-choices"><button class="game-choice" data-role="source" data-hint="这是购买地点。再点上一级供应方。" type="button" aria-pressed="false"><img src="assets/img/prints/price-greens.webp" alt="" draggable="false"><span>菜场摊位</span></button><button class="game-choice" data-role="other" data-hint="这张小票没有给出种植基地。返回上一级看看。" type="button" aria-pressed="false"><img src="assets/img/prints/bok-choy.webp" alt="" draggable="false"><span>种植基地</span></button><button class="game-choice" data-role="target" data-hint="扫码能查到批发市场，具体产区和种植基地未显示。" type="button" aria-pressed="false"><img src="assets/img/prints/produce-crate.webp" alt="" draggable="false"><span>批发市场</span></button></div>
+      </div>
+      <footer class="game-footer"><p class="game-message" aria-live="polite">完成互动，解锁本幕正文和目录。</p>
+        <button class="game-unlock" type="button" disabled>继续读「回家」 →</button></footer>
+    </div>
   </article>
 
   <article class="spread spread--pin spread--trace" id="home-trace" data-frame="on" data-act="home" data-title="展开小票" data-scene="trace" style="--flow:230vh">
@@ -802,7 +847,7 @@
   </article>
 
   <article class="spread spread--quiet spread--hard" id="home-hard" data-frame="on" data-act="home" data-title="追溯难点" data-scene="hard">
-    <div class="spread__inner hard-spread">
+    <div class="spread__inner hard-spread illustrated-text"><figure class="margin-print" aria-hidden="true"><img src="assets/img/prints/village-lane.webp" alt="" loading="lazy"></figure>
       <p class="eyebrow page-kicker"><span class="spread__no">02</span><span>追溯难点</span></p>
       <h2 class="title">追到批发市场，再往前呢？</h2>
       <p class="narration">已能通过不同方式追溯：猪肉 · 粮油　｜　蔬菜信息追溯无法完成</p>
@@ -864,7 +909,7 @@
   </article>
 
   <article class="spread spread--quiet spread--after" id="ending-after" data-frame="on" data-act="ending" data-title="改变去了哪里" data-scene="after">
-    <div class="spread__inner after-spread">
+    <div class="spread__inner after-spread illustrated-text"><figure class="margin-print" aria-hidden="true"><img src="assets/img/prints/market-basket.webp" alt="" loading="lazy"></figure>
       <p class="eyebrow page-kicker"><span class="spread__no">02</span><span>改变去了哪里</span></p>
       <h2 class="title">再经过门口那块屏幕</h2>
       <div class="after-branches">
