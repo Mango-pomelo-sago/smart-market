@@ -916,34 +916,39 @@
   }
 
   function initScreen() {
-    const board = $('.board-photo');
-    const zones = [
-      [1,10,29,50,'市场概况','商户数、所属街道、市场面积和营业时间'],
-      [1,61,29,35,'热门品牌','场内品牌介绍'],
-      [31,28,25,31,'蔬菜价格走势','按日期展示蔬菜价格变化'],
-      [57,28,24,31,'市场活动信息','活动海报与市场公告'],
-      [31,60,25,37,'客流情况统计','客流量与变化趋势'],
-      [57,60,24,37,'热门商户推荐','商户与经营品类'],
-      [82,10,17,55,'最新菜价','品名和价格，单位为元 / 500g'],
-      [82,66,17,31,'食品检测','品名、检测项目和检测结果']
-    ];
-    zones.forEach(([x,y,w,h,name,desc]) => {
-      const b = document.createElement('button');
-      b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
-      b.setAttribute('aria-label', name);
-      b.onclick = b.onfocus = b.onpointerenter = () => {
-        $$('button', board).forEach(item => item.classList.toggle('lit', item === b));
-        $('#boardRead').innerHTML = `<b>${name}</b>${desc}`;
+    const read = $('#boardRead');
+    const zones = $$('.mock-zone');
+    zones.forEach((zone) => {
+      const act = () => {
+        zones.forEach((item) => item.classList.toggle('lit', item === zone));
+        if (read) read.innerHTML = `<b>${zone.dataset.name}</b>${zone.dataset.desc || ''}`;
       };
-      board.append(b);
+      zone.addEventListener('click', act);
+      zone.addEventListener('focus', act);
+      zone.addEventListener('pointerenter', act);
     });
-    board.onpointerleave = () => {
-      if (!board.matches(':focus-within')) $('.lit', board)?.classList.remove('lit');
-    };
+    const grid = $('.mock-grid');
+    if (grid) grid.addEventListener('pointerleave', () => {
+      if (!grid.matches(':focus-within')) $('.lit', grid)?.classList.remove('lit');
+    });
+    const receipt = $('.shop-receipt');
+    if (receipt) {
+      const boxes = $$('input[type="checkbox"]', receipt);
+      const count = $('#receiptCount', receipt);
+      const syncCount = () => { if (count) count.textContent = `${boxes.filter((b) => !b.checked).length} 项`; };
+      boxes.forEach((b) => b.addEventListener('change', syncCount));
+      syncCount();
+    }
     COLS.forEach((col, i) => {
       const btn = document.createElement('button');
       btn.setAttribute('aria-pressed','false');
-      btn.innerHTML = `<span class="front"><b>${col.name}</b><i></i>${col.kind} ↻</span>
+      const minis = [
+        '<span class="mini mini--rows" aria-hidden="true"><u></u><u></u><u></u><u></u></span>',
+        '<span class="mini mini--line" aria-hidden="true"><svg viewBox="0 0 100 36"><polyline points="2,29 18,22 34,25 50,13 66,17 82,7 98,10"/><circle cx="98" cy="10" r="2.6"/></svg></span>',
+        '<span class="mini mini--ticker" aria-hidden="true"><u>品名 —— 元</u><u>品名 —— 元</u><u>品名 —— 元</u></span>',
+        '<span class="mini mini--fair" aria-hidden="true"><u></u><u></u><u></u></span>'
+      ];
+      btn.innerHTML = `<span class="front"><b>${col.name}</b>${minis[i] || minis[0]}<span class="front__kind">${col.kind} ↻</span></span>
         <span class="back"><b>${col.name} · 参考度${col.verdict}</b>
         ${col.facts.map(([k,v]) => `<span><strong>${k}</strong> ${v}</span>`).join('')}
         <em>${col.why}</em></span>`;

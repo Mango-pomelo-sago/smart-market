@@ -345,13 +345,64 @@
     </div>
   </article>
 
-  <article class="spread field-page" id="live-board" data-act="find" data-frame="on" data-title="花木市集入口大屏">
+  <article class="spread field-page" id="live-board" data-act="find" data-frame="on" data-title="市场数据大屏">
     <div class="spread__inner">
       <div class="board-layout">
-      <div><p class="eyebrow">花木幸福里樱花市集 · 入口实拍</p><h2 class="title">市场数据大屏</h2>
-      <label class="buy-list">购物目标单<input type="checkbox">青菜</label>
-      <p id="boardRead" aria-live="polite">点选或悬停，查看屏幕上的不同栏目。</p></div>
-      <div class="board-photo"><img src="assets/img/real/panorama.webp" alt="花木市集入口数字大屏"></div></div>
+        <div class="board-copy">
+          <p class="eyebrow">花木幸福里樱花市集 · 大屏样机</p>
+          <h2 class="title">市场数据大屏</h2>
+          <aside class="shop-receipt" aria-label="购物目标单">
+            <header><b>购物目标单</b><small>花木市集 · 今日采购</small></header>
+            <ul>
+              <li><label><input type="checkbox"><span>青菜</span><em>1 把</em></label></li>
+              <li><label><input type="checkbox"><span>番茄</span><em>2 个</em></label></li>
+              <li><label><input type="checkbox"><span>土豆</span><em>3 个</em></label></li>
+              <li><label><input type="checkbox"><span>黄瓜</span><em>2 根</em></label></li>
+              <li><label><input type="checkbox"><span>小葱</span><em>1 把</em></label></li>
+              <li><label><input type="checkbox"><span>生姜</span><em>1 块</em></label></li>
+              <li><label><input type="checkbox"><span>鸡蛋</span><em>10 枚</em></label></li>
+              <li><label><input type="checkbox"><span>豆腐</span><em>1 盒</em></label></li>
+              <li><label><input type="checkbox"><span>猪肉</span><em>1 斤</em></label></li>
+              <li><label><input type="checkbox"><span>面条</span><em>1 包</em></label></li>
+            </ul>
+            <footer><span>待买</span><b id="receiptCount">10 项</b></footer>
+            <i class="receipt-code" aria-hidden="true"></i>
+          </aside>
+        </div>
+        <div class="mock-screen" data-screen>
+          <div class="mock-screen__frame">
+            <div class="mock-screen__top"><span>市场数据大屏 · 动态样机</span><i></i><i></i><i></i></div>
+            <div class="mock-grid" role="group" aria-label="大屏栏目动态示意">
+              <button class="mock-zone" type="button" data-name="市场概况" data-desc="商户数、所属街道、市场面积和营业时间">
+                <b>市场概况</b><span class="mz mz--tiles"><i></i><i></i><i></i><i></i></span>
+              </button>
+              <button class="mock-zone" type="button" data-name="热门品牌" data-desc="场内品牌介绍">
+                <b>热门品牌</b><span class="mz mz--chips"><i>品牌</i><i>老字号</i><i>新品</i><i>招牌</i></span>
+              </button>
+              <button class="mock-zone mock-zone--price" type="button" data-name="蔬菜价格走势" data-desc="按日期展示蔬菜价格变化">
+                <b>蔬菜价格走势</b>
+                <svg class="mz mz--line" viewBox="0 0 100 40" aria-hidden="true"><polyline points="2,32 18,24 34,27 50,14 66,18 82,8 98,11"/><circle class="mz-dot" r="2.6" cx="2" cy="32"/></svg>
+              </button>
+              <button class="mock-zone" type="button" data-name="市场活动信息" data-desc="活动海报与市场公告">
+                <b>市场活动信息</b><span class="mz mz--banners"><i></i><i></i><i></i></span>
+              </button>
+              <button class="mock-zone" type="button" data-name="客流情况统计" data-desc="客流量与变化趋势">
+                <b>客流情况统计</b><span class="mz mz--bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </button>
+              <button class="mock-zone" type="button" data-name="热门商户推荐" data-desc="商户与经营品类">
+                <b>热门商户推荐</b><span class="mz mz--rows"><i></i><i></i><i></i><i></i></span>
+              </button>
+              <button class="mock-zone mock-zone--price" type="button" data-name="最新菜价" data-desc="品名和价格，单位为元 / 500g">
+                <b>最新菜价</b><span class="mz mz--ticker"><i>品名 —— 元/500g</i><i>品名 —— 元/500g</i><i>品名 —— 元/500g</i><i>品名 —— 元/500g</i></span>
+              </button>
+              <button class="mock-zone" type="button" data-name="食品检测" data-desc="品名、检测项目和检测结果">
+                <b>食品检测</b><span class="mz mz--scan"><i></i></span>
+              </button>
+            </div>
+          </div>
+          <p id="boardRead" aria-live="polite">点选或悬停屏幕栏目，看看它们各自在播什么。</p>
+        </div>
+      </div>
     </div>
   </article>
 
