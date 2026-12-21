@@ -29,7 +29,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mqDesktop = window.matchMedia('(min-width: 900px)');
+  const mqDesktop = window.matchMedia('(min-width: 1100px)');
   const mqFine = window.matchMedia('(pointer: fine)');
   const reduced = () => mqReduce.matches;
   const clamp = (n) => Math.max(0, Math.min(1, n));
@@ -315,8 +315,16 @@
         $('.game-unlock', gate).disabled = !done;
         if (done) $('.game-message', gate).textContent = gate.dataset.result;
       });
+      const stops = $$('.trip a');
+      stops.forEach((stop,i) => {
+        stop.setAttribute('aria-disabled', String(i > completed));
+        $('small', stop).textContent = i < completed ? '✓ 已完成' : i === completed ? '去探索 →' : '待解锁';
+      });
+      const next = $('#nextStop');
+      next.href = stops[completed]?.hash || '#ending-photo';
+      next.textContent = '前往' + (stops[completed]?.querySelector('b').textContent || '尾声') + ' →';
       tab.disabled = completed === 0;
-      tab.textContent = completed ? '章节目录' : '目录待解锁';
+      tab.textContent = '目录';
       tab.title = completed ? '展开或收起章节目录' : '完成找价互动后开启目录';
       rail.classList.toggle('rail-locked', !completed);
       $$('#chapPanel [data-goto]').forEach(item => {
@@ -480,20 +488,36 @@
       const destination = el.closest('[hidden]') ? gates[completed] : el;
       destination?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
     }
+    document.addEventListener('keydown', e => {
+      if (!['ArrowDown','ArrowUp'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (!$('#loader').hidden || !$('#modal').hidden || e.target.closest('input,button,select,textarea,[role="tab"],[contenteditable]')) return;
+      const direction = e.key === 'ArrowDown' ? 1 : -1;
+      const current = spreads.find(sp => {
+        const rect = sp.getBoundingClientRect();
+        return rect.top <= innerHeight / 2 && rect.bottom > innerHeight / 2;
+      });
+      if (!current) return;
+      const rect = current.getBoundingClientRect();
+      if (direction > 0 ? rect.bottom > innerHeight + 2 : rect.top < -2) return;
+      const dest = spreads[spreads.indexOf(current) + direction];
+      if (!dest || dest.hidden) return;
+      e.preventDefault();
+      scrollToEl(dest);
+    });
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
       const target = document.querySelector(a.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      if (a.closest('.rail') && a.getAttribute('aria-disabled') === 'true') return;
+      if (a.closest('.rail,.trip') && a.getAttribute('aria-disabled') === 'true') return;
       railOpen(false);
       scrollToEl(target);
     });
   }
 
   /* ---------- 引子 02：地图 ---------- */
-  let mapUserAt = 0;
+  let mapManual = false;
   function initMap() {
     const box = $('[data-map]');
     if (!box) return;
@@ -516,10 +540,66 @@
     let timer = null;
 
     const level = (n) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : n <= 20 ? 4 : 5);
+    const timeline = ['2016','2021',...YEARS];
+    const milestones = {2016:'初步探索，社区智慧微菜场兴起',2021:'正式启动智慧菜场建设试点'};
+    const rankBox = $('#ranks');
+    const tabButtons = $$('.map-tabs button');
+    const tally = name => YEARS.reduce((sum,y) => sum + (MARKET_DATA[y][name]?.length || 0), 0);
+    const ranking = paths.map(path => path.dataset.d).sort((a,b) => tally(b) - tally(a));
+    function rankMode(active) {
+      rankBox.hidden = !active;
+      if (active) {
+        touch();
+        stopPlay();
+      }
+      box.classList.toggle('ranking',active);
+      tabButtons.forEach((b,i) => b.setAttribute('aria-pressed', String(active === Boolean(i))));
+    }
+    tabButtons.forEach((b,i) => { b.onclick = () => rankMode(i === 1); });
+    ranking.forEach(name => {
+      const n = tally(name);
+      const b = document.createElement('button');
+      b.innerHTML = `<span>${name.replace(/区$/, '')}</span><i style="width:${100*n/tally(ranking[0])}%"></i><b>${n}</b>`;
+      b.dataset.level = level(n);
+      b.dataset.name = name;
+      b.onpointerenter = b.onfocus = () => selectDistrict(name);
+      b.onclick = () => {
+        touch();
+        stopPlay();
+        selectDistrict(name);
+        rankMode(false);
+      };
+      rankBox.append(b);
+    });
+
+    const combo = $('#combo');
+    let cumulative = 0;
+    const points = [];
+    YEARS.forEach((y,i) => {
+      const n = YEAR_INFO[y].total;
+      cumulative += n;
+      const total = cumulative;
+      const b = document.createElement('button');
+      b.innerHTML = `<i style="height:${n}%"><b>${n}</b></i><span>${y}</span>`;
+      b.setAttribute('aria-label', `${y} 年 ${n} 家，累计 ${total} 家次`);
+      b.onpointerenter = b.onfocus = () => { $('#yearRead').textContent = b.getAttribute('aria-label'); };
+      b.onclick = () => {
+        touch();
+        if (mode === 'samples') setMode('years');
+        selectYear(y);
+        b.onfocus();
+      };
+      points.push([10+i*20,100-total/3]);
+      combo.append(b);
+    });
+    combo.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="${points.join(' ')}" fill="none" stroke="var(--tomato)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+      ${points.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="var(--tomato)"/>`).join('')}</svg>`);
+    $('#yearRead').textContent = '五批名单共 ' + cumulative + ' 家次';
     const fillList = (items, emptyText = '本批名单无该区菜场', more = null) => {
       namesList.innerHTML = '';
       if (!items.length) { const li = document.createElement('li'); li.className = 'is-empty'; li.textContent = emptyText; namesList.appendChild(li); return; }
-      const LIMIT = 6;
+      const LIMIT = 3;
       const shown = more && items.length > LIMIT ? items.slice(0, LIMIT) : items;
       shown.forEach((n) => { const li = document.createElement('li'); li.textContent = n; namesList.appendChild(li); });
       if (more && items.length > LIMIT) {
@@ -543,7 +623,8 @@
       namesList.classList.add('map-names--note');
     };
     const selectDistrict = (name) => {
-      if (mode !== 'years') return;
+      if (mode !== 'years' || milestones[year]) return;
+      $$('#ranks button').forEach(b => b.classList.toggle('selected', b.dataset.name === name));
       picked = name;
       const list = (MARKET_DATA[year] && MARKET_DATA[year][name]) || [];
       paths.forEach((p) => p.classList.toggle('is-picked', p.dataset.d === name));
@@ -568,14 +649,26 @@
     };
     const stopPlay = () => {
       if (timer) { clearInterval(timer); timer = null; }
-      if (playBtn) { playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = '▶ 播放 2022 → 2026'; }
+      if (playBtn) { playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = '▶ 播放 2016 → 2026'; }
     };
     const selectYear = (y, fromPlay = false) => {
-      year = YEARS.includes(String(y)) ? String(y) : year;
+      year = timeline.includes(String(y)) ? String(y) : year;
       if (!fromPlay) stopPlay();
-      if (slider) slider.value = year;
+      slider.value = timeline.indexOf(year);
+      slider.setAttribute('aria-valuetext', year + ' 年');
+      const early = Boolean(milestones[year]);
+      box.classList.toggle('early',early);
+      if (early) rankMode(false);
+      paths.forEach(path => path.setAttribute('tabindex', early ? '-1' : '0'));
       ticks.forEach((t) => { const on = t.dataset.year === year; t.classList.toggle('is-on', on); t.setAttribute('aria-pressed', String(on)); });
       $('#mapYear', box).textContent = year;
+      if (early) {
+        $('#mapYearSuffix').textContent = '年 · 全市';
+        $('#mapTotal').textContent = year === '2016' ? '探索' : '试点';
+        $('#mapTotalUnit').textContent = '';
+        $('#mapCap').textContent = milestones[year];
+        return;
+      }
       $('#mapYearSuffix', box).textContent = '年 · 全市当批';
       $('#mapTotal', box).textContent = String(YEAR_INFO[year].total);
       $('#mapTotalUnit', box).textContent = '家';
@@ -593,12 +686,17 @@
       selectDistrict(picked);
     };
     const setMode = (m) => {
-      if (m === 'samples') stopPlay();
+      if (m === 'samples') {
+        stopPlay();
+        rankMode(false);
+        box.classList.remove('early');
+      }
       mode = m;
       box.dataset.mode = m;
       modeBtns.forEach((b) => { const on = b.dataset.mode === m; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
       wrap.classList.toggle('is-samples', m === 'samples');
       if (m === 'samples') {
+        paths.forEach(path => path.setAttribute('tabindex','-1'));
         $('#mapYear', box).textContent = '四家';
         $('#mapYearSuffix', box).textContent = '走访菜场';
         $('#mapTotal', box).textContent = '4';
@@ -607,7 +705,7 @@
         selectPin(pickedPin);
       } else selectYear(year, true);
     };
-    const touch = () => { mapUserAt = Date.now(); };
+    const touch = () => { mapManual = true; };
     paths.forEach((p) => {
       p.setAttribute('tabindex', '0');
       p.addEventListener('click', () => { touch(); selectDistrict(p.dataset.d); });
@@ -617,21 +715,21 @@
     });
     ticks.forEach((t) => t.addEventListener('click', () => { touch(); selectYear(t.dataset.year); }));
     if (slider) {
-      slider.addEventListener('input', () => { touch(); selectYear(slider.value); });
-      slider.addEventListener('change', () => { touch(); selectYear(slider.value); });
+      slider.addEventListener('input', () => { touch(); selectYear(timeline[slider.value]); });
+      slider.addEventListener('change', () => { touch(); selectYear(timeline[slider.value]); });
     }
     if (playBtn) {
       playBtn.addEventListener('click', () => {
         touch();
         if (timer) { stopPlay(); return; }
-        let i = YEARS.indexOf(year);
-        if (i >= YEARS.length - 1) { selectYear('2022'); i = 0; }
+        let i = timeline.indexOf(year);
+        if (i >= timeline.length - 1) { selectYear('2016'); i = 0; }
         playBtn.setAttribute('aria-pressed', 'true');
         playBtn.textContent = '❚❚ 暂停';
         timer = setInterval(() => {
           i += 1;
-          if (i >= YEARS.length - 1) { selectYear(YEARS[YEARS.length - 1], true); stopPlay(); }
-          else selectYear(YEARS[i], true);
+          if (i >= timeline.length - 1) { selectYear(timeline[timeline.length - 1], true); stopPlay(); }
+          else selectYear(timeline[i], true);
         }, 1300);
       });
     }
@@ -641,12 +739,12 @@
       pin.addEventListener('focus', () => { if (mode === 'samples') selectPin(pin.dataset.m); });
     });
     window.__mapScrollYear = (p) => {
-      if (Date.now() - mapUserAt < 2600 || mode !== 'years' || timer) return;
-      const idx = Math.min(YEARS.length - 1, Math.floor(clamp(p) * YEARS.length));
-      if (YEARS[idx] !== year) selectYear(YEARS[idx], true);
+      if (mapManual || mode !== 'years' || timer) return;
+      if (!rankBox.hidden) return;
+      const idx = Math.min(timeline.length - 1, Math.floor(clamp(p) * timeline.length));
+      if (timeline[idx] !== year) selectYear(timeline[idx], true);
     };
     setMode('years');
-    selectYear('2022');
   }
 
   /* ---------- 引子 03：66 条评价 ---------- */
@@ -754,29 +852,130 @@
     { name: '最新菜价', kind: '滚动表格', facts: [['价格性质', '当天菜品采集价 / 上报价'], ['覆盖范围', '部分菜场为全部摊位，部分菜场为市场方划定的部分特定摊位'], ['更新机制', '滚动展示']], verdict: '中', why: '部分菜场未必包含目标摊位。' },
     { name: '平价菜公示', kind: '滚动表格', facts: [['价格性质', '平价区菜品采集价（平价专柜指导价或政策公示口径）'], ['覆盖范围', '平价区特定摊位'], ['更新机制', '滚动展示']], verdict: '低', why: '未必包含目标摊位。' }
   ];
-  let screenUserAt = 0;
-  function initScreen() {
-    const box = $('[data-screen]');
-    if (!box) return;
-    const cols = $$('.col', box);
-    const facts = $('#colFacts', box);
-    function selectCol(i) {
-      const c = COLS[i]; if (!c) return;
-      cols.forEach((b, k) => { const on = k === i; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
-      $('#colName').textContent = c.name;
-      $('#colKind').textContent = c.kind;
-      facts.innerHTML = c.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-      $('#colVerdict').textContent = c.verdict;
-      $('#colWhy').textContent = c.why;
-      $('#colVerdict').style.background = c.verdict === '中' ? 'var(--olive)' : '';
+  function initRenovation() {
+    const page = $('#renovate');
+    const pieces = $$('[data-piece]', page);
+    const slots = $$('[data-slot]', page);
+    const message = $('#buildStatus');
+    const start = $('#buildStart');
+    let selected;
+    function choose(piece) {
+      selected = piece;
+      pieces.forEach(b => b.setAttribute('aria-pressed', String(b === piece)));
     }
-    cols.forEach((b, i) => b.addEventListener('click', () => { screenUserAt = Date.now(); selectCol(i); }));
-    selectCol(0);
-    window.__screenScroll = (p) => {
-      if (Date.now() - screenUserAt < 2400) return;
-      const idx = Math.min(COLS.length - 1, Math.floor(clamp(p) * COLS.length));
-      selectCol(idx);
+    function reset() {
+      choose(null);
+      page.classList.remove('built');
+      page.classList.add('building');
+      start.textContent = '重新摆放';
+      pieces.forEach(b => { b.disabled = false; });
+      slots.forEach(b => {
+        b.textContent = b.getAttribute('aria-label');
+        b.disabled = false;
+      });
+      message.textContent = '改造升级中 · 将设备拖到虚线框里，也可以先点设备再点位置。';
+    }
+    start.onclick = reset;
+    pieces.forEach(piece => {
+      function pick() {
+        if (!page.classList.contains('building')) reset();
+        choose(piece);
+        message.textContent = '已选中' + piece.textContent + '，请选择安装位置。';
+      }
+      piece.onclick = pick;
+      piece.ondragstart = e => {
+        pick();
+        e.dataTransfer.setData('text/plain', piece.dataset.piece);
+      };
+    });
+    slots.forEach(slot => {
+      function put() {
+        if (!selected || slot.disabled) return;
+        if (slot.dataset.slot !== selected.dataset.piece) {
+          message.textContent = '这里是' + slot.getAttribute('aria-label') + '，再找找' + selected.textContent + '的位置。';
+          return;
+        }
+        slot.replaceChildren($('img', selected).cloneNode());
+        slot.disabled = selected.disabled = true;
+        choose(null);
+        const count = slots.filter(b => b.disabled).length;
+        message.textContent = '已安装 ' + count + ' / 4 · 继续摆放下一件设备。';
+        if (count === slots.length) {
+          page.classList.add('built');
+          start.textContent = '再玩一次';
+          message.textContent = '改造完成 · 花木幸福里樱花市集实拍（改造前为插画示意）';
+        }
+      }
+      slot.onclick = put;
+      slot.ondragover = e => e.preventDefault();
+      slot.ondrop = e => {
+        e.preventDefault();
+        if (e.dataTransfer.getData('text/plain') === selected?.dataset.piece) put();
+      };
+    });
+  }
+
+  function initScreen() {
+    const board = $('.board-photo');
+    const zones = [
+      [1,10,29,50,'市场概况','商户数、所属街道、市场面积和营业时间'],
+      [1,61,29,35,'热门品牌','场内品牌介绍'],
+      [31,28,25,31,'蔬菜价格走势','按日期展示蔬菜价格变化'],
+      [57,28,24,31,'市场活动信息','活动海报与市场公告'],
+      [31,60,25,37,'客流情况统计','客流量与变化趋势'],
+      [57,60,24,37,'热门商户推荐','商户与经营品类'],
+      [82,10,17,55,'最新菜价','品名和价格，单位为元 / 500g'],
+      [82,66,17,31,'食品检测','品名、检测项目和检测结果']
+    ];
+    zones.forEach(([x,y,w,h,name,desc]) => {
+      const b = document.createElement('button');
+      b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+      b.setAttribute('aria-label', name);
+      b.onclick = b.onfocus = b.onpointerenter = () => {
+        $$('button', board).forEach(item => item.classList.toggle('lit', item === b));
+        $('#boardRead').innerHTML = `<b>${name}</b>${desc}`;
+      };
+      board.append(b);
+    });
+    board.onpointerleave = () => {
+      if (!board.matches(':focus-within')) $('.lit', board)?.classList.remove('lit');
     };
+    COLS.forEach((col, i) => {
+      const btn = document.createElement('button');
+      btn.setAttribute('aria-pressed','false');
+      btn.innerHTML = `<span class="front"><b>${col.name}</b><i></i>${col.kind} ↻</span>
+        <span class="back"><b>${col.name} · 参考度${col.verdict}</b>
+        ${col.facts.map(([k,v]) => `<span><strong>${k}</strong> ${v}</span>`).join('')}
+        <em>${col.why}</em></span>`;
+      const front = $('.front', btn);
+      const back = $('.back', btn);
+      back.setAttribute('aria-hidden', 'true');
+      btn.onclick = () => {
+        const flipped = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(flipped));
+        front.setAttribute('aria-hidden', String(flipped));
+        back.setAttribute('aria-hidden', String(!flipped));
+      };
+      $('.flip-grid').append(btn);
+    });
+    const panels = $$('.tag-panel');
+    const steps = $$('[data-steps="tags"] button');
+    function showTag(i) {
+      panels.forEach((panel,k) => { panel.hidden = k !== i; });
+      steps.forEach((b,k) => {
+        b.classList.toggle('is-on', k === i);
+        b.setAttribute('aria-pressed', String(k === i));
+      });
+    }
+    steps.forEach((b,i) => { b.onclick = () => showTag(i); });
+    showTag(0);
+    $('.screen-dots').innerHTML = '<i></i>'.repeat(52);
+    $$('.recap-notes li').forEach((li,i) => {
+      const link = document.createElement('a');
+      link.href = '#' + ['find-screen','find-under','find-route','find-tags'][i];
+      link.append(...li.childNodes);
+      li.append(link);
+    });
   }
 
   /* ---------- 第二幕 识别流程 / 朝向 / 账单 ---------- */
@@ -829,9 +1028,9 @@
     set('70');
   }
   const COST_STAGES = [
-    ['整体改造工程', '364.96', 40.02 / 364.96, '其中 40.02 万元用于智慧管理系统，约占工程投资的 11%。'],
-    ['整体工程中的智慧管理系统', '40.02', 28.6 / 40.02, '其中 28.6 万元用于电子秤，占智慧管理系统费用的 71.46%。'],
-    ['智慧管理系统中的电子秤', '28.6', 23.2 / 28.6, '普通智慧电子秤 23.2 万元，带识别功能电子秤 5.4 万元。']
+    ['整体改造工程', '364.96', '其中 40.02 万元用于智慧管理系统，约占工程投资的 11%。'],
+    ['整体工程中的智慧管理系统', '40.02', '其中 28.6 万元用于电子秤，占智慧管理系统费用的 71.46%。'],
+    ['智慧管理系统中的电子秤', '28.6', '普通智慧电子秤 23.2 万元，带识别功能电子秤 5.4 万元。']
   ];
   const LEDGER = [
     ['普通智慧电子秤', '23.2 万', '58 套 × 4000 元 = 23.2 万元 · 57.97%（电子秤合计 28.6 万元 · 71.46%）'],
@@ -844,35 +1043,59 @@
     ['市场信息公示大屏', '0.5 万', '1 套 × 5000 元 = 0.5 万元 · 1.25%'],
     ['放心农贸展示系统', '0.5 万', '1 套 × 5000 元 = 0.5 万元 · 1.25%']
   ];
-  let costUserAt = 0;
   function initCost() {
-    const box = $('[data-ledger]');
-    if (!box) return;
-    const btns = $$('.cost-stages button', box);
-    const list = $('#ledgerList', box);
-    const detail = $('#tmDetail', box);
-    const showCost = (index) => {
-      const [scope, amount, fraction, caption] = COST_STAGES[index] || COST_STAGES[0];
+    const tree = $('#tree');
+    const select = $('#purchase');
+    const detail = $('#tmDetail');
+    const tabs = $$('.cost-stages button');
+    const amounts = LEDGER.map(item => parseFloat(item[1]));
+    function inspect(i) {
+      select.value = i;
+      detail.innerHTML = `<b>${LEDGER[i][0]}</b>${LEDGER[i][2]}`;
+      $$('button', tree).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.item === String(i))));
+    }
+    select.onchange = () => inspect(Number(select.value));
+    function show(stage) {
+      const [scope,amount,caption] = COST_STAGES[stage];
       $('#costScope').textContent = scope;
       $('#costAmount').textContent = amount;
       $('#costCaption').textContent = caption;
-      $('.cost-track span', box).style.transform = `scaleX(${fraction})`;
-      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
-    };
-    btns.forEach((b, i) => b.addEventListener('click', () => { costUserAt = Date.now(); showCost(i); }));
-    showCost(0);
-    const pickItem = (i) => {
-      $$('.ledger-item', list).forEach((b, k) => { b.classList.toggle('is-picked', k === i); b.setAttribute('aria-pressed', String(k === i)); });
-      const [name, , desc] = LEDGER[i] || LEDGER[0];
-      detail.innerHTML = `<b>${name}</b>${desc}`;
-    };
-    list.innerHTML = LEDGER.map(([n, amt], i) => `<button class="ledger-item" type="button" aria-pressed="false">${n}<b>${amt}</b></button>`).join('');
-    $$('.ledger-item', list).forEach((b, i) => b.addEventListener('click', () => pickItem(i)));
-    pickItem(0);
-    window.__costScroll = (p) => {
-      if (Date.now() - costUserAt < 2600) return;
-      showCost(Math.min(COST_STAGES.length - 1, Math.floor(clamp(p) * COST_STAGES.length)));
-    };
+      tabs.forEach((b,i) => b.setAttribute('aria-pressed', String(i === stage)));
+      tree.replaceChildren();
+      select.hidden = stage === 0;
+      if (!stage) {
+        tree.innerHTML = '<div>其余改造及相关费用<b>324.94 万元</b></div><button>智慧管理系统 <b>40.02 万元 ↗</b></button>';
+        $('button', tree).onclick = () => {
+          show(1);
+          $('button', tree).focus({ preventScroll:true });
+        };
+        detail.textContent = '点选智慧管理系统，查看 9 项采购费用。';
+        return;
+      }
+      const items = stage === 1 ? LEDGER : LEDGER.slice(0,2);
+      select.replaceChildren(...items.map(([name,price],i) => new Option(name + ' · ' + price, i)));
+      // Each column takes its share of total cost, each cell its share of that column.
+      const columns = stage === 1 ? [[0],[1,2],[3,4,5,6,7,8]] : [[0],[1]];
+      columns.forEach(group => {
+        const column = document.createElement('section');
+        column.style.flexGrow = group.reduce((sum,i) => sum + amounts[i], 0);
+        group.forEach(i => {
+          const [name,price] = LEDGER[i];
+          const cell = document.createElement('button');
+          cell.style.flexGrow = amounts[i];
+          cell.dataset.item = i;
+          cell.title = name + ' · ' + price;
+          cell.setAttribute('aria-label', cell.title);
+          cell.innerHTML = i < 3 ? `${name}<b>${price}</b>` : ['客流','布线','农残','平台','大屏','展示'][i-3];
+          cell.onclick = cell.onfocus = () => inspect(i);
+          column.append(cell);
+        });
+        tree.append(column);
+      });
+      inspect(0);
+    }
+    tabs.forEach((b,i) => { b.onclick = () => show(i); });
+    show(0);
   }
 
   /* ---------- 识别秤放大镜 ---------- */
@@ -1017,7 +1240,15 @@
     /* 引子 1：设备浮出 */
     const intro1 = $('.spread--intro1');
     if (intro1) {
-      revealBatch(intro1.querySelectorAll('.device'), { y: 26, duration: .6, ease: 'power2.out' }, .86, .12);
+      const devices = $$('.device', intro1);
+      follow(intro1, (rect,h) => {
+        const progress = clamp((h * .85 - rect.top) / (h * .82));
+        devices.forEach((device,i) => {
+          const amount = clamp(progress * 5 - i + 1);
+          device.style.opacity = amount;
+          device.style.translate = (1 - amount) * (i % 2 ? 70 : -70) + 'px 0';
+        });
+      });
       revealOnce($('.intro1-line'), { y: 18, threshold: .86, duration: .7 });
     }
 
@@ -1052,17 +1283,6 @@
       }
     }
 
-    /* 第一幕 大屏：pin 推近 + 四栏轮转 */
-    const screen = $('#find-screen');
-    if (screen) {
-      const bs = $('.bigscreen');
-      follow(screen, (r, h) => {
-        const p = pOf(r, h);
-        if (bs) bs.style.transform = `perspective(1200px) translateY(${((1 - p) * 30).toFixed(1)}px) rotateY(${((1 - p) * -4).toFixed(2)}deg) scale(${(.86 + p * .14).toFixed(4)})`;
-        if (window.__screenScroll) window.__screenScroll(p);
-      }, bs);
-    }
-
     /* 1-2 屏幕前 */
     const under = $('#find-under');
     if (under) {
@@ -1084,47 +1304,6 @@
         });
       }
       revealBatch(route.querySelectorAll('svg circle'), { scale: 0, y: 0, duration: .45, ease: 'back.out(2)' }, .86, .08);
-    }
-
-    /* 1-4 三种价签：横向滚动 + 可点击步骤 */
-    const tags = $('#find-tags');
-    if (tags) {
-      const track = $('[data-tags-track]', tags);
-      const win = $('.tags-window', tags);
-      const panels = $$('.tag-panel', tags);
-      const stepsBox = $('[data-steps="tags"]');
-      const stepBtns = stepsBox ? $$('button', stepsBox) : [];
-      let lastIdx = -1;
-      stepBtns.forEach((b, i) => b.addEventListener('click', () => {
-        const top = tags.getBoundingClientRect().top + window.scrollY;
-        const span = Math.max(0, tags.offsetHeight - window.innerHeight);
-        const y = Math.round(top + span * (i / Math.max(1, panels.length - 1)));
-        if (window.__lenis) window.__lenis.scrollTo(y, { duration: reduced() ? 0 : 1 });
-        else window.scrollTo({ top: y, behavior: reduced() ? 'auto' : 'smooth' });
-      }));
-      frame.add((h) => {
-        const r = tags.getBoundingClientRect();
-        if (r.bottom <= -h || r.top >= h * 2) return null;
-        const p = pOf(r, h);
-        const vw = win ? win.clientWidth : 0;
-        const total = track ? track.scrollWidth : 0;
-        const max = Math.max(0, total - vw);
-        const stops = panels.map((el) => Math.min(max, Math.max(0, el.offsetLeft + el.offsetWidth / 2 - vw / 2)));
-        const pos = clamp(p) * (panels.length - 1);
-        const i0 = Math.min(panels.length - 1, Math.floor(pos));
-        const i1 = Math.min(panels.length - 1, i0 + 1);
-        const tx = stops[i0] + (stops[i1] - stops[i0]) * (pos - i0);
-        return { tx, idx: Math.round(pos) };
-      }, (m) => {
-        if (track) track.classList.toggle('is-animating', !!m);
-        if (!m) return;
-        if (track) track.style.transform = `translateX(${(-m.tx).toFixed(1)}px)`;
-        if (m.idx !== lastIdx) {
-          lastIdx = m.idx;
-          panels.forEach((el, k) => el.classList.toggle('is-focus', k === m.idx));
-          stepBtns.forEach((b, k) => { b.classList.toggle('is-on', k === m.idx); b.setAttribute('aria-current', k === m.idx ? 'step' : 'false'); });
-        }
-      });
     }
 
     /* 第二幕 过秤：落盘 + 推近 + 步骤推进 */
@@ -1150,17 +1329,6 @@
     if (facing) {
       revealBatch(facing.querySelectorAll('.safe-note'), { y: 28, rotate: 0, duration: .6 }, .86, .16);
       revealOnce($('.fold-photo'), { y: 22, threshold: .88, duration: .6 });
-    }
-
-    /* 2-3 账单嵌套缩放 */
-    const ledger = $('#scale-ledger');
-    if (ledger) {
-      const sheet = $('.ledger-sheet');
-      follow(ledger, (r, h) => {
-        const p = pOf(r, h);
-        if (sheet) sheet.style.transform = `translateY(${((1 - p) * 24).toFixed(1)}px) scale(${(.92 + p * .08).toFixed(4)})`;
-        if (window.__costScroll) window.__costScroll(p);
-      });
     }
 
     /* 2-4 收据 */
@@ -1215,7 +1383,6 @@
     const fair = $('#account-fair');
     if (fair) {
       revealBatch(fair.querySelectorAll('.balance-side'), { y: 26, threshold: .86, duration: .7 }, .86, .15);
-      revealBatch(fair.querySelectorAll('.veg-row li'), { scale: 0, y: 0, duration: .35, ease: 'back.out(1.6)' }, .86, .035);
     }
 
     /* 3-3 数据对接 */
@@ -1225,8 +1392,6 @@
     /* 3-4 审计 */
     const audit = $('#account-audit');
     if (audit) {
-      const quote = audit.querySelector('.audit-quote');
-      if (quote) splitReveal(quote, { stagger: .016 });
       revealBatch(audit.querySelectorAll('.audit-num'), { y: 30, threshold: .86, duration: .7 }, .86, .18);
     }
 
@@ -1259,11 +1424,7 @@
     const hard = $('#home-hard');
     if (hard) {
       revealBatch(hard.querySelectorAll('.reasons li'), { x: -26, y: 0, threshold: .86, duration: .6 }, .86, .12);
-      const q = $('.hard-q');
-      follow(hard, (r, h) => {
-        const p = clamp((h - r.top) / (h + r.height));
-        if (q) q.style.transform = `translateY(${((p - .5) * 56).toFixed(1)}px) rotate(${(-8 + p * 10).toFixed(2)}deg)`;
-      });
+
     }
 
     /* 4-3 客诉本 */
@@ -1304,6 +1465,7 @@
     initDeck();
     initMap();
     initReviews();
+    initRenovation();
     initScreen();
     initFlow();
     initFacing();
