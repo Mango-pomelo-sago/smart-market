@@ -143,6 +143,8 @@
     const soundBtn = $('#enterSound', loader);
     const muteBtn = $('#enterMute', loader);
     const note = $('#loaderNote', loader);
+    const background = Array.from(document.querySelectorAll('.book, .skip, .rail, .chapbar, .sound-toggle, .note-btn'));
+    background.forEach((el) => { el.inert = true; });
     const SYMS = ['v-tomato', 'v-carrot', 'v-leaf', 'v-eggplant', 'v-pumpkin', 'v-corn', 'v-potato', 'v-strawberry', 'v-apple', 'v-pear', 'v-broccoli', 'v-mushroom', 'v-chili', 'v-peach', 'v-lemon', 'v-garlic', 'v-basket'];
     const MAX_DROPS = 28;
     let finished = false;
@@ -229,7 +231,7 @@
     }
 
     /* 加载门控：字体 + 首屏图就绪（或超时兜底）后开放按钮 */
-    const coverImg = $('.spread--cover .photo-bg img');
+    const coverImg = $('.basket-plate img');
     const decodeCover = coverImg && coverImg.decode ? coverImg.decode().catch(() => {}) : Promise.resolve();
     const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve();
     const gate = new Promise((resolve) => {
@@ -242,7 +244,7 @@
       if (finished) return;
       [soundBtn, muteBtn].forEach((b) => { if (b) b.disabled = false; });
       if (note) note.textContent = '准备好了。';
-      if (muteBtn) muteBtn.focus({ preventScroll: true });
+      if (muteBtn && document.activeElement === document.body) muteBtn.focus({ preventScroll: true });
     });
 
     const finish = (withSound) => {
@@ -256,6 +258,8 @@
       document.body.classList.remove('is-loading');
       window.setTimeout(() => {
         loader.hidden = true;
+        background.forEach((el) => { el.inert = false; });
+        document.querySelector('.cover-enter')?.focus({ preventScroll: true });
         items.forEach((it) => it.el && it.el.remove());
         items = [];
       }, reduced() ? 0 : 700);
@@ -318,6 +322,7 @@
       const act = spread.dataset.act;
       document.body.dataset.act = act;
       document.body.classList.toggle('is-framed', spread.dataset.frame === 'on');
+      document.body.classList.toggle('is-photo', !!spread.closest('.spread--photo'));
       railLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.act === act));
     }
     function updateChapbar(act, spread) {
@@ -403,10 +408,20 @@
     let timer = null;
 
     const level = (n) => (n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : n <= 20 ? 4 : 5);
-    const fillList = (items, emptyText = '本批名单无该区菜场') => {
+    const fillList = (items, emptyText = '本批名单无该区菜场', more = null) => {
       namesList.innerHTML = '';
       if (!items.length) { const li = document.createElement('li'); li.className = 'is-empty'; li.textContent = emptyText; namesList.appendChild(li); return; }
-      items.forEach((n) => { const li = document.createElement('li'); li.textContent = n; namesList.appendChild(li); });
+      const LIMIT = 6;
+      const shown = more && items.length > LIMIT ? items.slice(0, LIMIT) : items;
+      shown.forEach((n) => { const li = document.createElement('li'); li.textContent = n; namesList.appendChild(li); });
+      if (more && items.length > LIMIT) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'map-names-more';
+        btn.textContent = `查看全部 ${items.length} 家`;
+        btn.addEventListener('click', () => openModal(`${more.name} · ${more.year} 年名单`, `<ul class="modal-list">${items.map((n) => `<li>${n}</li>`).join('')}</ul>`));
+        namesList.appendChild(btn);
+      }
     };
     const selectPin = (name) => {
       pickedPin = name;
@@ -428,7 +443,7 @@
       dCount.textContent = String(list.length);
       dUnit.textContent = '家';
       namesList.classList.remove('map-names--note');
-      fillList(list);
+      fillList(list, undefined, { name, year });
       const rows = $('#annualRows', box);
       rows.replaceChildren(...YEARS.map((y) => {
         const total = YEAR_INFO[y].total;
@@ -588,7 +603,9 @@
       });
     };
     dots.forEach((d) => d.addEventListener('click', () => showReview(Number(d.dataset.i))));
+    const largestTopic = Math.max(...Object.values(TOPIC_COUNT));
     tabs.forEach((tab, i) => {
+      tab.style.setProperty('--w', TOPIC_COUNT[tab.dataset.topic] / largestTopic);
       tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
       tab.addEventListener('click', () => select(tab.dataset.topic));
       tab.addEventListener('keydown', (e) => {
@@ -664,6 +681,7 @@
     const count = $('#flowCount');
     const text = $('#flowText');
     const next = $('#flowNext', box);
+    const prev = $('#flowPrev', box);
     let cur = 0;
     const select = (i) => {
       cur = (i + steps.length) % steps.length;
@@ -683,6 +701,7 @@
       });
     });
     if (next) next.addEventListener('click', () => { flowUserAt = Date.now(); select(cur + 1); steps[cur].focus(); });
+    if (prev) prev.addEventListener('click', () => { flowUserAt = Date.now(); select(cur - 1); steps[cur].focus(); });
     select(0);
     window.__flowScroll = (p) => {
       if (Date.now() - flowUserAt < 2400) return;
@@ -766,6 +785,8 @@
       lens.style.backgroundPosition = `${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%`;
     };
     fig.addEventListener('pointermove', move);
+    const hint = $('.lens-hint', wrap);
+    if (hint && (!mqFine.matches || window.matchMedia('(hover: none)').matches)) hint.textContent = '实拍 · 点击看原图';
   }
 
   /* ---------- 第四幕 溯源链 ---------- */
@@ -875,40 +896,13 @@
     /* 通用：安静跨页元素进入 */
     $$('.spread--quiet .narration, .spread--quiet .recap-end, .spread--quiet .footnote, .after-branches').forEach((el) => revealOnce(el, { y: 20, threshold: .9, duration: .8 }));
 
-    /* 封面：慢推 + 指针视差 */
-    const cover = $('.spread--cover');
-    if (cover) {
-      const img = cover.querySelector('.photo-bg img');
-      const leaf = cover.querySelector('.cover-leaf');
-      follow(cover, (r) => {
-        const p = clamp(-r.top / Math.max(1, r.height));
-        if (img) img.style.transform = `scale(${(1.14 - p * .1).toFixed(4)})`;
-        if (leaf) leaf.style.transform = `rotate(${(8 + p * 12).toFixed(2)}deg) translateY(${(-p * 22).toFixed(1)}px)`;
-      });
-      if (mqFine.matches) {
-        const main = cover.querySelector('.cover-main');
-        const qx = gsap.quickTo(main, 'x', { duration: .8, ease: 'power2.out' });
-        const qy = gsap.quickTo(main, 'y', { duration: .8, ease: 'power2.out' });
-        cover.addEventListener('pointermove', (e) => {
-          const r = cover.getBoundingClientRect();
-          qx(((e.clientX - r.left) / r.width - .5) * 16);
-          qy(((e.clientY - r.top) / r.height - .5) * 10);
-        });
-        cover.addEventListener('pointerleave', () => { qx(0); qy(0); });
-      }
-    }
-
-    /* 幕封照片：整幅滑入 + 视差（只用 transform，不做 clip-path 动画） */
+    /* 幕名始终可读，照片仅在原位轻微移动。 */
     $$('.spread--act-cover').forEach((sp) => {
-      const bg = sp.querySelector('.photo-bg');
       const img = sp.querySelector('.photo-bg img');
-      const title = sp.querySelector('.act-title');
+      if (!img) return;
       follow(sp, (r, h) => {
-        const amount = clamp((h - r.top) / (h * .88));
-        if (bg) bg.style.transform = `translate3d(${((1 - amount) * 100).toFixed(2)}%, 0, 0)`;
-        const q = clamp((h - r.top) / (h + r.height));
-        if (img) img.style.transform = `translateY(${((q - .5) * -10).toFixed(2)}%) scale(1.03)`;
-        if (title) { title.style.transform = `translateX(${((1 - amount) * -6).toFixed(2)}%) scale(${(.94 + amount * .06).toFixed(3)})`; }
+        const progress = clamp((h - r.top) / (h + r.height));
+        img.style.transform = `translateY(${((progress - .5) * -4).toFixed(2)}%) scale(1.05)`;
       });
     });
 
@@ -948,7 +942,6 @@
           gsap.to(dots, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(1.6)', stagger: { each: .006, from: 'random' } });
         });
       }
-      if (window.__initReviewDrag) window.__initReviewDrag();
     }
 
     /* 第一幕 大屏：pin 推近 + 四栏轮转 */
@@ -985,25 +978,43 @@
       revealBatch(route.querySelectorAll('svg circle'), { scale: 0, y: 0, duration: .45, ease: 'back.out(2)' }, .86, .08);
     }
 
-    /* 1-4 三种价签：横向滚动 */
+    /* 1-4 三种价签：横向滚动 + 可点击步骤 */
     const tags = $('#find-tags');
     if (tags) {
       const track = $('[data-tags-track]', tags);
+      const win = $('.tags-window', tags);
       const panels = $$('.tag-panel', tags);
+      const stepsBox = $('[data-steps="tags"]');
+      const stepBtns = stepsBox ? $$('button', stepsBox) : [];
       let lastIdx = -1;
+      stepBtns.forEach((b, i) => b.addEventListener('click', () => {
+        const top = tags.getBoundingClientRect().top + window.scrollY;
+        const span = Math.max(0, tags.offsetHeight - window.innerHeight);
+        const y = Math.round(top + span * (i / Math.max(1, panels.length - 1)));
+        if (window.__lenis) window.__lenis.scrollTo(y, { duration: reduced() ? 0 : 1 });
+        else window.scrollTo({ top: y, behavior: reduced() ? 'auto' : 'smooth' });
+      }));
       frame.add((h) => {
         const r = tags.getBoundingClientRect();
         if (r.bottom <= -h || r.top >= h * 2) return null;
         const p = pOf(r, h);
-        const dist = track ? Math.max(0, track.scrollWidth - Math.min(window.innerWidth, 1440) * .78) : 0;
-        return { p, dist, idx: Math.min(panels.length - 1, Math.floor(p * panels.length)) };
+        const vw = win ? win.clientWidth : 0;
+        const total = track ? track.scrollWidth : 0;
+        const max = Math.max(0, total - vw);
+        const stops = panels.map((el) => Math.min(max, Math.max(0, el.offsetLeft + el.offsetWidth / 2 - vw / 2)));
+        const pos = clamp(p) * (panels.length - 1);
+        const i0 = Math.min(panels.length - 1, Math.floor(pos));
+        const i1 = Math.min(panels.length - 1, i0 + 1);
+        const tx = stops[i0] + (stops[i1] - stops[i0]) * (pos - i0);
+        return { tx, idx: Math.round(pos) };
       }, (m) => {
         if (track) track.classList.toggle('is-animating', !!m);
         if (!m) return;
-        if (track) track.style.transform = `translateX(${(-m.p * m.dist).toFixed(1)}px)`;
+        if (track) track.style.transform = `translateX(${(-m.tx).toFixed(1)}px)`;
         if (m.idx !== lastIdx) {
           lastIdx = m.idx;
           panels.forEach((el, k) => el.classList.toggle('is-focus', k === m.idx));
+          stepBtns.forEach((b, k) => { b.classList.toggle('is-on', k === m.idx); b.setAttribute('aria-current', k === m.idx ? 'step' : 'false'); });
         }
       });
     }
@@ -1051,25 +1062,43 @@
       revealBatch(whopays.querySelectorAll('.maintain-words i'), { y: 10, threshold: .86, duration: .5 }, .86, .12);
     }
 
-    /* 3-1 销售记录横向纸带 */
+    /* 3-1 销售记录横向纸带 + 可点击步骤 */
     const record = $('#account-record');
     if (record) {
       const track = $('[data-tape]', record);
+      const win = $('.tape-window', record);
       const beats = $$('.tape-beat', record);
+      const stepsBox = $('[data-steps="record"]');
+      const stepBtns = stepsBox ? $$('button', stepsBox) : [];
       let lastIdx = -1;
+      stepBtns.forEach((b, i) => b.addEventListener('click', () => {
+        const top = record.getBoundingClientRect().top + window.scrollY;
+        const span = Math.max(0, record.offsetHeight - window.innerHeight);
+        const y = Math.round(top + span * (i / Math.max(1, beats.length - 1)));
+        if (window.__lenis) window.__lenis.scrollTo(y, { duration: reduced() ? 0 : 1 });
+        else window.scrollTo({ top: y, behavior: reduced() ? 'auto' : 'smooth' });
+      }));
       frame.add((h) => {
         const r = record.getBoundingClientRect();
         if (r.bottom <= -h || r.top >= h * 2) return null;
         const p = pOf(r, h);
-        const dist = track ? Math.max(0, track.scrollWidth - Math.min(window.innerWidth, 1440) * .8) : 0;
-        return { p, dist, idx: Math.min(beats.length - 1, Math.floor(p * beats.length)) };
+        const vw = win ? win.clientWidth : 0;
+        const total = track ? track.scrollWidth : 0;
+        const max = Math.max(0, total - vw);
+        const stops = beats.map((el) => Math.min(max, Math.max(0, el.offsetLeft + el.offsetWidth / 2 - vw / 2)));
+        const pos = clamp(p) * (beats.length - 1);
+        const i0 = Math.min(beats.length - 1, Math.floor(pos));
+        const i1 = Math.min(beats.length - 1, i0 + 1);
+        const tx = stops[i0] + (stops[i1] - stops[i0]) * (pos - i0);
+        return { tx, idx: Math.round(pos) };
       }, (m) => {
         if (track) track.classList.toggle('is-animating', !!m);
         if (!m) return;
-        if (track) track.style.transform = `translateX(${(-m.p * m.dist).toFixed(1)}px)`;
+        if (track) track.style.transform = `translateX(${(-m.tx).toFixed(1)}px)`;
         if (m.idx !== lastIdx) {
           lastIdx = m.idx;
           beats.forEach((el, k) => el.classList.toggle('is-focus', k === m.idx));
+          stepBtns.forEach((b, k) => { b.classList.toggle('is-on', k === m.idx); b.setAttribute('aria-current', k === m.idx ? 'step' : 'false'); });
         }
       });
     }
