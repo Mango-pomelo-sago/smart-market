@@ -847,7 +847,7 @@
       },
       {
         line: "问价、挑菜、称重、付款，提着袋子回家。",
-        image: "../illustrated/kitchen-trace",
+        image: "../supplied/vegetable-basket",
         hint: "轻点菜篮，继续往里走",
         kind: "basket",
       },
