@@ -2,6 +2,7 @@ import { $, $$, esc, onVisible } from '../lib/dom';
 import { artSlot, hydrateArtSlots } from '../lib/art';
 import { setupPin, prefersReduced } from '../lib/pin';
 import { actCover, head, miniViz } from './common';
+import { breakTitle } from '../lib/break';
 import { COST } from '../data/costs';
 
 /* ---------------- 04 第一章封面 ---------------- */
@@ -14,7 +15,7 @@ export const ch1Cover = {
     id: 's04',
     no: '01',
     kicker: '第一章',
-    title: '数字化在智慧菜场是如何运作的？',
+    title: '数字化在智慧菜场|是如何运作的？',
     img: '/assets/img/resp/scale-2000.webp',
     credit: '氛围示意 · Unsplash',
     chapter: 'ch1',
@@ -151,7 +152,7 @@ const stepsHtml = [
           <div class="cost__big"><strong>${scaleShare}%</strong><span>电子秤两项 28.6 万 ÷ 智慧管理系统 40.02 万</span></div>
           <div class="cost__bar" role="img" aria-label="智慧管理系统 40.02 万元构成">
             ${costSegs
-              .map((s) => `<span class="cost__seg" style="width:${s.pct}%" title="${s.name} ${s.pct}%">${s.pct >= 6 ? `${s.name}<br />${s.pct}%` : ''}</span>`)
+              .map((s) => `<span class="cost__seg" style="width:${s.pct}%" title="${s.name} ${s.pct}%">${s.pct >= 25 ? `${s.name}<br />${s.pct}%` : ''}</span>`)
               .join('')}
           </div>
           <div class="cost__labels">
@@ -236,7 +237,7 @@ export const ch1Panorama = {
             (s, i) => `
         <div class="pn__step${i === 0 ? ' is-active' : ''}" data-step="${i}">
           <div class="pn__copy">
-            <h3><i>${String(i + 1).padStart(2, '0')}</i>${s.title}</h3>
+            <h3><i>${String(i + 1).padStart(2, '0')}</i>${breakTitle(s.title)}</h3>
             <p>${s.copy}</p>
           </div>
           <div class="pn__visual">

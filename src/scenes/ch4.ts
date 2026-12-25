@@ -42,7 +42,7 @@ export const ch4Interviews = {
   html: `
 <section class="spread" id="s18" data-screen="s18" data-chapter="ch4" data-frame="on">
   <div class="spread__inner">
-    ${head('18', '第四章 · 线下访谈', '不同菜场，消费者看重的维度天然不同')}
+    ${head('18', '第四章 · 线下访谈', '不同菜场，|消费者看重的|维度天然不同')}
     <div class="iv__tabs" id="ivTabs" role="tablist" aria-label="选择菜场">
       ${INTERVIEWS.map((m, i) => `<button type="button" role="tab" data-iv="${m.key}" class="${i === 0 ? 'is-on' : ''}" aria-selected="${i === 0}">${m.name}</button>`).join('')}
     </div>
@@ -154,13 +154,12 @@ export const ch4Danmaku = {
 <section class="spread" id="s20" data-screen="s20" data-chapter="ch4" data-frame="on">
   <div class="spread__inner">
     ${head('20', '第四章 · 评论弹幕：关键词一起标粗', '菜场里的声音')}
-    <div class="dm__stage" id="dmStage">
-      <div class="dm__ctrl">
-        <button type="button" id="dmPause" aria-pressed="false">暂停</button>
-        <select id="dmSpeed" aria-label="弹幕速度"><option value="0.6">慢</option><option value="1" selected>中</option><option value="1.6">快</option></select>
-        <select id="dmMarket" aria-label="按菜场筛选"><option value="">全部菜场</option></select>
-        <button type="button" id="dmTech" aria-pressed="false">只看技术相关</button>
-      </div>
+    <div class="dm__stage" id="dmStage"></div>
+    <div class="dm__ctrl" id="dmCtrl">
+      <button type="button" id="dmPause" aria-pressed="false">暂停</button>
+      <select id="dmSpeed" aria-label="弹幕速度"><option value="0.6">慢</option><option value="1" selected>中</option><option value="1.6">快</option></select>
+      <select id="dmMarket" aria-label="按菜场筛选"><option value="">全部菜场</option></select>
+      <button type="button" id="dmTech" aria-pressed="false">只看技术相关</button>
     </div>
     <div class="dm__quotes">
       <span>消费者原话</span>

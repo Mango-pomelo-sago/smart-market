@@ -1,7 +1,7 @@
 import { $, $$ } from '../lib/dom';
 import { artSlot, hydrateArtSlots } from '../lib/art';
-import { setupPin } from '../lib/pin';
 import { actCover, head } from './common';
+import { breakTitle } from '../lib/break';
 import { FIELD } from '../data/story';
 
 /* ---------------- 11 第三章封面 ---------------- */
@@ -40,13 +40,12 @@ export const ch3Screen = {
   title: '一块大屏：能用，就有人看吗？',
   steps: 4,
   html: `
-<section class="spread spread--pin" id="s12" data-screen="s12" data-chapter="ch3" data-frame="on" data-steps="4">
-  <div class="pin__stage">
+<section class="spread dv-flow" id="s12" data-screen="s12" data-chapter="ch3" data-frame="on">
     <div class="spread__inner">
       ${head('12', '第三章 · 电子大屏', '一块大屏：能用，就有人看吗？')}
       <p class="lede s-lede">在这张铺展了十年的数字版图之下，纸面上的覆盖率却并没有完全变成落地的使用率。这些设备究竟是否被充分使用？真正有多少人会用？</p>
       <div class="dv__steps" id="dvSteps">
-        <div class="dv__step is-active" data-step="0">
+        <div class="dv__step" data-step="0">
           <div class="dv__copy">
             <h3><em>①</em> 能用吗？</h3>
             <p>在我们走访的4家菜场里：<b>2家</b>的大屏需要维修或正在更新；<b>1家</b>的数据更新存在延迟或错误；<b>1家</b>的屏幕可正常使用，但放置在菜场内部的办公室里。</p>
@@ -90,9 +89,11 @@ export const ch3Screen = {
           <div class="dv__viz">
             <div class="dv__card">
               <div class="venn">
-                <div class="venn__col"><b>大屏预设的读者</b><span>想比价、查行情、第一次来的人</span></div>
-                <div class="venn__col is-real"><b>实际经过的人</b><span>周边熟客 · 固定摊位 · 熟悉菜价</span></div>
                 <span class="venn__gap">错位</span>
+                <div class="venn__cols">
+                  <div class="venn__col"><b>大屏预设的读者</b><span>想比价、查行情、第一次来的人</span></div>
+                  <div class="venn__col is-real"><b>实际经过的人</b><span>周边熟客 · 固定摊位 · 熟悉菜价</span></div>
+                </div>
               </div>
               <p class="note">据管理人员访谈整理。</p>
             </div>
@@ -113,10 +114,8 @@ export const ch3Screen = {
         </div>
       </div>
     </div>
-  </div>
 </section>`,
   init(root: ParentNode) {
-    setupPin($('#s12', root) as HTMLElement, 4, () => {});
   },
 };
 
@@ -129,12 +128,11 @@ export const ch3Price = {
   title: '电子价目表：配得最齐，看得最少',
   steps: 2,
   html: `
-<section class="spread spread--pin" id="s13" data-screen="s13" data-chapter="ch3" data-frame="on" data-steps="2">
-  <div class="pin__stage">
+<section class="spread dv-flow" id="s13" data-screen="s13" data-chapter="ch3" data-frame="on">
     <div class="spread__inner">
       ${head('13', '第三章 · 电子价目表', '电子价目表：配得最齐，看得最少')}
       <div class="dv__steps">
-        <div class="dv__step is-active" data-step="0">
+        <div class="dv__step" data-step="0">
           <div class="dv__copy">
             <h3><em>①</em> 能用吗？</h3>
             <p>电子价目表是配备最整齐的一类设备：走访的四家菜场均已部署，<b>配备率达 100%</b>。但硬件齐全不等于实际可用：在其中一家菜场安装的 52 块屏幕中，现场仅 <b>8 块</b>正常显示，可用率约为 <b>15.4%</b>，其余屏幕均未处于正常显示状态。</p>
@@ -166,10 +164,8 @@ export const ch3Price = {
         </div>
       </div>
     </div>
-  </div>
 </section>`,
   init(root: ParentNode) {
-    setupPin($('#s13', root) as HTMLElement, 2, () => {});
   },
 };
 
@@ -181,12 +177,11 @@ export const ch3Scale = {
   title: '电子秤：三个 100%，与一道 30% 的折损',
   steps: 3,
   html: `
-<section class="spread spread--pin" id="s14" data-screen="s14" data-chapter="ch3" data-frame="on" data-steps="3">
-  <div class="pin__stage">
+<section class="spread dv-flow" id="s14" data-screen="s14" data-chapter="ch3" data-frame="on">
     <div class="spread__inner">
       ${head('14', '第三章 · 电子秤', '电子秤：三个 100%，与一道 30% 的折损')}
       <div class="dv__steps">
-        <div class="dv__step is-active" data-step="0">
+        <div class="dv__step" data-step="0">
           <div class="dv__copy">
             <h3><em>①</em> 能用吗？</h3>
             <p>作为投入最高的电子设备之一，电子秤的普及范围与使用情况确实表现优异：<b>配备率 100%、完好率 100%、使用率 100%</b>；部分以双语标注退换货、切块等商户能提供的服务及适用范围。</p>
@@ -249,11 +244,9 @@ export const ch3Scale = {
         </div>
       </div>
     </div>
-  </div>
 </section>`,
   init(root: ParentNode) {
     const section = $('#s14', root) as HTMLElement;
-    setupPin(section, 3, () => {});
     const range = $('#sideRange', section) as HTMLInputElement;
     const out = $('#sideOut', section) as HTMLElement;
     const tiles = $$('#sideGrid i', section);
@@ -275,12 +268,11 @@ export const ch3Receipt = {
   title: '溯源小票：打不出来，也几乎没人要',
   steps: 3,
   html: `
-<section class="spread spread--pin" id="s15" data-screen="s15" data-chapter="ch3" data-frame="on" data-steps="3">
-  <div class="pin__stage">
+<section class="spread dv-flow" id="s15" data-screen="s15" data-chapter="ch3" data-frame="on">
     <div class="spread__inner">
       ${head('15', '第三章 · 溯源小票', '溯源小票：打不出来，也几乎没人要')}
       <div class="dv__steps">
-        <div class="dv__step is-active" data-step="0">
+        <div class="dv__step" data-step="0">
           <div class="dv__copy">
             <h3><em>①</em> 有人用吗？</h3>
             <p>在我们走访的 4 家菜场中，小票服务呈现出明显的缺位：<b>1 家菜场无法打印小票</b>；<b>3 家菜场不会主动向顾客提供小票</b>，仅在顾客明确提出要求时才会给出，但顾客要求小票这一事件的发生概率<b>接近 0%</b>。</p>
@@ -331,10 +323,8 @@ export const ch3Receipt = {
         </div>
       </div>
     </div>
-  </div>
 </section>`,
   init(root: ParentNode) {
-    setupPin($('#s15', root) as HTMLElement, 3, () => {});
   },
 };
 

@@ -918,7 +918,7 @@ body.scroll-lock { overflow: hidden; }
 
 /* 21 评分测试 */
 .qz__rows { gap: 14px 32px; }
-.qz__row { grid-template-columns: 96px 1fr 44px; gap: 10px; font-size: 15px; padding: 4px 0; }
+.qz__row { grid-template-columns: 100px 1fr 46px; gap: 10px; font-size: 16px; padding: 6px 0; }
 .qz__row input { height: 26px; }
 .qz__row output { font-size: 19px; }
 .qz__side { padding: clamp(16px, 2vw, 24px); gap: 12px; }
@@ -1109,3 +1109,187 @@ body.scroll-lock { overflow: hidden; }
 
 /* 01—04 章封面配图明暗统一：偏暗的 stall 提亮，避免看起来像没有照片 */
 .act-cover--dim .photo-bg img { filter: saturate(1.3) contrast(1.02) brightness(1.72); }
+
+/* ======================================================================
+   round 4：纵向延展版式 · 大字号 · 标题断句 · 去除文字压图
+   ====================================================================== */
+
+/* 1) 内容屏允许纵向延展（封面与 3 个固定场景保持 100svh） */
+.spread:not(.spread--photo):not(.spread--pin) {
+  height: auto;
+  min-height: 100svh;
+  padding: clamp(52px, 8vh, 96px) calc(var(--pad-x) + 30px) calc(clamp(52px, 8vh, 96px) * 1.3) var(--pad-x);
+  align-items: flex-start;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.spread:not(.spread--photo):not(.spread--pin) > .spread__inner {
+  height: auto;
+  max-height: none;
+  justify-content: flex-start;
+}
+
+/* 2) 字号整体加大 */
+.title { font-size: clamp(34px, min(4.2vw, 6.2vh), 66px); line-height: 1.14; max-width: min(100%, 24em); }
+.cover__title { font-size: clamp(46px, min(7vw, 10.8vh), 112px); }
+.act-cover__title { font-size: clamp(34px, min(4.6vw, 7vh), 76px); max-width: 14em; }
+.act-cover__no { font-size: clamp(64px, min(11vw, 16vh), 190px); }
+.lede { font-size: clamp(15px, min(1.15vw, 1.9vh), 19px); line-height: 1.9; }
+.concl { font-size: clamp(16px, min(1.35vw, 2.1vh), 23px); line-height: 1.7; }
+.note { font-size: 11.5px; }
+.pn__copy h3, .dv__copy h3 { font-size: clamp(24px, min(2.2vw, 3.4vh), 38px); line-height: 1.22; }
+.pn__copy p, .dv__copy p { font-size: clamp(14px, min(1.05vw, 1.75vh), 17.5px); line-height: 1.9; }
+.tl__stage-name { font-size: clamp(26px, min(2.6vw, 4vh), 42px); }
+.pn__head .title { font-size: clamp(24px, min(2.4vw, 3.6vh), 38px); }
+.s-head { margin-bottom: clamp(20px, 3.4vh, 40px); flex-wrap: wrap; row-gap: 8px; }
+.s-head__main { align-items: flex-start; gap: 16px; }
+.s-head__title { flex: 1 1 auto; min-width: 0; }
+.pin__stage .s-head { margin-bottom: clamp(10px, 2vh, 20px); }
+
+/* 3) 标题断句：按标点分块，块之间才换行；块过长才内部回退 */
+.cl { display: inline-block; max-width: 100%; }
+.title, .act-cover__title, .pn__copy h3, .dv__copy h3 { text-wrap: balance; }
+.dm__quotes p { text-wrap: balance; }
+@media (min-width: 1024px) {
+  .title .cl, .act-cover__title .cl, .pn__copy h3 .cl, .dv__copy h3 .cl { word-break: keep-all; overflow-wrap: anywhere; }
+}
+
+/* 4) 段落防孤字 */
+.lede, .concl, .pn__copy p, .dv__copy p, .ad__card p, .mk__line, .s-lede, .tl__policy, .rc__copy p, .mp__side .lede, .qz__result, .tr__copy .lede {
+  text-wrap: pretty;
+}
+
+/* 5) 各内容屏主视觉的显式高度（不再依赖撑满一屏） */
+.inc__grid { min-height: 54vh; }
+.tr__grid { min-height: 60vh; }
+.tr__visual { min-height: 60vh; }
+.tr__phone { height: 62vh; max-height: 62vh; }
+.mk__grid { min-height: 58vh; }
+.mk__photo { min-height: 58vh; }
+.mk__right { height: 58vh; }
+.sd__grid { min-height: 56vh; }
+.sd__diagram { min-height: 50vh; }
+.iv__body { min-height: 54vh; }
+.waffle { width: min(100%, 460px); }
+.rv__main { flex: none; height: 56vh; min-height: 420px; }
+.rv__foot { margin-top: 18px; }
+.dm__stage { flex: none; height: 60vh; min-height: 380px; }
+.dm__ctrl { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.dm__ctrl button, .dm__ctrl select { padding: 4px 12px; font-size: 12px; }
+.dm__quotes { margin-top: 14px; }
+.qz__grid { min-height: 56vh; }
+.ad__grid { flex: none; gap: 16px; }
+.ad__card { padding: clamp(14px, 2vh, 22px) clamp(14px, 1.8vw, 22px); }
+.ad__card p { font-size: 13.5px; line-height: 1.75; }
+.ad__closing { margin-top: 30px; }
+.src { flex: none; gap: 12px 20px; }
+.src details { padding: 10px 14px; font-size: 12px; }
+
+/* 6) 屏 03：插画舞台 + 下方文字块（不再压图） */
+.cmp__stage { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "canvas canvas" "text bar"; gap: clamp(14px, 2.6vh, 28px) clamp(16px, 2.4vw, 36px); flex: none; align-items: center; }
+.cmp__canvas { grid-area: canvas; min-height: 54vh; }
+.cmp__text { display: contents; }
+.cmp__q, .cmp__over { grid-area: text; align-self: center; position: static; padding: 0; background: none; transition: opacity .5s var(--ease), visibility .5s; }
+.cmp__q ol { display: flex; flex-direction: column; gap: clamp(6px, 1.2vh, 14px); }
+.cmp__q li { font-size: clamp(16px, min(1.45vw, 2.4vh), 24px); line-height: 1.6; }
+.cmp__over { opacity: 0; visibility: hidden; transform: translateY(8px); display: flex; flex-direction: column; gap: 10px; transition: opacity .5s var(--ease) .1s, transform .5s var(--ease) .1s, visibility .5s; }
+.cmp__over .lede { background: none; padding: 0; border: 0; }
+.cmp__over .concl { background: none; color: var(--tomato); padding: 0; margin: 0; }
+.cmp__stage.is-on .cmp__q { opacity: 0; visibility: hidden; }
+.cmp__stage.is-on .cmp__over { opacity: 1; visibility: visible; transform: none; }
+.cmp__stage .cmp__bar { grid-area: bar; align-self: end; flex-direction: column; align-items: flex-end; gap: 8px; }
+.cmp__stage .cmp__bar .note { text-align: right; max-width: 16em; }
+
+/* 7) 屏 09：走访菜场红圈 + 图例（地图上不再放文字） */
+.mp__visit-legend { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 11.5px; line-height: 1.6; color: var(--ink-soft); }
+.mp__visit-legend i { flex: none; width: 11px; height: 11px; border-radius: 50%; border: 2.2px solid var(--tomato); display: inline-block; }
+.mp__pin { cursor: pointer; }
+
+/* 8) 屏 01 封面提示与菜篮不再重叠 */
+.cover__hint { background: rgba(10, 18, 12, .62); padding: 6px 12px; color: #fff; }
+.cover__hint::before { height: 22px; }
+
+/* 9) 屏 12—15：纵向分步（去固定舞台） */
+.dv-flow .dv__steps { display: flex; flex-direction: column; gap: clamp(40px, 7vh, 88px); position: static; flex: none; }
+.dv-flow .dv__step { display: grid; grid-template-columns: minmax(260px, .62fr) minmax(0, 1.38fr); gap: clamp(18px, 3vw, 48px); align-items: center; min-height: 62vh; opacity: 1; visibility: visible; transform: none; position: static; }
+.dv-flow .dv__viz { min-height: 52vh; height: auto; align-items: center; }
+.dv-flow .dv__card { height: auto; min-height: 52vh; width: 100%; padding: clamp(18px, 2.4vw, 34px); }
+.dv-flow .dotgrid, .dv-flow .lamps, .dv-flow .side-grid, .dv-flow .polar, .dv-flow .depth, .dv-flow .mindmap, .dv-flow .stall-map, .dv-flow .venn { width: min(100%, 680px); }
+.dv-flow .ring svg { width: clamp(100px, 8.6vw, 140px); }
+.dv-flow .screen-status img { width: min(48%, 420px); }
+.dv-flow .lamps { gap: 7px; }
+.dv-flow .dv__copy { gap: 14px; }
+
+/* 屏 12 错位徽标移到两栏上方 */
+.venn { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(100%, 620px); }
+.venn__cols { display: grid; grid-template-columns: 1fr 1fr; width: 100%; align-items: stretch; }
+.venn__gap { position: static; transform: none; padding: 3px 14px; font-size: 15px; }
+.venn__col.is-real { transform: none; }
+
+/* 10) 屏 05 条形成本图：只给大段写内嵌文字（HTML 已改），子卡不透明 */
+.pn__subcard { background: var(--paper); }
+.cost__seg { font-size: 11px; }
+
+/* 11) 大屏档 */
+@media (min-width: 1600px) {
+  .title { font-size: clamp(40px, min(3.8vw, 6vh), 72px); }
+  .act-cover__title { font-size: clamp(44px, min(4.6vw, 7vh), 84px); }
+  .lede { font-size: clamp(16px, 1.1vw, 21px); }
+  .concl { font-size: clamp(17px, 1.2vw, 25px); }
+  .pn__copy h3, .dv__copy h3 { font-size: clamp(28px, min(2.2vw, 3.4vh), 42px); }
+  .pn__copy p, .dv__copy p { font-size: clamp(15px, 1.05vw, 19px); }
+  .rv__main { height: 58vh; }
+  .dm__stage { height: 62vh; }
+  .waffle { width: min(100%, 500px); }
+  .dv-flow .dotgrid, .dv-flow .lamps, .dv-flow .side-grid, .dv-flow .polar, .dv-flow .depth, .dv-flow .mindmap, .dv-flow .stall-map, .dv-flow .venn { width: min(100%, 780px); }
+}
+
+/* 12) 窄屏 / 手机 */
+@media (max-width: 1023px) {
+  .spread:not(.spread--photo):not(.spread--pin) { padding: clamp(44px, 7vh, 64px) var(--pad-x) clamp(48px, 8vh, 72px); }
+  .title { font-size: clamp(26px, 7vw, 46px); }
+  .act-cover__title { font-size: clamp(26px, 7vw, 44px); }
+  .cover__basket { display: none; }
+  .cover__hint { bottom: 20px; left: var(--pad-x); right: var(--pad-x); width: fit-content; max-width: calc(100% - var(--pad-x) * 2); }
+  .s-head { margin-bottom: 20px; }
+  .inc__grid { min-height: 0; }
+  .cmp__stage { grid-template-columns: 1fr; grid-template-areas: "canvas" "text" "bar"; }
+  .cmp__canvas { min-height: 44svh; }
+  .cmp__stage .cmp__bar { align-items: flex-start; }
+  .cmp__stage .cmp__bar .note { text-align: left; max-width: none; }
+  .tr__grid, .mk__grid, .sd__grid, .iv__body, .qz__grid { min-height: 0; }
+  .tr__visual { min-height: 0; }
+  .tr__phone { height: 58svh; max-height: none; }
+  .mk__photo { min-height: 34svh; }
+  .mk__right { height: auto; }
+  .mk__mini { min-height: 28svh; }
+  .sd__diagram { min-height: 0; }
+  .rv__main { height: 52svh; min-height: 300px; }
+  .dm__stage { height: 56svh; min-height: 320px; }
+  .dv-flow .dv__steps { gap: 44px; }
+  .dv-flow .dv__step { grid-template-columns: 1fr; min-height: 0; gap: 16px; }
+  .dv-flow .dv__viz { min-height: 0; }
+  .dv-flow .dv__card { min-height: 0; padding: 14px 10px; }
+  .venn__cols { grid-template-columns: 1fr; gap: 8px; }
+  .mp__visit-legend { font-size: 11px; }
+}
+
+/* ================= round 4 fixes ================= */
+.cmp__layer { display: flex; align-items: center; justify-content: center; }
+.cmp__layer img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.cmp__after .art-slot--fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tl__policy { text-wrap: balance; }
+@media (max-width: 1023px) {
+  .scale-ui__left { padding-top: 30px; }
+  .scale-ui__img { width: 160px; }
+  .scale-ui__display { top: 0; right: 0; }
+}
+.photo-bg { overflow: hidden; contain: paint; }
+
+/* 手机端标题：按短语块换行（不做行内均衡，块内默认中文断行，行首禁则生效） */
+@media (max-width: 1023px) {
+  .title { font-size: clamp(25px, 6.8vw, 46px); text-wrap: pretty; }
+  .act-cover__title { font-size: clamp(25px, 6.8vw, 44px); text-wrap: pretty; }
+  .pn__copy h3, .dv__copy h3 { text-wrap: pretty; }
+}
+.ad__closing p { text-wrap: pretty; }

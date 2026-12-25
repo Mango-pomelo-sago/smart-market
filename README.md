@@ -8,7 +8,9 @@
 
 - **Vite 6 + 原生 TypeScript**（无 React）；`npm run dev` 开发，`npm run build` 输出 `dist/`，Vercel 直接识别（`vercel.json`）
 - **字体**：全部自托管 woff2（`public/assets/fonts/`）——标题用桃花源（按页面标题字符重新子集化，320 字形），正文宋体用 Noto Serif SC、黑体用 Source Han Sans CN（均 SIL OFL，按页面字符子集化）；Win / Mac / Linux 渲染一致，不依赖系统字体
-- **动效**：GSAP 3（ScrollTrigger）+ Lenis；固定场景沿用旧站「sticky 舞台 + 滚动进度驱动」，`≤1023px`、`≤1200×680` 矮窗口与 `prefers-reduced-motion` 自动退化为纵向长卷；窗口缩放时自动在固定分步与静态之间切换
+- **版式**：封面与 3 个固定场景（屏 05 2.5D 全景、08 时间线、09 地图）保持 `100svh` 一屏；其余内容屏 `min-height: 100svh`、可纵向延展；屏 12—15 为纵向分步（每步约 62vh），不再固定舞台
+- **动效**：GSAP 3（ScrollTrigger）+ Lenis；固定场景沿用「sticky 舞台 + 滚动进度驱动」，`≤1023px`、`≤1200×680` 矮窗口与 `prefers-reduced-motion` 自动退化为纵向长卷；窗口缩放时自动在固定分步与静态之间切换
+- **排版**：大标题 `clamp(34px, min(4.2vw, 6.2vh), 66px)`（大屏 72px）；标题用 `breakTitle()` + `.cl` 短语块 / `|` 显式断点，只在标点或人工确认处换行；段落 `text-wrap: pretty` 避免孤字
 - **响应式档位**：基础（1024—1599）、大屏（≥1600，内容 1320px；≥1900 为 1440px）、矮屏（高度 ≤720，收紧纵向间距）、窄+矮回退（自动高度，不裁切）
 - **图表**：`d3-array / scale / shape / chord / sankey`；地图沿用旧站 16 区 SVG 路径；粒子、碎钞机、弹幕、小票打印为 Canvas/DOM + GSAP 自写；`qrcode-generator` 备用；中文分词用 `Intl.Segmenter`（词典匹配在 `src/lib/charts.ts`）
 - **数据**：`scripts/build-data.mjs` 读取 `content/source/` 下附录 1—3 与 2026 建设要点 xlsx，生成 `src/data/*.ts`；文案与核查来源在 `src/data/story.ts`、`src/data/notes.ts`
@@ -22,9 +24,9 @@ npm run data                # 重新生成 src/data/*
 npm run fonts               # 收集字符 → 子集化标题/正文字体 → 校验覆盖（需先起 preview）
 npm run fonts:check         # 只校验字体覆盖
 npm run audit               # 文案审计（需先起 preview）
-npm run responsive          # 17 个视口：溢出 / pin 步骤序列 / 中途缩放
+npm run responsive          # 17 个视口：溢出 / 3 个固定场景步骤序列 / 中途缩放
+npm run layout              # 标题断句点、段落孤字、文字压图、文字溢出（6 个视口）
 npm run shoot 1440x900 --all # 截图 + 溢出检查（视口列表见 scripts/shoot.mjs）
-npm run checkfit            # 桌面四档每屏纵向溢出检查
 npm run interact            # 交互冒烟测试
 npm run a11y                # 减少动效 / 360px / 键盘
 ```
@@ -44,10 +46,10 @@ npm run a11y                # 减少动效 / 360px / 键盘
 | 09 | 02 | 上海 16 区地图（pin 2 步） | 287 家次点位（按年）→ 覆盖率着色（分子/分母/分母年份）|
 | 10 | 02 | 走进 4 家菜场 | 放大地图 + 单行切换（真如高陵 / 阳普国和 / 乌中市集 / 花木樱花） |
 | 11 | 03 | 章封面 + 过渡句 | 全幅照片 |
-| 12 | 03 | 电子大屏（pin 4 步） | 能用（4 家状态 + 甘泉 1/8）→ <5% 点阵 → 错位 → 俯视图 |
-| 13 | 03 | 电子价目表（pin 2 步） | 52 格 8 亮 = 15.4% → 抬头者 80% 批发商 |
-| 14 | 03 | 电子秤（pin 3 步） | 三个 100% → 30% 侧放滑杆 → 0%↔100% |
-| 15 | 03 | 溯源小票（pin 3 步） | 1 家不能打 / 3 家被动 → 两条追溯深度 → 4 个阻断因素 |
+| 12 | 03 | 电子大屏（纵向 4 步） | 能用（4 家状态 + 甘泉 1/8）→ <5% 点阵 → 错位 → 俯视图 |
+| 13 | 03 | 电子价目表（纵向 2 步） | 52 格 8 亮 = 15.4% → 抬头者 80% 批发商 |
+| 14 | 03 | 电子秤（纵向 3 步） | 三个 100% → 30% 侧放滑杆 → 0%↔100% |
+| 15 | 03 | 溯源小票（纵向 3 步） | 1 家不能打 / 3 家被动 → 两条追溯深度 → 4 个阻断因素 |
 | 16 | 03 | 供需端矛盾（新增） | 三方天平：商户 2.26 / 顾客 2.27（n=15/14）、出租率 90→95、长宁 40→85 |
 | 17 | 04 | 章封面 | 全幅照片 |
 | 18 | 04 | 线下访谈 | 三家切换：真如高陵 60/30/10、乌中 50/50、阳普国和「数据待补」 |
@@ -84,6 +86,6 @@ npm run a11y                # 减少动效 / 360px / 键盘
 | `src/lib/*.ts` | `pin`（固定场景）、`art`（插图占位）、`charts`（气泡/桑基/和弦）、`danmaku`、`modal` |
 | `src/data/*.ts` | `markets` `reviews` `costs` `rubric` `shanghai`（构建生成）+ `story` `notes` |
 | `content/` | 脚本原文、附录源文件、核查白名单（research / ui） |
-| `scripts/` | `build-data` `collect-chars` `build-fonts.py` `audit-copy` `shoot` `checkfit` `responsive-check` `interact` `a11y-check` |
+| `scripts/` | `build-data` `collect-chars` `build-fonts.py` `audit-copy` `shoot` `layout-check` `responsive-check` `interact` `a11y-check` |
 | `public/assets/` | 图片、字体、音频；`img/CREDITS.md` 为署名 |
 | `legacy/` | 旧版 6 幕 28 屏页面与旧 vendor |

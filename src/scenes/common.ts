@@ -1,3 +1,5 @@
+import { breakTitle } from '../lib/break';
+
 export function actCover(opts: {
   id: string;
   no: string;
@@ -18,7 +20,7 @@ export function actCover(opts: {
   <div class="cover__inner">
     <span class="act-cover__no" aria-hidden="true">${opts.no}</span>
     <p class="act-cover__kicker">${opts.kicker}</p>
-    <h2 class="act-cover__title title title--light">${opts.title}</h2>
+    <h2 class="act-cover__title title title--light">${breakTitle(opts.title)}</h2>
   </div>
   <p class="photo-credit">${opts.credit}</p>
 </section>`;
@@ -31,7 +33,7 @@ export function head(no: string, kicker: string, title: string, extra = '') {
     <span class="spread__no">${no}</span>
     <div class="s-head__title">
       <p class="kicker">${kicker}</p>
-      <h2 class="title">${title}</h2>
+      <h2 class="title">${breakTitle(title)}</h2>
     </div>
   </div>
   ${extra}

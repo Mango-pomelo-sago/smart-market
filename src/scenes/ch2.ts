@@ -16,7 +16,7 @@ export const ch2Cover = {
     id: 's07',
     no: '02',
     kicker: '第二章',
-    title: '上海菜场的智慧化转型：发展到了什么程度？',
+    title: '上海菜场的智慧化转型：|发展到了什么程度？',
     img: '/assets/img/resp/vendor-2000.webp',
     credit: '氛围示意 · Unsplash',
     chapter: 'ch2',
@@ -186,14 +186,14 @@ export const ch2Map = {
             <g class="mp__pts" id="mpPts"></g>
             <g class="mp__visited" id="mpVisited">
               ${[
-                [288, 338, '真如高陵'],
-                [372, 318, '阳普国和'],
-                [315, 382, '乌中市集'],
-                [452, 388, '花木樱花'],
+                [288, 338],
+                [372, 318],
+                [315, 382],
+                [452, 388],
               ]
                 .map(
-                  ([x, y, n]) =>
-                    `<g class="mp__pin" transform="translate(${x},${y})"><circle r="6" fill="#B85236" stroke="#F4EEDD" stroke-width="2"/><text x="8" y="-6" font-size="11" font-weight="700" fill="#293B2D">${n}</text></g>`
+                  ([x, y], i) =>
+                    `<g class="mp__pin" data-mk="${i}" transform="translate(${x},${y})"><circle r="7.5" fill="none" stroke="#B85236" stroke-width="2.4"/><circle r="2.2" fill="#B85236"/><title>${VISITED_MARKETS[i].name}</title></g>`
                 )
                 .join('')}
             </g>
@@ -215,6 +215,7 @@ export const ch2Map = {
           <p class="lede" id="mpLede">先出现菜场点位：呈现智慧菜场在上海的空间分布。</p>
           <p class="mp__total" id="mpTotal">全市 800+ 家菜场 · 500+ 具备改造条件 · 计划 2027 年基本完成</p>
           <p class="note" id="mpNote">直径 6px 的圆点 = 一家入选菜场（按区排布，区内位置为示意）；共 283 个去重地址、287 家次。底边统计口径见「i」。</p>
+          <p class="mp__visit-legend" id="mpVisitLegend"><i aria-hidden="true"></i>红圈 = 走访菜场：${VISITED_MARKETS.map((m) => m.short).join('、')}</p>
         </div>
       </div>
     </div>
@@ -359,11 +360,10 @@ export const ch2Map = {
     year = 2026;
     updateYear();
 
-    // 访问 4 家菜场交互
+    // 红圈（4 家走访菜场）点击跳到屏 10
     $$('.mp__pin', svg).forEach((pin) => {
-      const idx = VISITED_MARKETS.findIndex((m) => m.short === pin.querySelector('text')?.textContent || m.name.includes(pin.querySelector('text')?.textContent || '_'));
       pin.addEventListener('click', () => {
-        if (idx >= 0) document.getElementById('s10')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('s10')?.scrollIntoView({ behavior: 'smooth' });
       });
     });
   },

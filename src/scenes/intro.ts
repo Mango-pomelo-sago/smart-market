@@ -1,6 +1,7 @@
 import { $, $$, onVisible } from '../lib/dom';
 import { artSlot, hydrateArtSlots } from '../lib/art';
 import { prefersReduced } from '../lib/pin';
+import { breakTitle } from '../lib/break';
 import { INCIDENT } from '../data/story';
 
 /* ---------------- 02 事件引入 ---------------- */
@@ -17,7 +18,7 @@ export const incidentScene = {
         <span class="spread__no spread__no--light">02</span>
         <div class="s-head__title">
           <p class="kicker" style="color:var(--lime)">序 · 从一块猪肉说起</p>
-          <h2 class="title title--light">不该流入市场的病猪肉，却悄无声息地出现在普通百姓的餐桌上。</h2>
+          <h2 class="title title--light">${breakTitle('不该流入市场的病猪肉，|却悄无声息地|出现在普通百姓的餐桌上。')}</h2>
         </div>
       </div>
     </header>
@@ -72,34 +73,36 @@ export const compareScene = {
         <span class="spread__no">03</span>
         <div class="s-head__title">
           <p class="kicker">序 · 在上海</p>
-          <h2 class="title">在上海，智慧菜场正在尝试用数字技术回答这一问题。</h2>
+          <h2 class="title">${breakTitle('在上海，|智慧菜场正在|尝试用数字技术回答这一问题。')}</h2>
         </div>
       </div>
     </header>
-    <div class="cmp__stage">
+    <div class="cmp__stage" id="cmpStage">
       <div class="cmp__canvas" id="cmpCanvas">
         <div class="cmp__layer cmp__before" id="cmpBefore">
           <img src="/assets/img/supplied/vendor-weighing.webp" alt="菜摊老板、电子秤与菜篮" id="cmpBeforeImg" />
-          <div class="cmp__q" id="cmpQ">
-            <ol>
-              <li><span>你有想过，自己每天买到的肉究竟来自哪里吗？</span></li>
-              <li><span>它经过了哪些检验检疫，又是如何来到你面前的摊位上的？</span></li>
-              <li><span>从养殖到餐桌，如何让每一个环节都有迹可循？</span></li>
-            </ol>
-          </div>
         </div>
         <div class="cmp__layer cmp__after" id="cmpAfter">
           ${artSlot('panorama-25d', '16/9', '2.5D 数字化菜场全景：进货登记、快检、摊位电子秤、后台、入口大屏、电子价目表（16:9，≥3200px）', 'art-slot--fill', '数字化智慧菜场全景')}
-          <div class="cmp__over">
-            <p class="lede">一笔交易可以被记录，一份检测结果可以被查询，一件商品的来源可以被追溯。过去散落在摊主账本、纸质票据和管理台账中的信息，有望通过数字化系统实现连接。</p>
-            <p class="concl">一座传统菜场，转型成为一个以数据驱动的数字化系统。</p>
-          </div>
         </div>
         <canvas class="cmp__fx" id="cmpFx" aria-hidden="true"></canvas>
       </div>
-      <div class="cmp__bar">
-        <span class="note">点击画面，或按按钮：传统菜场 → 数字化菜场</span>
-        <button class="cta-btn" id="cmpToggle" type="button" aria-pressed="false">看看数字化菜场 →</button>
+      <div class="cmp__text">
+        <div class="cmp__q" id="cmpQ">
+          <ol>
+            <li><span>你有想过，自己每天买到的肉究竟来自哪里吗？</span></li>
+            <li><span>它经过了哪些检验检疫，又是如何来到你面前的摊位上的？</span></li>
+            <li><span>从养殖到餐桌，如何让每一个环节都有迹可循？</span></li>
+          </ol>
+        </div>
+        <div class="cmp__over" id="cmpOver">
+          <p class="lede">一笔交易可以被记录，一份检测结果可以被查询，一件商品的来源可以被追溯。过去散落在摊主账本、纸质票据和管理台账中的信息，有望通过数字化系统实现连接。</p>
+          <p class="concl">一座传统菜场，转型成为一个以数据驱动的数字化系统。</p>
+        </div>
+        <div class="cmp__bar">
+          <span class="note">点击画面，或按按钮：传统菜场 → 数字化菜场</span>
+          <button class="cta-btn" id="cmpToggle" type="button" aria-pressed="false">看看数字化菜场 →</button>
+        </div>
       </div>
     </div>
   </div>
@@ -107,6 +110,7 @@ export const compareScene = {
   init(root: ParentNode) {
     hydrateArtSlots(root);
     const canvas = $('#cmpCanvas', root) as HTMLElement;
+    const stage = $('#cmpStage', root) as HTMLElement;
     const before = $('#cmpBefore', root) as HTMLElement;
     const after = $('#cmpAfter', root) as HTMLElement;
     const fx = $('#cmpFx', root) as HTMLCanvasElement;
@@ -204,6 +208,7 @@ export const compareScene = {
         before.classList.toggle('is-off', on);
         after.classList.toggle('is-on', on);
         canvas.classList.toggle('is-on', on);
+        stage.classList.toggle('is-on', on);
         return;
       }
       busy = true;
@@ -213,12 +218,14 @@ export const compareScene = {
           before.classList.toggle('is-off', on);
           after.classList.toggle('is-on', on);
           canvas.classList.toggle('is-on', on);
+        stage.classList.toggle('is-on', on);
         }, 420);
         window.setTimeout(() => { busy = false; }, 1000);
       } else {
         before.classList.toggle('is-off', on);
         after.classList.toggle('is-on', on);
         canvas.classList.toggle('is-on', on);
+        stage.classList.toggle('is-on', on);
         window.setTimeout(() => { busy = false; }, 700);
       }
     };

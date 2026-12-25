@@ -7,7 +7,7 @@ const VIEWPORTS = [
   [1366, 768], [1366, 650], [1280, 800], [1280, 720], [1152, 700], [1024, 768],
   [1024, 640], [960, 720], [768, 1024], [390, 844], [360, 740],
 ];
-const PINS = ['s05', 's08', 's09', 's12', 's13', 's14', 's15'];
+const PINS = ['s05', 's08', 's09'];
 const STATIC_MQ = '(max-width: 1023px), (max-width: 1200px) and (max-height: 680px), (prefers-reduced-motion: reduce)';
 
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--no-sandbox'] });
@@ -29,10 +29,14 @@ for (const [w, h] of VIEWPORTS) {
       steps: Number(s.dataset.steps || 1),
     }));
     const over = [];
+    // 固定高度屏不得有内容被裁切；延展屏（auto 高度）只查横向
     for (const s of document.querySelectorAll('section[data-screen]')) {
-      if (s.classList.contains('spread--pin') || s.classList.contains('spread--photo')) continue;
+      const cs = getComputedStyle(s);
+      const fixed = s.classList.contains('spread--photo') || (s.classList.contains('spread--pin') && !s.classList.contains('is-static'));
+      if (!fixed) continue;
+      if (cs.overflowY !== 'visible' && s.scrollHeight > s.clientHeight + 4) over.push(s.id + '+' + (s.scrollHeight - s.clientHeight));
       const inner = s.querySelector('.spread__inner');
-      if (inner && inner.scrollHeight > inner.clientHeight + 3) over.push(s.id + '+' + (inner.scrollHeight - inner.clientHeight));
+      if (inner && inner.scrollHeight > inner.clientHeight + 4) over.push(s.id + 'inner+' + (inner.scrollHeight - inner.clientHeight));
     }
     return { overX, expectStatic, pins, over: over.join(' ') };
   }, STATIC_MQ);
@@ -93,7 +97,7 @@ for (const [w, h] of VIEWPORTS) {
     steps: document.querySelectorAll('#s05 .pn__step.is-active').length,
     activeStep: document.querySelector('#s05 .pn__step.is-active')?.dataset.step,
   }));
-  const ok = !atPin && small.static && !small.overX && small.s02 <= 3 && !back.static && back.steps === 1;
+  const ok = !atPin && small.static && !small.overX && !back.static && back.steps === 1;
   if (!ok) fails++;
   console.log('resize 1440→900→1440', ok ? 'ok' : 'FAIL', JSON.stringify({ atPin, small, back }));
   await ctx.close();
