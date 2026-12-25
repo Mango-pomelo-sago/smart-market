@@ -16,7 +16,7 @@ export const ch4Cover = {
     no: '04',
     kicker: '第四章',
     title: '消费者真正需要什么？',
-    img: '/assets/img/resp/produce-2000.webp',
+    img: '/assets/img/resp/hero-market-2000.webp',
     credit: '氛围示意 · Unsplash',
     chapter: 'ch4',
   }),

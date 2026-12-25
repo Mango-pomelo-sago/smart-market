@@ -3,23 +3,22 @@ export function actCover(opts: {
   no: string;
   kicker: string;
   title: string;
-  sub?: string;
   img: string;
+  imgPos?: string;
+  tone?: string;
   credit: string;
   chapter: string;
-  big?: boolean;
 }) {
   return `
-<section class="spread spread--photo act-cover" id="${opts.id}" data-screen="${opts.id}" data-chapter="${opts.chapter}" data-frame="off">
+<section class="spread spread--photo act-cover ${opts.tone || ''}" id="${opts.id}" data-screen="${opts.id}" data-chapter="${opts.chapter}" data-frame="off">
   <figure class="photo-bg">
-    <img src="${opts.img}" alt="" />
+    <img src="${opts.img}" alt="" ${opts.imgPos ? `style="object-position:${opts.imgPos}"` : ''} />
   </figure>
   <div class="photo-scrim photo-scrim--act"></div>
   <div class="cover__inner">
     <span class="act-cover__no" aria-hidden="true">${opts.no}</span>
     <p class="act-cover__kicker">${opts.kicker}</p>
-    <h2 class="act-cover__title title title--light ${opts.big ? 'act-cover__big' : ''}">${opts.title}</h2>
-    ${opts.sub ? `<p class="act-cover__sub">${opts.sub}</p>` : ''}
+    <h2 class="act-cover__title title title--light">${opts.title}</h2>
   </div>
   <p class="photo-credit">${opts.credit}</p>
 </section>`;

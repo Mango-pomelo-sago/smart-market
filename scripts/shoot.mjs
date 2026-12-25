@@ -8,10 +8,20 @@ const outDir = path.resolve(import.meta.dirname, '../verify/screens');
 fs.mkdirSync(outDir, { recursive: true });
 
 const VIEWPORTS = [
+  { name: '2560x1440', width: 2560, height: 1440 },
+  { name: '1920x1080', width: 1920, height: 1080 },
+  { name: '1920x950', width: 1920, height: 950 },
+  { name: '1600x900', width: 1600, height: 900 },
+  { name: '1536x864', width: 1536, height: 864 },
   { name: '1440x900', width: 1440, height: 900 },
   { name: '1366x768', width: 1366, height: 768 },
+  { name: '1366x650', width: 1366, height: 650 },
+  { name: '1280x800', width: 1280, height: 800 },
   { name: '1280x720', width: 1280, height: 720 },
+  { name: '1152x700', width: 1152, height: 700 },
   { name: '1024x768', width: 1024, height: 768 },
+  { name: '1024x640', width: 1024, height: 640 },
+  { name: '960x720', width: 960, height: 720 },
   { name: '768x1024', width: 768, height: 1024 },
   { name: '390x844', width: 390, height: 844 },
   { name: '360x740', width: 360, height: 740 },

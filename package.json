@@ -13,7 +13,10 @@
     "shoot": "node scripts/shoot.mjs",
     "checkfit": "node scripts/checkfit.mjs",
     "interact": "node scripts/interact.mjs",
-    "a11y": "node scripts/a11y-check.mjs"
+    "a11y": "node scripts/a11y-check.mjs",
+    "fonts": "node scripts/collect-chars.mjs && python scripts/build-fonts.py",
+    "fonts:check": "python scripts/build-fonts.py --check",
+    "responsive": "node scripts/responsive-check.mjs"
   },
   "dependencies": {
     "d3-array": "^3.2.4",

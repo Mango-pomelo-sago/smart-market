@@ -7,7 +7,9 @@
 ## 技术
 
 - **Vite 6 + 原生 TypeScript**（无 React）；`npm run dev` 开发，`npm run build` 输出 `dist/`，Vercel 直接识别（`vercel.json`）
-- **动效**：GSAP 3（ScrollTrigger）+ Lenis；固定场景沿用旧站「sticky 舞台 + 滚动进度驱动」，移动端（<900px）与 `prefers-reduced-motion` 自动退化为纵向长卷
+- **字体**：全部自托管 woff2（`public/assets/fonts/`）——标题用桃花源（按页面标题字符重新子集化，320 字形），正文宋体用 Noto Serif SC、黑体用 Source Han Sans CN（均 SIL OFL，按页面字符子集化）；Win / Mac / Linux 渲染一致，不依赖系统字体
+- **动效**：GSAP 3（ScrollTrigger）+ Lenis；固定场景沿用旧站「sticky 舞台 + 滚动进度驱动」，`≤1023px`、`≤1200×680` 矮窗口与 `prefers-reduced-motion` 自动退化为纵向长卷；窗口缩放时自动在固定分步与静态之间切换
+- **响应式档位**：基础（1024—1599）、大屏（≥1600，内容 1320px；≥1900 为 1440px）、矮屏（高度 ≤720，收紧纵向间距）、窄+矮回退（自动高度，不裁切）
 - **图表**：`d3-array / scale / shape / chord / sankey`；地图沿用旧站 16 区 SVG 路径；粒子、碎钞机、弹幕、小票打印为 Canvas/DOM + GSAP 自写；`qrcode-generator` 备用；中文分词用 `Intl.Segmenter`（词典匹配在 `src/lib/charts.ts`）
 - **数据**：`scripts/build-data.mjs` 读取 `content/source/` 下附录 1—3 与 2026 建设要点 xlsx，生成 `src/data/*.ts`；文案与核查来源在 `src/data/story.ts`、`src/data/notes.ts`
 - **素材**：`public/assets/`（旧站 `assets/` 迁入 + 本轮新增 `new/`）；旧版页面在 `legacy/`
@@ -17,8 +19,11 @@ npm install --include=dev   # 本机 npm 配置 omit=dev，需显式 --include=d
 npm run dev                 # http://127.0.0.1:5173
 npm run build && npx vite preview --port 4173
 npm run data                # 重新生成 src/data/*
+npm run fonts               # 收集字符 → 子集化标题/正文字体 → 校验覆盖（需先起 preview）
+npm run fonts:check         # 只校验字体覆盖
 npm run audit               # 文案审计（需先起 preview）
-npm run shoot 1440x900 --all # 多视口截图 + 溢出检查
+npm run responsive          # 17 个视口：溢出 / pin 步骤序列 / 中途缩放
+npm run shoot 1440x900 --all # 截图 + 溢出检查（视口列表见 scripts/shoot.mjs）
 npm run checkfit            # 桌面四档每屏纵向溢出检查
 npm run interact            # 交互冒烟测试
 npm run a11y                # 减少动效 / 360px / 键盘
@@ -79,6 +84,6 @@ npm run a11y                # 减少动效 / 360px / 键盘
 | `src/lib/*.ts` | `pin`（固定场景）、`art`（插图占位）、`charts`（气泡/桑基/和弦）、`danmaku`、`modal` |
 | `src/data/*.ts` | `markets` `reviews` `costs` `rubric` `shanghai`（构建生成）+ `story` `notes` |
 | `content/` | 脚本原文、附录源文件、核查白名单（research / ui） |
-| `scripts/` | `build-data` `audit-copy` `shoot` `checkfit` `interact` `a11y-check` |
+| `scripts/` | `build-data` `collect-chars` `build-fonts.py` `audit-copy` `shoot` `checkfit` `responsive-check` `interact` `a11y-check` |
 | `public/assets/` | 图片、字体、音频；`img/CREDITS.md` 为署名 |
 | `legacy/` | 旧版 6 幕 28 屏页面与旧 vendor |

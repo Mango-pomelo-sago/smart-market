@@ -15,8 +15,9 @@ export const ch3Cover = {
     no: '03',
     kicker: '第三章',
     title: '智慧菜场存在哪些问题？',
-    sub: '在这张铺展了十年的数字版图之下，纸面上的覆盖率却并没有完全变成落地的使用率。这些设备究竟是否被充分使用？真正有多少人会用？',
-    img: '/assets/img/resp/vendor-2000.webp',
+    img: '/assets/img/resp/stall-2000.webp',
+    tone: 'act-cover--dim',
+    imgPos: '50% 68%',
     credit: '氛围示意 · Unsplash',
     chapter: 'ch3',
   }),
@@ -43,6 +44,7 @@ export const ch3Screen = {
   <div class="pin__stage">
     <div class="spread__inner">
       ${head('12', '第三章 · 电子大屏', '一块大屏：能用，就有人看吗？')}
+      <p class="lede s-lede">在这张铺展了十年的数字版图之下，纸面上的覆盖率却并没有完全变成落地的使用率。这些设备究竟是否被充分使用？真正有多少人会用？</p>
       <div class="dv__steps" id="dvSteps">
         <div class="dv__step is-active" data-step="0">
           <div class="dv__copy">
@@ -318,7 +320,7 @@ export const ch3Receipt = {
             <div class="dv__card">
               <div class="mindmap">
                 <span class="mindmap__center">蔬菜溯源 → 至多到批发市场</span>
-                <span class="mindmap__n is-block"><i>✕</i>生产端追溯系统尚未建成</span>
+                <span class="mindmap__n is-block"><i>×</i>生产端追溯系统尚未建成</span>
                 <span class="mindmap__n"><i>多</i>蔬菜品种多</span>
                 <span class="mindmap__n"><i>摊</i>摊位多、来源广</span>
                 <span class="mindmap__n"><i>人</i>市场人手不足</span>

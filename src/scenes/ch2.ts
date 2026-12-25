@@ -17,7 +17,7 @@ export const ch2Cover = {
     no: '02',
     kicker: '第二章',
     title: '上海菜场的智慧化转型：发展到了什么程度？',
-    img: '/assets/img/resp/scale-2000.webp',
+    img: '/assets/img/resp/vendor-2000.webp',
     credit: '氛围示意 · Unsplash',
     chapter: 'ch2',
   }),
@@ -280,6 +280,7 @@ export const ch2Map = {
 
     const setMode = (m: number) => {
       mode = m;
+      section.dataset.currentStep = String(m);
       stepBtns.forEach((b) => b.classList.toggle('is-on', Number(b.dataset.mstep) === m));
       scrub.style.visibility = m === 0 ? 'visible' : 'hidden';
       visited.style.opacity = m === 0 ? '1' : '0.25';

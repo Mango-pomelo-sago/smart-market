@@ -14,6 +14,7 @@ import { initModal, openModal } from './lib/modal';
 import { artSlotsManifest, hydrateArtSlots } from './lib/art';
 import { $, $$ } from './lib/dom';
 import { prefersReduced } from './lib/pin';
+import { setScroller, scrollToY } from './lib/scroll';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,11 +78,11 @@ function boot() {
     gsap.ticker.add((time) => lenis!.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  setScroller(lenis ? (y: number) => lenis!.scrollTo(y, { duration: 0.9 }) : null);
   const scrollToSel = (sel: string) => {
-    const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+    const el = (typeof sel === 'string' ? document.querySelector(sel) : sel) as HTMLElement | null;
     if (!el) return;
-    if (lenis) lenis.scrollTo(el as HTMLElement, { duration: 1.0 });
-    else (el as HTMLElement).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    scrollToY(el.getBoundingClientRect().top + window.scrollY, reduce);
   };
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a[href^="#"], [data-goto]') as HTMLElement | null;
@@ -239,8 +240,27 @@ function boot() {
   if (location.hash) {
     window.setTimeout(() => scrollToSel(location.hash), 120);
   }
-  window.addEventListener('load', () => ScrollTrigger.refresh());
-  window.setTimeout(() => ScrollTrigger.refresh(), 600);
+  // 字体、图片、内容高度变化后刷新固定场景位置
+  const refresh = () => ScrollTrigger.refresh();
+  let refreshTimer = 0;
+  const refreshSoon = () => {
+    window.clearTimeout(refreshTimer);
+    refreshTimer = window.setTimeout(refresh, 160);
+  };
+  window.addEventListener('load', refreshSoon);
+  document.addEventListener(
+    'load',
+    (e) => {
+      if ((e.target as HTMLElement)?.tagName === 'IMG') refreshSoon();
+    },
+    true
+  );
+  if (document.fonts?.ready) document.fonts.ready.then(refreshSoon);
+  window.setTimeout(refresh, 600);
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(refreshSoon);
+    ro.observe(app);
+  }
 }
 
 boot();

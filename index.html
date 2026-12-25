@@ -9,6 +9,9 @@
       content="从哈尔滨病猪事件说起，看数据如何驱动智慧菜场运转、上海十年智慧菜场版图，以及四类设备的能用、有人用与有用。"
     />
     <meta name="theme-color" content="#293B2D" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/taohuayuan-heading.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/noto-serif-sc-400.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-han-sans-400.woff2" crossorigin />
     <link rel="preload" as="image" href="/assets/img/resp/hero-market-2000.webp" fetchpriority="high" />
     <script>
       document.documentElement.classList.add('js');
@@ -445,7 +448,7 @@
     <header class="chapbar" id="chapbar">
       <button class="chapbar__btn" id="chapbarBtn" type="button" aria-expanded="false" aria-controls="chapbarPanel">
         <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#v-leaf" /></svg>
-        <span id="chapbarLabel">序</span><em id="chapbarNo">01</em> ▾
+        <span id="chapbarLabel">序</span><em id="chapbarNo">01</em><span class="caret" aria-hidden="true"></span>
       </button>
       <div class="chapbar__panel" id="chapbarPanel" hidden></div>
     </header>

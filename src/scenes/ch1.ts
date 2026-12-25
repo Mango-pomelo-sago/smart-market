@@ -15,7 +15,7 @@ export const ch1Cover = {
     no: '01',
     kicker: '第一章',
     title: '数字化在智慧菜场是如何运作的？',
-    img: '/assets/img/resp/stall-2000.webp',
+    img: '/assets/img/resp/scale-2000.webp',
     credit: '氛围示意 · Unsplash',
     chapter: 'ch1',
   }),

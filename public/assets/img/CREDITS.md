@@ -59,7 +59,7 @@
 
 ## 12.29 改版新增与调整（2026-12-25）
 
-- 章节封面改为复用现有 Unsplash 氛围照片：封面用 `resp/produce-2000.webp`（Hans），第一章 `resp/stall-2000.webp`（K8），第二章 `resp/scale-2000.webp`（mathieu gauzy），第三章 `resp/vendor-2000.webp`（Alexandr Podvalny），第四章 `resp/produce-2000.webp`。
+- 章节封面复用现有 Unsplash 氛围照片（第二轮统一后）：封面 `resp/produce-2000.webp`（Hans）；第一章 `resp/scale-2000.webp`（mathieu gauzy）；第二章 `resp/vendor-2000.webp`（Alexandr Podvalny）；第三章 `resp/stall-2000.webp`（K8，CSS 提亮至 `brightness(1.72)`）；第四章 `resp/hero-market-2000.webp`（Damon Lam）。
 - `new/trace-pork.webp`：由 `重构版资料/13.png`（高陵-五丰上食 肋排溯源页）裁切、缩放，联系人/电话已模糊打码。
 - `new/trace-fruit.webp`：由 `重构版资料/14.png`（乌中市集 水果溯源页）裁切、缩放，供应商、联系人、商户名称、联系方式已模糊打码。
 - `new/bigscreen-yangpu.webp`：由 `重构版资料/9.png`（阳普国和菜场数据大屏截图）缩放，用于屏 10 阳普国和。

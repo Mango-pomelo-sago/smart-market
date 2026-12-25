@@ -16,8 +16,9 @@
 
 ## 3. 一屏一主题，同位置分步
 - 共 23 屏（4 张章节封面 + 13 张单屏 + 6 个 pin 分步屏），每屏 `height: 100svh`；桌面四档（1440×900、1366×768、1280×720、1024×768）一屏放得下，不靠内部滚动或裁切内容。
-- 滚动模型（2026-12 改版后）：**连续滚动 + 固定场景**。`pin` 屏用 sticky 舞台，同位置分步替换（`data-step`），步骤数见 `data-steps`；`<900px` 与 `prefers-reduced-motion` 自动退化为纵向静态步。
-- 多内容先在屏内分步，不摊成多栏；同一功能不要有两个控件；章节封面只留章号 + 章题 + 全幅照片（过渡句仅屏 11 作副句）。
+- 滚动模型（2026-12 改版后）：**连续滚动 + 固定场景**。`pin` 屏用 sticky 舞台，同位置分步替换（`data-step`），步骤数见 `data-steps`；`≤1023px`、`≤1200×680` 矮窗口与 `prefers-reduced-motion` 自动退化为纵向静态步（`src/lib/pin.ts` 的 `STATIC_MQ` 与 CSS 断点保持一致）。
+- 章节封面（01—04，屏 04/07/11/17）统一同一模板：全幅照片 + 同一遮罩 + 左下大号空心章号 + 第X章 + 大标题，无副句（03 过渡句在屏 12 标题下）；封面（屏 01）独立版式。
+- 多内容先在屏内分步，不摊成多栏；同一功能不要有两个控件。
 
 ## 4. 照片原则
 - 照片保留，作为章节封面全幅背景（封面、01—04 章封面），上面压醒目大字；屏 11 可带一句过渡。
@@ -26,7 +27,7 @@
 
 ## 5. 视觉风格
 - 编辑杂志风：暖纸 `#EBE5D5`、米白 `#F4EEDD`、墨绿 `#293B2D`、橄榄 `#586447`、陶土红 `#B85236`、黄绿 `#B7C581`、赭黄 `#C7A34D`。
-- 标题用宋体 / 现有标题字（`taohuayuan-heading.woff2`），正文系统黑体；数字用 Georgia。
+- 标题用桃花源（`taohuayuan-heading.woff2`），正文宋体 Noto Serif SC、黑体 Source Han Sans CN，全部自托管 woff2；数字用 Georgia（在系统衬线中显示）。
 - 保留图像化装饰：木刻蔬果、印章、刊头图形、纸纹、细线网格、贴纸。
 - 环境音开关固定在右上角，只显示一个音符图标；每个数据屏右上角有「i」数据说明按钮（弹层含来源链接、口径、样本、更新时间、局限）；≤1340px 用顶部紧凑章节条替代右侧菜单。
 - 非首屏统一使用**固定画框**：手绘绿框 + 50% 纸张底纹 + 右上角木刻蔬果固定在视口；屏左上角是空心细描边的两位数字（如 02）；首屏照片与深色说明屏不显示画框。
@@ -39,15 +40,17 @@
 
 ## 7. 技术与可访问性
 - Vite 6 + 原生 TypeScript（`npm install --include=dev`，`npm run build` → `dist/`，Vercel 用 `vercel.json`）；样式在 `src/styles/main.css`；旧版页面留在 `legacy/`。
-- 库：GSAP 3（ScrollTrigger）+ Lenis、d3-array/scale/shape/chord/sankey、qrcode-generator；全部走 npm，不访问 CDN、不引外部字体。
+- 库：GSAP 3（ScrollTrigger）+ Lenis、d3-array/scale/shape/chord/sankey、qrcode-generator；全部走 npm，不访问 CDN。
+- 字体：`public/assets/fonts/` 下 5 个 woff2 均为本地子集；改文案后若缺字，起 preview 后跑 `npm run fonts`（`collect-chars.mjs` + `build-fonts.py`，自动校验）。标题字不含 `⇄ ≈ ✓`、正文字体不含 `▾ ✕`，界面用 CSS 三角或 `×`。
+- 滚动与固定场景：`src/lib/scroll.ts` 统一滚动入口（优先 Lenis）；`pin.ts` 监听 `STATIC_MQ` 与 resize 自动切换并 `ScrollTrigger.refresh()`；`fonts.ready`、图片 load、`ResizeObserver(#app)` 后刷新。
 - 数据：`npm run data` 从 `content/source/` 生成 `src/data/*.ts`；文案与核查来源在 `src/data/story.ts`、`src/data/notes.ts`；`public/assets/` 放图片、字体、音频。
 - 保留键盘操作（Tab、方向键调滑条、按钮 Enter/Space）、明显 focus、`prefers-reduced-motion` 降级；Canvas/SVG 图配 `aria-label` 或 sr-only 数据表。
 - 插图占位：`artSlot()` 生成虚线占位，有 `public/assets/img/art/<id>.webp|png` 自动替换；`?slots=1` 看清单；`?edit=hotspots`（仅 dev）校准 2.5D 全景热点。
 - 数据与文案不依赖图片或滤镜，关闭动效后仍完整可读。
 
 ## 8. 每次改完必须自查
-1. `npm run audit`：逐行核对可见文字，全部落在脚本 / 核查白名单 / UI 白名单内；发现自撰内容删掉。
-2. `npm run build && npx vite preview --port 4173` 后 `npm run shoot 1440x900 --all`、`npm run shoot 1280x720 --all`、`npm run shoot 1024x768 --all`、`npm run shoot 390x844 --all`、`npm run shoot 768x1024 --all`、`npm run shoot 360x740 --all` 逐屏截图，并 `npm run checkfit` 读每屏纵向溢出：桌面四档不得有内容超出；`scrollWidth === clientWidth`。
+1. `npm run audit`：逐行核对可见文字，全部落在脚本 / 核查白名单 / UI 白名单内；发现自撰内容删掉。改过文案后跑 `npm run fonts` 并确认 `FONT CHECK PASS`。
+2. `npm run build && npx vite preview --port 4173` 后跑 `npm run responsive`（17 个视口：2560×1440、1920×1080、1600×900、1536×864、1440×900、1366×768、1366×650、1280×800、1280×720、1152×700、1024×768、1024×640、960×720、768×1024、390×844、360×740；检查溢出、pin 步骤序列、1440↔900 缩放切换）；再按需 `npm run shoot <视口> --all` 截图抽检。
 3. `npm run interact`：2.5D 分步与二级卡、拖韭菜上秤、碎钞机、小票按钮与滚动兜底、地图两步、四家切换、设备滑杆、三家访谈切换、评价三图 tab、弹幕筛选/暂停、评分滑条与原文弹窗、i 弹层、环境音。
 4. `npm run a11y`：减少动效下无 pin、无自动播放；360×740 无横向溢出；键盘可操作。
 5. 逐屏对照信息层级自查：主视觉 ≥55%、文字块 ≤3、数字贴图、无并排小卡；全幅照片是否铺满、清晰鲜艳、叠字可读、署名正确。
@@ -58,3 +61,4 @@
 - 已接入新素材：`13.png` 肋排溯源页（高陵-五丰上食 → 上海五丰上食，已打码）、`14.png` 乌中水果溯源页（已打码）、`9.png` 阳普国和大屏、`蔬菜素材2`。
 - 待补：阳普国和访谈比例（屏 18 显示「数据待补」）；2.5D 全景、四个年代图、摊位俯视、导图小插画、建议图标等插图槽位；大众点评 100—200 条扩充。
 - 已按官方口径改写：2026 深化期「无感支付」→「多渠道电子支付」。
+- 第二轮修正（2026-12-25）：桃花源完整重子集化（320 字形）+ 正文自托管（Noto Serif SC / Source Han Sans CN，共约 1.3MB）；01—04 章封面统一版式与配图（01 scale、02 vendor、03 stall 提亮、04 hero-market）；静态断点 1024、矮窗口回退、大屏/矮屏档、pin 自动切换与 Lenis 统一滚动。
