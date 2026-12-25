@@ -3,3 +3,6 @@
 
 .vercel
 .env*
+node_modules
+dist
+verify

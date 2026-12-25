@@ -56,3 +56,15 @@
 `assets/visualizations/adapted/` 根据用户提供的完整成品调整配色、字体与排版，沿用成品自带的数据。奶油绿下载文件缺少末尾内容，因此该配色版以完整流向图为基础制作。话题分布图按附录2的66条评价话题以网页暖纸、墨绿、橄榄、陶土红、赭黄、黄绿配色重绘，保留原扇区与文字，去除外部及中心白底。
 
 智慧账本内部11个SVG线条图标为本轮重绘，表外装饰插画已移除。
+
+## 12.29 改版新增与调整（2026-12-25）
+
+- 章节封面改为复用现有 Unsplash 氛围照片：封面用 `resp/produce-2000.webp`（Hans），第一章 `resp/stall-2000.webp`（K8），第二章 `resp/scale-2000.webp`（mathieu gauzy），第三章 `resp/vendor-2000.webp`（Alexandr Podvalny），第四章 `resp/produce-2000.webp`。
+- `new/trace-pork.webp`：由 `重构版资料/13.png`（高陵-五丰上食 肋排溯源页）裁切、缩放，联系人/电话已模糊打码。
+- `new/trace-fruit.webp`：由 `重构版资料/14.png`（乌中市集 水果溯源页）裁切、缩放，供应商、联系人、商户名称、联系方式已模糊打码。
+- `new/bigscreen-yangpu.webp`：由 `重构版资料/9.png`（阳普国和菜场数据大屏截图）缩放，用于屏 10 阳普国和。
+- `supplied/vegetables-2.webp`：由 `菜场/图片/蔬菜素材2.png` 转为 WebP，用于屏 22 收尾。
+- 屏 10 四家菜场照片：真如高陵用 `real/operator.webp`（花木_商户使用AI识别秤 裁切），阳普国和用 `new/bigscreen-yangpu.webp`，乌中市集用 `real/scan.jpg`（乌中_溯源结果），花木樱花用 `real/price-paper.jpg`（花木_手写价目1）。
+- 屏 12 大屏用 `supplied/data-screen.webp`（智慧大屏 水彩重绘）；屏 14 双语提示用 `supplied/service-scale.webp`。
+- 旧站 `real/bigscreen.jpg`、`real/complaint.jpg` 等含个人姓名/客诉内容，本轮不再上线使用。
+- 网络参考图（重构版资料 2/3/4/7/8/10/11）版权未核，仅作重绘参考，未上线。
