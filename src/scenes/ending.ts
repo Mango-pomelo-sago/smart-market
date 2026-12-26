@@ -3,6 +3,7 @@ import { head } from './common';
 import { RUBRIC } from '../data/rubric';
 import { ADVICE, SOURCES, UPDATED } from '../data/story';
 import { openModal } from '../lib/modal';
+import { breakTitle } from '../lib/break';
 
 /* ---------------- 21 评分标准小测试 ---------------- */
 const WEIGHTS = RUBRIC.weights as { name: string; score: number }[];
@@ -148,7 +149,7 @@ export const endingAdvice = {
       ).join('')}
     </div>
     <div class="ad__closing">
-      <p>说到底，菜场里的屏幕和电子秤，只有对准了买菜的人，才算真正完成了“智慧化”。</p>
+      <p>${breakTitle('说到底，菜场里的屏幕和电子秤，只有对准了买菜的人，|才算真正完成了“智慧化”。')}</p>
       <img src="/assets/img/supplied/vegetables-2.webp" alt="" aria-hidden="true" />
     </div>
   </div>

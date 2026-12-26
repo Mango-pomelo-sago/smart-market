@@ -100,7 +100,6 @@ export const compareScene = {
           <p class="concl">一座传统菜场，转型成为一个以数据驱动的数字化系统。</p>
         </div>
         <div class="cmp__bar">
-          <span class="note">点击画面，或按按钮：传统菜场 → 数字化菜场</span>
           <button class="cta-btn" id="cmpToggle" type="button" aria-pressed="false">看看数字化菜场 →</button>
         </div>
       </div>

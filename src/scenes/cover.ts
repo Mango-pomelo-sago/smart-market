@@ -15,7 +15,6 @@ export const coverScene = {
   </div>
   <p class="cover__hint">向下滚动，从一块猪肉说起</p>
   <img class="cover__basket" src="/assets/img/prints/market-basket.webp" alt="" aria-hidden="true" />
-  <p class="photo-credit">氛围示意 · Unsplash</p>
 </section>`,
   init() {},
 };

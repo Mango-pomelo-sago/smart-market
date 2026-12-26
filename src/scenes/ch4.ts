@@ -50,7 +50,7 @@ export const ch4Interviews = {
       <div class="iv__chart" id="ivChart"></div>
       <div class="iv__side" id="ivSide"></div>
     </div>
-    <p class="note" style="flex:none;margin-top:8px">数据来源：小组线下访谈整理。价格、品质、种类、环境——在线下的菜场中，消费者们真实的诉求大多集中于这些板块。如果再把目光放宽，将线上线下的消费者均纳入考量，那么智慧化改造五年来的变化，在买菜的人那里，究竟留下了多少痕迹？</p>
+    <p class="lede iv__end">价格、品质、种类、环境——在线下的菜场中，消费者们真实的诉求大多集中于这些板块。如果再把目光放宽，将线上线下的消费者均纳入考量，那么智慧化改造五年来的变化，在买菜的人那里，究竟留下了多少痕迹？</p>
   </div>
 </section>`,
   init(root: ParentNode) {
@@ -77,7 +77,7 @@ export const ch4Interviews = {
             .join('')}
         </div>
         <p class="concl">${m.name}：${m.line}</p>
-        <p class="note">100 个点 = 100% 的访谈提及。${m.source}。</p>`;
+        <p class="note">1 个点 = 1% 的提及</p>`;
     };
     tabs.forEach((b) => b.addEventListener('click', () => select(b.dataset.iv!)));
     select('gaoling');
@@ -112,7 +112,7 @@ export const ch4Reviews = {
         <div class="rv-legend">${Object.entries({ 价格: CAT_COLORS['价格'], 环境: CAT_COLORS['环境'], 商品: CAT_COLORS['商品'], 服务: CAT_COLORS['服务'], 管理: CAT_COLORS['管理'], 技术: CAT_COLORS['技术'] })
           .map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`)
           .join('')}</div>
-        <p class="note">大众点评 ${REVIEWS.length} 条 · 2022.2—2026.9 · 四个菜场；话题按附录 2 标注，一条评论可涉及多个话题。</p>
+        <p class="note">大众点评 ${REVIEWS.length} 条 · 2022.2—2026.9</p>
       </div>
     </div>
   </div>
@@ -165,7 +165,7 @@ export const ch4Danmaku = {
       <span>消费者原话</span>
       <p id="dmQuote">${QUOTES[0]}</p>
     </div>
-    <p class="note" style="flex:none">评论原文来自大众点评（${REVIEWS.length} 条），未改写；加粗词为技术、价格、环境、商品等相关词。黑底为涉及“科技”话题的评论。</p>
+    <p class="note" style="flex:none">大众点评 ${REVIEWS.length} 条原文 · 黑底为科技话题 · 加粗为关键词</p>
   </div>
 </section>`,
   init(root: ParentNode) {

@@ -8,7 +8,7 @@ export function actCover(opts: {
   img: string;
   imgPos?: string;
   tone?: string;
-  credit: string;
+  credit?: string;
   chapter: string;
 }) {
   return `
@@ -22,7 +22,6 @@ export function actCover(opts: {
     <p class="act-cover__kicker">${opts.kicker}</p>
     <h2 class="act-cover__title title title--light">${breakTitle(opts.title)}</h2>
   </div>
-  <p class="photo-credit">${opts.credit}</p>
 </section>`;
 }
 

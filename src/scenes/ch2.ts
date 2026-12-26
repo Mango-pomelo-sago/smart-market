@@ -214,7 +214,7 @@ export const ch2Map = {
           </div>
           <p class="lede" id="mpLede">先出现菜场点位：呈现智慧菜场在上海的空间分布。</p>
           <p class="mp__total" id="mpTotal">全市 800+ 家菜场 · 500+ 具备改造条件 · 计划 2027 年基本完成</p>
-          <p class="note" id="mpNote">直径 6px 的圆点 = 一家入选菜场（按区排布，区内位置为示意）；共 283 个去重地址、287 家次。底边统计口径见「i」。</p>
+          <p class="note" id="mpNote">1 点 = 1 家入选菜场（区内位置为示意）</p>
           <p class="mp__visit-legend" id="mpVisitLegend"><i aria-hidden="true"></i>红圈 = 走访菜场：${VISITED_MARKETS.map((m) => m.short).join('、')}</p>
         </div>
       </div>
@@ -296,7 +296,7 @@ export const ch2Map = {
         lede.textContent = '先出现菜场点位：呈现智慧菜场在上海的空间分布。';
         big.textContent = String(cumulative[year]);
         bigLabel.textContent = `家次入选 · 2022—${year}（当年 ${(MARKET_SUMMARY.byYear as any)[String(year)]} 家）`;
-        note.textContent = '圆点 = 一家入选菜场（按区排布，区内位置为示意）；共 283 个去重地址、287 家次。';
+        note.textContent = '1 点 = 1 家入选菜场（区内位置为示意）';
         updateYear();
       } else {
         ptsG.style.opacity = '0';
@@ -312,7 +312,7 @@ export const ch2Map = {
         lede.textContent = '再出现区域覆盖率：用不同深浅的绿色表示各区智慧菜场占当地菜场总数的比例。';
         big.textContent = '283';
         bigLabel.textContent = '个去重地址（287 家次）· 覆盖 16 区';
-        note.textContent = '分子 = 2022—2026 名单去重地址数；分母见各区 tooltip（年份不同，斜纹为 2014 年名录）。';
+        note.textContent = '悬停各区查看分子 / 分母 / 分母年份';
       }
     };
 

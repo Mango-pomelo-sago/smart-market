@@ -67,7 +67,6 @@ const stepsHtml = [
           <div class="flow2__row" data-flow="1"><b>食品快检</b><div class="flow2__chain"><span>鱼 · 肉 · 菜 · 果</span><i>→</i><span>有害物质快检</span><i>→</i><span>物联网上传监管平台</span></div></div>
         </div>
         <div class="scale-ui__btns"><button type="button" id="pnOpenSub">打开采集与录入卡片</button></div>
-        <p class="note">点击打开二级卡片，或继续滚动：两条数据流会同时亮起。</p>
       </div>
       <div class="pn__subcard" id="pnSub" hidden>
         <div class="pn__subcard-head">
@@ -107,6 +106,7 @@ const stepsHtml = [
             </div>
           </div>
           <div class="scale-ui__right">
+            <span class="mini-tag">示意数据</span>
             <div class="scale-ui__rows" id="scaleRows">
               <div><small>商品（识别）</small>韭菜</div>
               <div><small>产地（细分）</small>上海浦东</div>
@@ -120,7 +120,6 @@ const stepsHtml = [
               <button type="button" id="scaleDone" disabled>完成交易</button>
               <button type="button" id="scaleReset">重置</button>
             </div>
-            <p class="note">界面示意 · 模拟数据（参照 1.png 重绘）</p>
           </div>
         </div>
       </div>`,
@@ -131,7 +130,7 @@ const stepsHtml = [
       '随着商品信息的录入与一笔笔交易的发生，分散在各个摊位、各类设备中的数据不断汇入智慧管理平台。数据在这里进行汇总、关联与分析，由此转化为销售统计、价格走势、食品安全记录等可供管理和查询的信息，并进一步传输至数字大屏、电子价目表等前端设备。',
     visual: `
       <div class="pn__panel pn__panel--card" style="width:min(96%,620px)">
-        <h4>点一行数据：看它被加工成什么</h4>
+        <h4>点一行数据：看它被加工成什么 <span class="mini-tag">示意数据</span></h4>
         <div class="mn" id="mn">
           <div class="mn__head"><span>数据来源</span><span>原始数据</span><span>输出信息</span><span>可视化形式</span></div>
           <div class="mn__row" data-mn="0"><span class="src">录入数据</span><span>商品名称、产地、供应商、进货批次</span><span>商品来源及流通路径</span><span class="viz">${miniViz.route}</span></div>
@@ -139,7 +138,6 @@ const stepsHtml = [
           <div class="mn__row" data-mn="2"><span class="src">交易数据</span><span>商品名称、成交单价、交易时间</span><span>今日菜价及历史走势</span><span class="viz">${miniViz.line}</span></div>
           <div class="mn__row" data-mn="3"><span class="src">交易数据</span><span>商品名称、成交重量、交易时间</span><span>今日热销商品排行</span><span class="viz">${miniViz.bars}</span></div>
         </div>
-        <p class="mn__hint">图示为加工方式示意；图表数值为示意数据。</p>
       </div>`,
   },
   {
@@ -149,7 +147,7 @@ const stepsHtml = [
     visual: `
       <div class="pn__panel pn__panel--card" style="width:min(96%,620px)">
         <div class="cost">
-          <div class="cost__big"><strong>${scaleShare}%</strong><span>电子秤两项 28.6 万 ÷ 智慧管理系统 40.02 万</span></div>
+          <div class="cost__big"><strong>${scaleShare}%</strong><span>电子秤两项 28.6 万 ÷ 智慧管理系统 40.02 万 · 项目总改造 364.96 万元</span></div>
           <div class="cost__bar" role="img" aria-label="智慧管理系统 40.02 万元构成">
             ${costSegs
               .map((s) => `<span class="cost__seg" style="width:${s.pct}%" title="${s.name} ${s.pct}%">${s.pct >= 25 ? `${s.name}<br />${s.pct}%` : ''}</span>`)
@@ -164,7 +162,6 @@ const stepsHtml = [
             <div><b>称重收银秤</b> 58 台 × 4000 元 = 23.2 万（57.97%）：称重、计价、收银。</div>
             <div><b>带识别功能的电子秤</b> 12 台 × 4500 元 = 5.4 万（13.49%）：在称重之上加摄像头，自动识别品类。</div>
           </div>
-          <p class="note">数据来源：附录 3，崇明区中兴镇 2023 年 7 月改造工程可研报告（第 40—44 页）；项目总改造 364.96 万元。投入最多，实地表现如何？见第三章。</p>
         </div>
       </div>`,
   },
@@ -177,7 +174,6 @@ const stepsHtml = [
           <img src="/assets/img/supplied/data-screen.webp" alt="水彩风格的数字大屏" />
           <div class="bs__chips"><span>交易统计</span><span>菜价走势</span><span>检测公示</span><span>热销排行</span></div>
         </div>
-        <p class="note">界面示意（水彩重绘）</p>
       </div>`,
   },
   {
@@ -191,7 +187,6 @@ const stepsHtml = [
           <span class="pt__sync">后台同步 → 摊位价签</span>
           <div class="pt__glow" aria-hidden="true"></div>
         </div>
-        <p class="note">界面示意（水彩重绘）</p>
       </div>`,
   },
   {
@@ -205,7 +200,6 @@ const stepsHtml = [
           <div class="rc__copy">
             <p>小票上关联着交易记录；扫一扫二维码，就能查询商品来源。</p>
             <a class="cta-btn rc__btn" href="#s06" data-goto="#s06">扫一扫，看看这块猪肉从哪里来</a>
-            <span class="rc__hint">不点击也可以：继续向下滚动，自动播放溯源查询。</span>
           </div>
         </div>
       </div>`,
@@ -404,9 +398,7 @@ export const ch1Trace = {
         <p class="lede">至此，从商品进入菜场，到一笔交易完成，相关信息已经被转化为一条条数据记录。而这些数据，还可以通过一张小小的购物小票被完整追溯。</p>
         <div class="tr__actions">
           <button class="cta-btn" id="trPlay" type="button">扫一扫，看看这块猪肉从哪里来</button>
-          <span class="note">不点击也会自动播放</span>
         </div>
-        <p class="note">右图为走访中的真实扫码结果（已打码）。不同品类农产品的溯源深度存在明显差异：蔬菜、水果的溯源链条大多止步于批发市场，肉类则可依据实际取得的小票追溯至屠宰场环节。</p>
       </div>
       <div class="tr__visual">
         <div class="tr__phone" id="trPhone">

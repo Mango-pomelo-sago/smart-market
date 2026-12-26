@@ -10,7 +10,8 @@
 - **字体**：全部自托管 woff2（`public/assets/fonts/`）——标题用桃花源（按页面标题字符重新子集化，320 字形），正文宋体用 Noto Serif SC、黑体用 Source Han Sans CN（均 SIL OFL，按页面字符子集化）；Win / Mac / Linux 渲染一致，不依赖系统字体
 - **版式**：封面与 3 个固定场景（屏 05 2.5D 全景、08 时间线、09 地图）保持 `100svh` 一屏；其余内容屏 `min-height: 100svh`、可纵向延展；屏 12—15 为纵向分步（每步约 62vh），不再固定舞台
 - **动效**：GSAP 3（ScrollTrigger）+ Lenis；固定场景沿用「sticky 舞台 + 滚动进度驱动」，`≤1023px`、`≤1200×680` 矮窗口与 `prefers-reduced-motion` 自动退化为纵向长卷；窗口缩放时自动在固定分步与静态之间切换
-- **排版**：大标题 `clamp(34px, min(4.2vw, 6.2vh), 66px)`（大屏 72px）；标题用 `breakTitle()` + `.cl` 短语块 / `|` 显式断点，只在标点或人工确认处换行；段落 `text-wrap: pretty` 避免孤字
+- **排版**：大标题 `clamp(34px, min(4.2vw, 6.2vh), 66px)`（大屏 72px）；标题用 `breakTitle()` + `.cl` 短语块 / `|` 显式断点，只在标点或人工确认处换行；段落 `text-wrap: pretty` 避免孤字；短屏内容垂直居中，密集屏加高到 104—116svh 并加大间距，s06/s19/s22/s23/s18 的结论与过渡段居中
+- **页面文字**：只保留功能性图例与必要的数据标注（示意角标「示意数据」、红圈图例等）；来源、口径、样本、局限统一收进右上角「i」弹层，不再放「氛围示意」「界面示意」或操作提示小字
 - **响应式档位**：基础（1024—1599）、大屏（≥1600，内容 1320px；≥1900 为 1440px）、矮屏（高度 ≤720，收紧纵向间距）、窄+矮回退（自动高度，不裁切）
 - **图表**：`d3-array / scale / shape / chord / sankey`；地图沿用旧站 16 区 SVG 路径；粒子、碎钞机、弹幕、小票打印为 Canvas/DOM + GSAP 自写；`qrcode-generator` 备用；中文分词用 `Intl.Segmenter`（词典匹配在 `src/lib/charts.ts`）
 - **数据**：`scripts/build-data.mjs` 读取 `content/source/` 下附录 1—3 与 2026 建设要点 xlsx，生成 `src/data/*.ts`；文案与核查来源在 `src/data/story.ts`、`src/data/notes.ts`
@@ -25,7 +26,7 @@ npm run fonts               # 收集字符 → 子集化标题/正文字体 → 
 npm run fonts:check         # 只校验字体覆盖
 npm run audit               # 文案审计（需先起 preview）
 npm run responsive          # 17 个视口：溢出 / 3 个固定场景步骤序列 / 中途缩放
-npm run layout              # 标题断句点、段落孤字、文字压图、文字溢出（6 个视口）
+npm run layout              # 标题断句点、段落孤字、文字压图、文字溢出、零碎小字（6 个视口）
 npm run shoot 1440x900 --all # 截图 + 溢出检查（视口列表见 scripts/shoot.mjs）
 npm run interact            # 交互冒烟测试
 npm run a11y                # 减少动效 / 360px / 键盘

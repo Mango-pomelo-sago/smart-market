@@ -55,9 +55,12 @@ for (const [w, h] of VIEWPORTS) {
       }, id);
       const n = info.steps;
       const seq = [];
-      for (let i = 0; i <= n * 2; i++) {
-        await page.evaluate(({ top, range, i, den }) => window.scrollTo(0, top + range * (i / den)), { top: info.top, range: Math.max(0, info.h - h), i, den: n * 2 });
-        await page.waitForTimeout(70);
+      const samples = n * 4;
+      for (let k = 0; k < samples; k++) {
+        // 每步取 4 个中间采样点（避开步与步的边界）
+        const p = (k + 0.5) / samples;
+        await page.evaluate(({ top, range, p }) => window.scrollTo(0, top + range * p), { top: info.top, range: Math.max(0, info.h - h), p });
+        await page.waitForTimeout(90);
         seq.push(Number(await page.evaluate((id) => { const sec = document.getElementById(id); const el = sec.querySelector('[data-step].is-active'); return el?.dataset.step ?? sec.dataset.currentStep ?? -1; }, id)));
       }
       const got = Array.from(new Set(seq)).filter((x) => x >= 0).sort((a, b) => a - b);

@@ -14,7 +14,7 @@ for (const [w, h] of VIEWPORTS) {
   await page.goto(URL, { waitUntil: 'networkidle' });
   await page.waitForTimeout(700);
   const res = await page.evaluate(({ punct, desktop }) => {
-    const out = { breaks: [], orphans: [], overlaps: [], overflows: [], overlapCTRL: [] };
+    const out = { breaks: [], orphans: [], overlaps: [], overflows: [], overlapCTRL: [], microcopy: [] };
     const isVisible = (el) => {
       const cs = getComputedStyle(el);
       const r = el.getBoundingClientRect();
@@ -132,7 +132,16 @@ for (const [w, h] of VIEWPORTS) {
       if (el.scrollWidth > el.clientWidth + 1) out.overflows.push(`${el.className.toString().slice(0, 18)} | ${el.textContent.trim().slice(0, 16)} (+${el.scrollWidth - el.clientWidth}px)`);
     }
 
-    // 5) 弹幕控制条不得压在舞台内
+    // 5) 零碎说明文字：不再允许照片署名；除来源页外不允许超长 .note
+    if (document.querySelectorAll('.photo-credit').length) out.microcopy.push('存在 .photo-credit');
+    for (const el of document.querySelectorAll('.note')) {
+      if (el.closest('#s23')) continue;
+      if (!isVisible(el)) continue;
+      const t = el.textContent.trim();
+      if (t.length > 30) out.microcopy.push(`${el.closest('section')?.id || '?'} | .note 过长 (${t.length}): ${t.slice(0, 26)}`);
+    }
+
+    // 6) 弹幕控制条不得压在舞台内
     const stage = document.querySelector('#dmStage');
     const ctrl = document.querySelector('#dmCtrl');
     if (stage && ctrl) {
@@ -150,6 +159,7 @@ for (const [w, h] of VIEWPORTS) {
     ...res.overlaps.map((x) => '重叠: ' + x),
     ...res.overflows.map((x) => '溢出: ' + x),
     ...res.overlapCTRL,
+    ...res.microcopy.map((x) => '小字: ' + x),
   ];
   if (all.length) fails++;
   console.log(`== ${w}x${h}`, all.length ? 'FAIL' : 'ok');

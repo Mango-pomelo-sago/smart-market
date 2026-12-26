@@ -30,7 +30,6 @@ function dots(total: number, on: number, onClass = 'on') {
   return s;
 }
 
-const S = FIELD.screen;
 
 /* ---------------- 12 电子大屏（4 步） ---------------- */
 export const ch3Screen = {
@@ -62,7 +61,6 @@ export const ch3Screen = {
                   <li><b>1/8</b><span>普陀 · 甘泉（报告）</span></li>
                 </ul>
               </div>
-              <p class="note">走访样本：4 家菜场；报告数据：普陀区《菜场智慧化改造补贴政策支出绩效评价报告》。</p>
             </div>
           </div>
         </div>
@@ -77,7 +75,6 @@ export const ch3Screen = {
                 <div class="dotgrid" aria-hidden="true">${dots(100, 4)}</div>
                 <div class="dotgrid-label"><b>&lt; 5%</b><span>每 100 位经过的人，驻足超过 5 秒的不到 5 位</span></div>
               </div>
-              <p class="note">${S.readerNote}</p>
             </div>
           </div>
         </div>
@@ -95,7 +92,6 @@ export const ch3Screen = {
                   <div class="venn__col is-real"><b>实际经过的人</b><span>周边熟客 · 固定摊位 · 熟悉菜价</span></div>
                 </div>
               </div>
-              <p class="note">据管理人员访谈整理。</p>
             </div>
           </div>
         </div>
@@ -108,7 +104,7 @@ export const ch3Screen = {
             <div class="dv__card">
               <div class="stall-map" aria-hidden="true">${Array.from({ length: 40 }, (_, i) => `<i class="${i < 7 ? 'on' : ''}"></i>`).join('')}</div>
               <div class="stall-legend"><span><i style="background:var(--carrot)"></i>被滚动栏展示的摊位</span><span><i style="background:#cfc9b8"></i>未被覆盖的摊位</span></div>
-              <p class="note">摊位俯视示意（参照走访市场的平面图重绘，非真实市场布局）。</p>
+              <p class="note">摊位俯视示意</p>
             </div>
           </div>
         </div>
@@ -120,7 +116,6 @@ export const ch3Screen = {
 };
 
 /* ---------------- 13 电子价目表（2 步） ---------------- */
-const P = FIELD.priceTag;
 export const ch3Price = {
   id: 's13',
   chapter: 'ch3',
@@ -143,7 +138,6 @@ export const ch3Price = {
                 <div class="lamps" aria-hidden="true">${Array.from({ length: 52 }, (_, i) => `<i class="${i < 8 ? 'on' : ''}"></i>`).join('')}</div>
                 <div class="lamps-big"><b>8 / 52 = 15.4%</b><span>正常显示 / 安装总数</span></div>
               </div>
-              <p class="note">现场走访计数；其余 44 块均未处于正常显示状态。</p>
             </div>
           </div>
         </div>
@@ -158,7 +152,6 @@ export const ch3Price = {
                 <div class="dotgrid" aria-hidden="true">${Array.from({ length: 100 }, (_, i) => `<i class="${i < 80 ? 'alt' : i < 90 ? 'on' : ''}"></i>`).join('')}</div>
                 <div class="dotgrid-label"><b>≈ 80%</b><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--olive);margin-right:4px"></i>批发商 &nbsp; <i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tomato);margin-right:4px"></i>普通消费者</span></div>
               </div>
-              <p class="note">${P.note}</p>
             </div>
           </div>
         </div>
@@ -204,7 +197,6 @@ export const ch3Scale = {
                   .join('')}
                 <img class="scale-photo" src="/assets/img/supplied/service-scale.webp" alt="双语标注的电子秤（水彩）" />
               </div>
-              <p class="note">走访 4 家菜场；右图为部分电子秤上的双语服务提示（水彩重绘）。</p>
             </div>
           </div>
         </div>
@@ -221,7 +213,7 @@ export const ch3Scale = {
                 <input id="sideRange" type="range" min="0" max="100" step="10" value="30" />
                 <output id="sideOut">30%</output>
               </div>
-              <p class="note">10 台秤示意，拖动看看 30% 侧放是什么样。${FIELD.scale.note}</p>
+              <p class="note">10 台秤示意</p>
             </div>
           </div>
         </div>
@@ -238,7 +230,6 @@ export const ch3Scale = {
                 <div class="polar__side is-hi"><b>100%</b><span>2 家 · 几乎所有摊位<br />使用 AI 识别辅助销售</span></div>
                 <div class="polar__bar" aria-hidden="true"></div>
               </div>
-              <p class="note">走访 4 家菜场样本；另有 1 家为上文出现 30% 侧放的菜场。</p>
             </div>
           </div>
         </div>
@@ -260,7 +251,6 @@ export const ch3Scale = {
 };
 
 /* ---------------- 15 溯源小票（3 步） ---------------- */
-const R = FIELD.receipt;
 export const ch3Receipt = {
   id: 's15',
   chapter: 'ch3',
@@ -284,7 +274,7 @@ export const ch3Receipt = {
                 <span class="tag tag--dim">3 家 · 仅明确索要时才提供</span>
               </div>
               <div class="big-text">≈ 0%</div>
-              <p class="note" style="text-align:center">顾客主动索要小票的概率。${R.note}</p>
+              <p class="note" style="text-align:center">顾客主动索要小票的概率</p>
             </div>
           </div>
         </div>
@@ -299,7 +289,6 @@ export const ch3Receipt = {
                 <div class="depth__row"><b>蔬菜、水果</b><div class="depth__chain"><span>摊位</span><i>→</i><span class="end">批发市场</span><i>→</i><span class="stop">止步</span></div></div>
                 <div class="depth__row"><b>肉类</b><div class="depth__chain"><span>摊位</span><i>→</i><span>批发市场</span><i>→</i><span class="end">屠宰场</span></div></div>
               </div>
-              <p class="note">依据实地取得的小票与扫码结果整理；肉类示例见屏 06（高陵-五丰上食 → 上海五丰上食）。</p>
             </div>
           </div>
         </div>
@@ -317,7 +306,6 @@ export const ch3Receipt = {
                 <span class="mindmap__n"><i>摊</i>摊位多、来源广</span>
                 <span class="mindmap__n"><i>人</i>市场人手不足</span>
               </div>
-              <p class="note">长宁区 2022 年度菜市场建设与管理经费项目绩效评价报告（第 49 页）+ 走访。</p>
             </div>
           </div>
         </div>
@@ -373,10 +361,9 @@ export const ch3Supply = {
           <div><b>${SD.occupancy}</b>真如高陵出租率（改造前后）</div>
           <div><b>未显著提升</b>改造后客流（普陀区绩效报告）</div>
         </div>
-        <p class="note">数据来源：普陀区《菜场智慧化改造补贴政策支出绩效评价报告》；长宁数据见中国日报 2025-07-25。问卷样本量较小（商户 15 份、顾客 14 份），仅作参考。</p>
-        <p class="concl">没法用、不想用——这是智慧菜场几乎所有设备品类共同面对的问题。前者或许可以依赖投入与运维进行整改，但要想解决后者，就需要追问：消费者到底需要什么呢？</p>
       </div>
     </div>
+    <p class="concl s16-end">没法用、不想用——这是智慧菜场几乎所有设备品类共同面对的问题。前者或许可以依赖投入与运维进行整改，但要想解决后者，就需要追问：消费者到底需要什么呢？</p>
   </div>
 </section>`,
   init() {},

@@ -1293,3 +1293,74 @@ body.scroll-lock { overflow: hidden; }
   .pn__copy h3, .dv__copy h3 { text-wrap: pretty; }
 }
 .ad__closing p { text-wrap: pretty; }
+
+/* ======================================================================
+   round 5：居中与留白 · 清理零碎说明文字
+   ====================================================================== */
+.spread:not(.spread--photo):not(.spread--pin) { align-items: center; }
+@media (min-width: 1024px) {
+  #s02, #s10, #s16, #s18, #s21 { min-height: 112svh; }
+  #s22 { min-height: 116svh; }
+  #s06 { min-height: 110svh; }
+  #s19 { min-height: 108svh; }
+  #s20 { min-height: 106svh; }
+}
+
+/* 屏内间距 */
+.inc__grid { gap: clamp(26px, 4vw, 60px); row-gap: clamp(20px, 3vh, 36px); }
+.inc__tl { gap: clamp(12px, 2.2vh, 22px); }
+.tr__grid { gap: clamp(20px, 3vw, 48px); }
+.tr__end { text-align: center; max-width: 44em; margin: clamp(20px, 4vh, 42px) auto 0; }
+.tr__phone { height: 66vh; max-height: 66vh; }
+.mk__grid { min-height: 60vh; }
+.mk__photo { min-height: 60vh; }
+.mk__right { gap: 14px; height: 60vh; }
+.sd__nums { gap: 10px; }
+.sd__copy { gap: 14px; }
+.s16-end { text-align: center; max-width: 46em; margin: clamp(24px, 4.4vh, 48px) auto 0; }
+.iv__tabs { justify-content: center; }
+.iv__body { width: 100%; max-width: 1080px; margin: 0 auto; }
+.iv__end { text-align: center; max-width: 44em; margin: clamp(18px, 3.4vh, 34px) auto 0; }
+.rv__foot { flex-direction: column; align-items: center; text-align: center; gap: 8px; margin-top: 22px; }
+.rv__foot > div { text-align: center !important; }
+.rv__foot .concl { max-width: 46em; }
+.rv-legend { justify-content: center; flex-wrap: wrap; }
+.qz__grid { max-width: 1160px; margin: 0 auto; width: 100%; }
+.qz__rows { gap: 20px 36px; }
+.qz__side { padding: clamp(20px, 2.4vw, 30px); }
+.ad__grid { gap: 24px; }
+.ad__card { padding: clamp(18px, 2.6vh, 28px) clamp(18px, 2.2vw, 28px); }
+.ad__closing { flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-top: 44px; }
+.ad__closing p { max-width: 30em; }
+.ad__closing img { width: clamp(96px, 10vw, 150px); }
+.dv-flow .dv__steps { gap: clamp(56px, 9vh, 112px); }
+.dv-flow .dv__step { min-height: 68vh; }
+.dv-flow .dv__card { padding: clamp(22px, 3vw, 40px); }
+
+/* s23 来源页居中 */
+#s23 .s-head { justify-content: center; text-align: center; }
+#s23 .s-head__main { flex-direction: column; align-items: center; gap: 2px; }
+#s23 .s-head .note { flex-basis: 100%; text-align: center; }
+#s23 .src { max-width: 1040px; margin: 0 auto; width: 100%; }
+#s23 > .spread__inner > .note { text-align: center; max-width: 54em; margin-left: auto; margin-right: auto; }
+
+/* 小字标签与已移除元素 */
+.photo-credit { display: none !important; }
+.mini-tag { align-self: flex-start; display: inline-block; padding: 1px 7px; font-size: 10.5px; line-height: 1.7; letter-spacing: .08em; color: var(--olive); background: var(--panel); border: 1px solid rgba(41, 59, 45, .35); white-space: nowrap; font-family: var(--font-sans); font-weight: 400; }
+.mn__hint { display: none; }
+
+@media (max-width: 1023px) {
+  .iv__tabs { justify-content: flex-start; }
+  .iv__end, .tr__end, .s16-end { text-align: left; }
+  .rv__foot { align-items: flex-start; text-align: left; }
+  .rv__foot > div { text-align: left !important; }
+  .rv-legend { justify-content: flex-start; }
+  .ad__closing { align-items: flex-start; text-align: left; }
+  #s23 .s-head { justify-content: flex-start; text-align: left; }
+  #s23 .s-head__main { flex-direction: row; align-items: flex-start; }
+  #s23 .s-head .note { flex-basis: auto; text-align: left; }
+  .mk__right { height: auto; }
+  .tr__phone { height: 58svh; max-height: none; }
+}
+
+@media (min-width: 1024px) { .ad__closing p .cl { word-break: keep-all; overflow-wrap: anywhere; } }
