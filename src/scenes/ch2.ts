@@ -394,9 +394,11 @@ export const ch2Markets = {
     ${head('10', '第二章 · 4 家实地走访', '从上海全景，走进四家菜场。')}
     <div class="mk__grid">
       <div class="mk__photo" id="mkPhoto">
-        ${VISITED_MARKETS.map(
-          (m, i) => `<img src="${m.photo}" alt="${m.name}" class="${i === 0 ? 'is-on' : ''}" data-mk="${m.key}" />`
-        ).join('')}
+        ${VISITED_MARKETS.map((m, i) => {
+          const contain = m.fit === 'contain';
+          const vars = `--fit:${m.fit};--pos:${m.pos};background:${m.mat === 'dark' ? '#0c1620' : 'var(--paper)'};${contain ? '--ix:7%;--iy:6%;--iw:86%;--ih:82%;' : ''}`;
+          return `<img src="${m.photo}" alt="${m.alt}" class="${i === 0 ? 'is-on' : ''}" style="${vars}" data-mk="${m.key}" />`;
+        }).join('')}
         <div class="mk__photo-cap"><span id="mkCapName">${VISITED_MARKETS[0].name}</span><span id="mkCapMeta">${VISITED_MARKETS[0].district} · ${VISITED_MARKETS[0].address}</span></div>
       </div>
       <div class="mk__right">

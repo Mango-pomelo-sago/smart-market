@@ -25,20 +25,22 @@ export const ch1Cover = {
 
 /* ---------------- 05 2.5D 全景固定段（7 步） ---------------- */
 const HOT = [
-  { step: 0, label: '数据源头', x: 15, y: 26 },
-  { step: 1, label: '电子秤', x: 21, y: 80 },
-  { step: 2, label: '管理平台', x: 49, y: 42 },
-  { step: 4, label: '数字大屏', x: 83, y: 24 },
-  { step: 5, label: '电子价目表', x: 85, y: 82 },
-  { step: 6, label: '溯源小票', x: 60, y: 90 },
+  { step: 0, label: '数据源头', x: 20, y: 40 },
+  { step: 1, label: '电子秤', x: 33, y: 61 },
+  { step: 2, label: '管理平台', x: 50, y: 39 },
+  { step: 4, label: '数字大屏', x: 76, y: 28 },
+  { step: 5, label: '电子价目表', x: 70, y: 56 },
+  { step: 6, label: '溯源小票', x: 51, y: 74 },
 ];
 function pnBg(active: number) {
   return `<div class="pn__bg">
-    ${artSlot('panorama-25d', '16/9', '2.5D 数字化菜场全景：进货登记、快检台、摊位电子秤、后台管理室、入口大屏、电子价目表、摊位（16:9，≥3200px，水彩手绘风）', 'art-slot--fill')}
-    <span class="pn__bg-ph">全景底图待补 · 热点顺序：${HOT.map((h) => h.label).join(' → ')}<br />成图后可用 ?edit=hotspots 校准位置</span>
-    ${HOT.map(
-      (h) => `<button class="pn__hot${h.step === active ? ' is-on' : ''}" type="button" data-hot="${h.step}" style="left:${h.x}%;top:${h.y}%">${h.label}</button>`
-    ).join('')}
+    <div class="pn__stage-frame">
+      ${artSlot('panorama-25d', '16/9', '2.5D 数字化菜场全景：进货登记、快检台、摊位电子秤、后台管理室、入口大屏、电子价目表、摊位（16:9，≥3200px，水彩手绘风）', 'art-slot--fill', '', '', true)}
+      <span class="pn__bg-ph">全景底图待补 · 热点顺序：${HOT.map((h) => h.label).join(' → ')}<br />成图后可用 ?edit=hotspots 校准位置</span>
+      ${HOT.map(
+        (h) => `<button class="pn__hot${h.step === active ? ' is-on' : ''}" type="button" data-hot="${h.step}" style="left:${h.x}%;top:${h.y}%">${h.label}</button>`
+      ).join('')}
+    </div>
   </div>`;
 }
 
@@ -101,7 +103,7 @@ const stepsHtml = [
             <img class="scale-ui__img" src="/assets/img/supplied/smart-scale.webp" alt="水彩电子秤" />
             <div class="scale-ui__dish" id="scaleDish"></div>
             <div class="scale-ui__chive" id="chive">
-              ${artSlot('art-chive', '1/1', '一把韭菜', 'art-chive')}
+              ${artSlot('art-chive', '1/1', '一把韭菜', 'art-chive', '', '', true)}
               <img src="/assets/img/prints/price-greens.webp" alt="一把韭菜" id="chiveFallback" />
             </div>
           </div>
@@ -260,7 +262,13 @@ export const ch1Panorama = {
     const section = $('#s05', root) as HTMLElement;
     $$('.pn__bg', section).forEach((bg) => {
       const slot = bg.querySelector('.art-slot');
-      if (!slot || !slot.classList.contains('has-img')) bg.classList.add('is-empty');
+      const img = bg.querySelector('.art-slot img') as HTMLImageElement | null;
+      const mark = () => bg.classList.toggle('is-empty', !slot || !slot.classList.contains('has-img'));
+      mark();
+      if (img) {
+        img.addEventListener('load', () => { if (img.naturalWidth) mark(); });
+        img.addEventListener('error', () => window.setTimeout(mark, 0));
+      }
     });
     const railBtns = $$('#pnRail button', section);
     let handle: ReturnType<typeof setupPin>;

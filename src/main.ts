@@ -219,7 +219,7 @@ function boot() {
       h.style.cursor = 'move';
       h.addEventListener('pointerdown', (e) => {
         e.preventDefault();
-        const box = (h.closest('.pn__visual') as HTMLElement).getBoundingClientRect();
+        const box = (h.closest('.pn__stage-frame') as HTMLElement).getBoundingClientRect();
         const move = (ev: PointerEvent) => {
           h.style.left = `${Math.max(0, Math.min(100, ((ev.clientX - box.left) / box.width) * 100)).toFixed(0)}%`;
           h.style.top = `${Math.max(0, Math.min(100, ((ev.clientY - box.top) / box.height) * 100)).toFixed(0)}%`;

@@ -53,7 +53,7 @@ export const ch3Screen = {
           <div class="dv__viz">
             <div class="dv__card">
               <div class="screen-status">
-                <img src="/assets/img/supplied/data-screen.webp" alt="水彩风格数字大屏" />
+                ${artSlot('ch3-screen-status', '4/3', '水彩风格数字大屏', '', '水彩风格数字大屏', '/assets/img/supplied/data-screen.webp')}
                 <ul>
                   <li><b>2 家</b><span class="tag tag--warn">需维修 / 正在更新</span></li>
                   <li><b>1 家</b><span class="tag tag--warn">数据延迟或错误</span></li>
@@ -112,6 +112,7 @@ export const ch3Screen = {
     </div>
 </section>`,
   init(root: ParentNode) {
+    hydrateArtSlots(root);
   },
 };
 

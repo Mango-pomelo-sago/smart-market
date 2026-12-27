@@ -29,7 +29,7 @@
 | `scale-ai.jpg` | 花木_商户使用AI识别秤.jpg | 第二幕 02 识别流程旁 | 裁取操作屏与手部区域，避开人脸 |
 | `bigscreen.jpg` | 花木_入口大屏.jpg | 备用（入口大屏） | 裁取大屏中部图表，避开电话与商户姓名 |
 | `panorama.webp` | 花木_入口大屏.jpg | 第一幕 · 入口大屏 | 透视校正、遮蔽电话 |
-| `operator.webp` | 花木_商户使用AI识别秤.jpg | 第二幕 · 设备成本 | 裁取操作动作 |
+| `operator.webp` | 花木_商户使用AI识别秤.jpg | 屏 10 花木樱花 | 裁取操作动作 |
 | `fair.webp` | 花木_平价菜价目2.jpg | 改造互动、第三幕 · 平价菜区 | 缩放 |
 
 ## 提供的设备插画
@@ -64,7 +64,13 @@
 - `new/trace-fruit.webp`：由 `重构版资料/14.png`（乌中市集 水果溯源页）裁切、缩放，供应商、联系人、商户名称、联系方式已模糊打码。
 - `new/bigscreen-yangpu.webp`：由 `重构版资料/9.png`（阳普国和菜场数据大屏截图）缩放，用于屏 10 阳普国和。
 - `supplied/vegetables-2.webp`：由 `菜场/图片/蔬菜素材2.png` 转为 WebP，用于屏 22 收尾。
-- 屏 10 四家菜场照片：真如高陵用 `real/operator.webp`（花木_商户使用AI识别秤 裁切），阳普国和用 `new/bigscreen-yangpu.webp`，乌中市集用 `real/scan.jpg`（乌中_溯源结果），花木樱花用 `real/price-paper.jpg`（花木_手写价目1）。
-- 屏 12 大屏用 `supplied/data-screen.webp`（智慧大屏 水彩重绘）；屏 14 双语提示用 `supplied/service-scale.webp`。
+- 屏 10 四家菜场照片（2026-12-27 修正归属与裁切）：
+  - 真如高陵：`new/trace-pork-gaoling.webp`，由 `new/trace-pork.webp` 重裁「商品信息 / 售卖店铺 高陵-五丰上食 / 生产商」区域，去掉手机顶部栏；
+  - 阳普国和：`new/bigscreen-yangpu-masked.webp`，由 `new/bigscreen-yangpu.webp` 生成，右侧「商户综合品类销售冠军」整块商户姓名已高斯模糊打码；
+  - 乌中市集：`real/receipt-wuzhong.webp`，由 `real/receipt.jpg` 重裁，去掉顶部打印时间与底部二维码；
+  - 花木樱花：`real/operator.webp`（花木_商户使用AI识别秤 裁切，原误用于高陵）。
+- 屏 12 大屏使用 `art/ch3-screen-status.webp`（故障 / 待更新大屏），未生成时回退为 `supplied/data-screen.webp`（智慧大屏 水彩重绘）；屏 14 双语提示用 `supplied/service-scale.webp`。
+- 屏 08 时间线四个槽位 `tl-2016/2021/2023/2026` 与屏 05 全景槽位 `panorama-25d`、拖拽物 `art-chive` 的提示词见 `content/art-prompts.md`。
+- 2026-12-27 外部工具生成插图全部到位（`public/assets/img/art/`，由 PNG 转 WebP 并保留透明底）：`panorama-25d.webp`（数字化菜场全景）、`tl-2016.webp`（自助售菜柜）、`tl-2021.webp`（智能秤 + 溯源大屏）、`tl-2023.webp`（明亮的示范性菜场通道，源文件名为 `2026深化期.png`）、`tl-2026.webp`（电子价签 + AI 识别秤 + 手机支付近景，源文件名为 `2023示范期.png`）、`ch3-screen-status.webp`（故障 / 待更新大屏）、`art-chive.webp`（一把韭菜）。均为示意插画，不代表具体菜场实景；屏 05 六个热点坐标已按新全景图重新校准。
 - 旧站 `real/bigscreen.jpg`、`real/complaint.jpg` 等含个人姓名/客诉内容，本轮不再上线使用。
 - 网络参考图（重构版资料 2/3/4/7/8/10/11）版权未核，仅作重绘参考，未上线。

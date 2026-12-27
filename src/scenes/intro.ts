@@ -83,7 +83,7 @@ export const compareScene = {
           <img src="/assets/img/supplied/vendor-weighing.webp" alt="菜摊老板、电子秤与菜篮" id="cmpBeforeImg" />
         </div>
         <div class="cmp__layer cmp__after" id="cmpAfter">
-          ${artSlot('panorama-25d', '16/9', '2.5D 数字化菜场全景：进货登记、快检、摊位电子秤、后台、入口大屏、电子价目表（16:9，≥3200px）', 'art-slot--fill', '数字化智慧菜场全景')}
+          ${artSlot('panorama-25d', '16/9', '2.5D 数字化菜场全景：进货登记、快检、摊位电子秤、后台、入口大屏、电子价目表（16:9，≥3200px）', 'art-slot--fill', '数字化智慧菜场全景', '', true)}
         </div>
         <canvas class="cmp__fx" id="cmpFx" aria-hidden="true"></canvas>
       </div>
@@ -131,8 +131,8 @@ export const compareScene = {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       if (!w || !h) return 0;
-      canvas.width = w;
-      canvas.height = h;
+      fx.width = w;
+      fx.height = h;
       const hasAfter = afterSlot.classList.contains('has-img') && afterImg.naturalWidth > 0;
       const hasBefore = beforeImg.naturalWidth > 0;
       if (!hasAfter || !hasBefore) return 0;
@@ -175,7 +175,7 @@ export const compareScene = {
         }
       }
       if (!pts.length) return 0;
-      const ctx = canvas.getContext('2d')!;
+      const ctx = fx.getContext('2d')!;
       const t0 = performance.now();
       const dur = 950;
       const tick = (now: number) => {
