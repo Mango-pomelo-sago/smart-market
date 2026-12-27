@@ -248,13 +248,6 @@ function boot() {
     refreshTimer = window.setTimeout(refresh, 160);
   };
   window.addEventListener('load', refreshSoon);
-  document.addEventListener(
-    'load',
-    (e) => {
-      if ((e.target as HTMLElement)?.tagName === 'IMG') refreshSoon();
-    },
-    true
-  );
   if (document.fonts?.ready) document.fonts.ready.then(refreshSoon);
   window.setTimeout(refresh, 600);
   if ('ResizeObserver' in window) {

@@ -6,7 +6,7 @@ export const coverScene = {
   html: `
 <section class="spread spread--photo cover" id="s01" data-screen="s01" data-chapter="cover" data-frame="off">
   <figure class="photo-bg">
-    <img src="/assets/img/resp/produce-2000.webp" alt="菜场蔬果摊" fetchpriority="high" />
+    <img src="/assets/img/resp/produce-1440.webp" srcset="/assets/img/resp/produce-960.webp 960w, /assets/img/resp/produce-1440.webp 1440w, /assets/img/resp/produce-2000.webp 2000w" sizes="100vw" alt="菜场蔬果摊" fetchpriority="high" decoding="async" />
   </figure>
   <div class="photo-scrim"></div>
   <div class="cover__inner">
@@ -14,7 +14,7 @@ export const coverScene = {
     <h1 class="cover__title"><em>“智”</em>在菜场，<br /><em>“惠”</em>在何处？</h1>
   </div>
   <p class="cover__hint">向下滚动，从一块猪肉说起</p>
-  <img class="cover__basket" src="/assets/img/prints/market-basket.webp" alt="" aria-hidden="true" />
+  <img class="cover__basket" src="/assets/img/prints/market-basket.webp" alt="" aria-hidden="true" decoding="async" />
 </section>`,
   init() {},
 };

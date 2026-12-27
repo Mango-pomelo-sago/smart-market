@@ -143,14 +143,14 @@ export const endingAdvice = {
       ${ADVICE.map(
         (a, i) => `
       <div class="ad__card">
-        <img src="${ADVICE_ICONS[i]}" alt="" aria-hidden="true" />
+        <img src="${ADVICE_ICONS[i]}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div><b>${String(i + 1).padStart(2, '0')} · ${a.title}</b><p>${a.text}</p></div>
       </div>`
       ).join('')}
     </div>
     <div class="ad__closing">
       <p>${breakTitle('说到底，菜场里的屏幕和电子秤，只有对准了买菜的人，|才算真正完成了“智慧化”。')}</p>
-      <img src="/assets/img/supplied/vegetables-2.webp" alt="" aria-hidden="true" />
+      <img src="/assets/img/supplied/vegetables-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </div>
   </div>
 </section>`,

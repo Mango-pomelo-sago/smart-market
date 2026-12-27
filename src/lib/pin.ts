@@ -62,7 +62,6 @@ export function setupPin(section: HTMLElement, steps: number, onChange: (i: numb
         });
       }
       showStep(0, true);
-      requestAnimationFrame(() => ScrollTrigger.refresh());
     }
   };
 

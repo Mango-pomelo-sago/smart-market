@@ -100,11 +100,11 @@ const stepsHtml = [
         <div class="scale-ui" id="scaleUi">
           <div class="scale-ui__left">
             <div class="scale-ui__display" id="scaleDisp">0.000 kg</div>
-            <img class="scale-ui__img" src="/assets/img/supplied/smart-scale.webp" alt="水彩电子秤" />
+            <img class="scale-ui__img" src="/assets/img/supplied/smart-scale.webp" alt="水彩电子秤" loading="lazy" decoding="async" />
             <div class="scale-ui__dish" id="scaleDish"></div>
             <div class="scale-ui__chive" id="chive">
               ${artSlot('art-chive', '1/1', '一把韭菜', 'art-chive', '', '', true)}
-              <img src="/assets/img/prints/price-greens.webp" alt="一把韭菜" id="chiveFallback" />
+              <img src="/assets/img/prints/price-greens.webp" alt="一把韭菜" id="chiveFallback" loading="lazy" decoding="async" />
             </div>
           </div>
           <div class="scale-ui__right">
@@ -173,7 +173,7 @@ const stepsHtml = [
     visual: `
       <div class="pn__panel pn__panel--plain" style="width:100%">
         <div class="bs">
-          <img src="/assets/img/supplied/data-screen.webp" alt="水彩风格的数字大屏" />
+          <img src="/assets/img/supplied/data-screen.webp" alt="水彩风格的数字大屏" loading="lazy" decoding="async" />
           <div class="bs__chips"><span>交易统计</span><span>菜价走势</span><span>检测公示</span><span>热销排行</span></div>
         </div>
       </div>`,
@@ -185,7 +185,7 @@ const stepsHtml = [
     visual: `
       <div class="pn__panel pn__panel--plain" style="width:100%">
         <div class="pt">
-          <img src="/assets/img/supplied/price-screen.webp" alt="水彩风格的今日菜价屏" />
+          <img src="/assets/img/supplied/price-screen.webp" alt="水彩风格的今日菜价屏" loading="lazy" decoding="async" />
           <span class="pt__sync">后台同步 → 摊位价签</span>
           <div class="pt__glow" aria-hidden="true"></div>
         </div>
@@ -198,7 +198,7 @@ const stepsHtml = [
     visual: `
       <div class="pn__panel pn__panel--plain" style="width:100%;height:100%">
         <div class="rc">
-          <div class="rc__slot"><img src="/assets/img/supplied/receipt.webp" alt="水彩风格的小票，带溯源二维码" /></div>
+          <div class="rc__slot"><img src="/assets/img/supplied/receipt.webp" alt="水彩风格的小票，带溯源二维码" loading="lazy" decoding="async" /></div>
           <div class="rc__copy">
             <p>小票上关联着交易记录；扫一扫二维码，就能查询商品来源。</p>
             <a class="cta-btn rc__btn" href="#s06" data-goto="#s06">扫一扫，看看这块猪肉从哪里来</a>
@@ -237,7 +237,7 @@ export const ch1Panorama = {
             <p>${s.copy}</p>
           </div>
           <div class="pn__visual">
-            ${pnBg(i)}
+            ${i === 0 ? pnBg(i) : ''}
             ${s.visual}
           </div>
         </div>`
@@ -270,9 +270,15 @@ export const ch1Panorama = {
         img.addEventListener('error', () => window.setTimeout(mark, 0));
       }
     });
+    const panoBg = $('.pn__bg', section) as HTMLElement | null;
     const railBtns = $$('#pnRail button', section);
     let handle: ReturnType<typeof setupPin>;
     handle = setupPin(section, 7, (i) => {
+      if (panoBg) {
+        const visual = $(`.pn__step[data-step="${i}"] .pn__visual`, section);
+        if (visual && panoBg.parentElement !== visual) visual.prepend(panoBg);
+        $$('.pn__hot', section).forEach((h) => h.classList.toggle('is-on', Number(h.dataset.hot) === i));
+      }
       railBtns.forEach((b) => b.classList.toggle('is-on', Number(b.dataset.go) === i));
       const flowRows = $$('#flow2 .flow2__row', section);
       if (i >= 1) flowRows.forEach((r) => r.classList.add('is-lit'));
@@ -410,7 +416,7 @@ export const ch1Trace = {
       </div>
       <div class="tr__visual">
         <div class="tr__phone" id="trPhone">
-          <img src="/assets/img/new/trace-pork.webp" alt="肋排溯源页：售卖店铺 高陵-五丰上食；生产商/屠宰场 上海五丰上食食品有限公司" />
+          <img src="/assets/img/new/trace-pork.webp" alt="肋排溯源页：售卖店铺 高陵-五丰上食；生产商/屠宰场 上海五丰上食食品有限公司" loading="lazy" decoding="async" />
           <div class="tr__scan" aria-hidden="true"></div>
         </div>
         <div class="tr__paths">
@@ -422,7 +428,7 @@ export const ch1Trace = {
             <h4>水果 <span>→ 批发市场</span></h4>
             <div class="tr__nodes"><span>乌中市集 102 摊位</span><i>→</i><span>供应商（三沪南路 2000 号）</span><i>×</i><span class="stop">止步</span></div>
           </div>
-          <img class="tr__fruit" src="/assets/img/new/trace-fruit.webp" alt="乌中市集水果溯源页（已打码）：供应商、集市、摊位信息" />
+          <img class="tr__fruit" src="/assets/img/new/trace-fruit.webp" alt="乌中市集水果溯源页（已打码）：供应商、集市、摊位信息" loading="lazy" decoding="async" />
         </div>
       </div>
       <div class="tr__end">

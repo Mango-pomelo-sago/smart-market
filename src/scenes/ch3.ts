@@ -196,7 +196,7 @@ export const ch3Scale = {
                 </div>`
                   )
                   .join('')}
-                <img class="scale-photo" src="/assets/img/supplied/service-scale.webp" alt="双语标注的电子秤（水彩）" />
+                <img class="scale-photo" src="/assets/img/supplied/service-scale.webp" alt="双语标注的电子秤（水彩）" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>

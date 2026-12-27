@@ -1,5 +1,11 @@
 import { breakTitle } from '../lib/break';
 
+function respSet(src: string) {
+  const m = src.match(/^(.*)-2000\.webp$/);
+  if (!m) return '';
+  return `srcset="${m[1]}-960.webp 960w, ${m[1]}-1440.webp 1440w, ${src} 2000w" sizes="100vw"`;
+}
+
 export function actCover(opts: {
   id: string;
   no: string;
@@ -14,7 +20,7 @@ export function actCover(opts: {
   return `
 <section class="spread spread--photo act-cover ${opts.tone || ''}" id="${opts.id}" data-screen="${opts.id}" data-chapter="${opts.chapter}" data-frame="off">
   <figure class="photo-bg">
-    <img src="${opts.img}" alt="" ${opts.imgPos ? `style="object-position:${opts.imgPos}"` : ''} />
+    <img src="${opts.img}" ${respSet(opts.img)} alt="" loading="lazy" decoding="async" ${opts.imgPos ? `style="object-position:${opts.imgPos}"` : ''} />
   </figure>
   <div class="photo-scrim photo-scrim--act"></div>
   <div class="cover__inner">

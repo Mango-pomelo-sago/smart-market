@@ -397,7 +397,7 @@ export const ch2Markets = {
         ${VISITED_MARKETS.map((m, i) => {
           const contain = m.fit === 'contain';
           const vars = `--fit:${m.fit};--pos:${m.pos};background:${m.mat === 'dark' ? '#0c1620' : 'var(--paper)'};${contain ? '--ix:7%;--iy:6%;--iw:86%;--ih:82%;' : ''}`;
-          return `<img src="${m.photo}" alt="${m.alt}" class="${i === 0 ? 'is-on' : ''}" style="${vars}" data-mk="${m.key}" />`;
+          return `<img ${i === 0 ? `src="${m.photo}"` : `data-src="${m.photo}"`} alt="${m.alt}" class="${i === 0 ? 'is-on' : ''}" style="${vars}" data-mk="${m.key}" loading="lazy" decoding="async" />`;
         }).join('')}
         <div class="mk__photo-cap"><span id="mkCapName">${VISITED_MARKETS[0].name}</span><span id="mkCapMeta">${VISITED_MARKETS[0].district} · ${VISITED_MARKETS[0].address}</span></div>
       </div>
@@ -444,6 +444,8 @@ export const ch2Markets = {
     });
     const select = (key: string) => {
       const m = VISITED_MARKETS.find((x) => x.key === key) || VISITED_MARKETS[0];
+      const target = imgs.find((img) => img.dataset.mk === key);
+      if (target && !target.getAttribute('src')) target.src = target.dataset.src || '';
       imgs.forEach((img) => img.classList.toggle('is-on', img.dataset.mk === key));
       tabs.forEach((b) => {
         const on = b.dataset.mk === key;

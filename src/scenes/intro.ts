@@ -80,7 +80,7 @@ export const compareScene = {
     <div class="cmp__stage" id="cmpStage">
       <div class="cmp__canvas" id="cmpCanvas">
         <div class="cmp__layer cmp__before" id="cmpBefore">
-          <img src="/assets/img/supplied/vendor-weighing.webp" alt="菜摊老板、电子秤与菜篮" id="cmpBeforeImg" />
+          <img src="/assets/img/supplied/vendor-weighing.webp" alt="菜摊老板、电子秤与菜篮" id="cmpBeforeImg" loading="lazy" decoding="async" />
         </div>
         <div class="cmp__layer cmp__after" id="cmpAfter">
           ${artSlot('panorama-25d', '16/9', '2.5D 数字化菜场全景：进货登记、快检、摊位电子秤、后台、入口大屏、电子价目表（16:9，≥3200px）', 'art-slot--fill', '数字化智慧菜场全景', '', true)}
