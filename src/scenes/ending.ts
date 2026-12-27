@@ -105,7 +105,22 @@ export const endingQuiz = {
       result.className = 'qz__result is-off';
       result.textContent = `和上海规则相比：${parts.join('，')}（整体差异 ${tv.toFixed(0)} 分）。对照线下访谈，真如高陵的受访者最看重菜品（60%）与环境（30%）；在上海规则里，“光线明亮、通风良好、环境整洁”占 3 分，“信息化明码标价”占 2 分。`;
     };
-    inputs.forEach((inp) => inp.addEventListener('input', () => { sync(); if (revealed) compare(); }));
+    inputs.forEach((inp, changed) => inp.addEventListener('input', () => {
+      const vals = read();
+      let over = vals.reduce((a, b) => a + b, 0) - 100;
+      if (over > 0) {
+        for (let k = inputs.length - 1; k >= 0 && over > 0; k--) {
+          if (k === changed) continue;
+          const take = Math.min(vals[k], over);
+          vals[k] -= take;
+          over -= take;
+        }
+        if (over > 0) vals[changed] = Math.max(0, vals[changed] - over);
+        vals.forEach((v, k) => (inputs[k].value = String(v)));
+      }
+      sync();
+      if (revealed) compare();
+    }));
     $('#qzCompare', root)?.addEventListener('click', compare);
     $('#qzOfficial', root)?.addEventListener('click', () => {
       inputs.forEach((inp, i) => (inp.value = String(WEIGHTS[i].score)));
@@ -149,6 +164,7 @@ export const endingAdvice = {
       ).join('')}
     </div>
     <div class="ad__closing">
+      <img class="ad__scene" src="/assets/img/prologue/screen-scene.webp" alt="" loading="lazy" decoding="async" />
       <p>${breakTitle('说到底，菜场里的屏幕和电子秤，只有对准了买菜的人，|才算真正完成了“智慧化”。')}</p>
       <img src="/assets/img/supplied/vegetables-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
     </div>
@@ -170,7 +186,6 @@ export const endingSources = {
       <div class="s-head__main">
         <span class="spread__no spread__no--light">23</span>
         <div class="s-head__title">
-          <p class="kicker" style="color:var(--lime)">数据与来源</p>
           <h2 class="title title--light">数据与图片来源</h2>
         </div>
       </div>
@@ -179,7 +194,7 @@ export const endingSources = {
     <div class="src">
       ${SOURCES.map(
         (g, i) => `
-      <details ${i === 0 ? 'open' : ''}>
+      <details>
         <summary>${g.group}</summary>
         <ul>${g.items
           .map((it) => `<li>${it.url ? `<a href="${it.url}" target="_blank" rel="noopener">${it.name}</a>` : it.name}</li>`)

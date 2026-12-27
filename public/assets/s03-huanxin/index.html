@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3efdf">
+<title>菜场焕新 · 从旧日烟火到智慧日常</title>
+<style>@font-face{font-family:Taohuayuan;src:url("/assets/fonts/taohuayuan-heading.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light;--paper:#eee8d5;--ink:#263f32;--plate-image:none}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;width:100%;background:var(--paper)}
+body{min-height:100svh;display:grid;place-items:center;font-family:Taohuayuan,"Kaiti SC",KaiTi,cursive;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;font-weight:400;cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{cursor:wait}button:focus-visible{outline:3px dashed #cf8c3b;outline-offset:5px}button[hidden]{display:none!important}
+.page{width:100%;max-width:calc(100svh * 16 / 9);position:relative}.experience{width:100%}
+.stage{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;overflow:hidden;background:#25392c;touch-action:pan-y;container-type:inline-size}
+.scene,.particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.scene{object-fit:cover;user-select:none}.new-scene,.particles{opacity:0}
+.new-scene{transform-origin:50% 50%;will-change:transform}.scene-extra{opacity:0;transform:scale(.9);transform-origin:50% 50%;will-change:opacity,transform}.dashboard-scene{z-index:1}.office-scene{z-index:2}
+.paper{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:.45em;color:var(--ink);padding:.1em .85em .2em;border:0;background:none;white-space:nowrap;line-height:1.1;text-decoration:none}
+.paper:before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--plate-image);background-repeat:no-repeat;background-size:var(--plate-size);background-position:var(--plate-position);pointer-events:none;filter:drop-shadow(0 3px 2px #24352c22)}
+.plate-cream{--plate-size:111.95876288659794% 952.6315789473686%;--plate-position:51.724137931034484% 10.802469135802468%;}
+.plate-orange{--plate-size:111.95876288659794% 916.4556962025317%;--plate-position:51.724137931034484% 26.976744186046513%;color:#fff4d7}
+.plate-green{--plate-size:111.95876288659794% 965.3333333333334%;--plate-position:51.724137931034484% 91.1402157164869%;color:#faf1d1}
+.plate-bordered{--plate-size:111.95876288659794% 958.9403973509933%;--plate-position:51.724137931034484% 75.32767925983038%;}
+.scene-label{position:absolute;left:2.5%;top:3.4%;z-index:3;width:clamp(154px,20cqw,310px);aspect-ratio:6.1;font-size:clamp(15px,1.65cqw,27px);letter-spacing:.04em;transform:rotate(-1deg);padding-left:1.05em}
+.scene-label.new{transform:rotate(-.5deg)}
+.cta-wrap{position:absolute;z-index:4;bottom:8%;left:50%;transform:translateX(-50%);transition:opacity .24s,translate .24s}.cta-wrap.hidden{opacity:0;translate:0 8px;pointer-events:none}
+.cta{width:clamp(230px,30cqw,470px);aspect-ratio:6.1;min-height:44px;font-size:clamp(17px,2.1cqw,34px);letter-spacing:.03em;transition:transform .25s,filter .25s}
+.cta svg{width:.78em;height:.78em;fill:none;stroke:currentColor;stroke-width:1.9;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round}
+.cta:hover:not(:disabled){transform:translateY(-4px) rotate(-1deg);filter:brightness(1.05)}.cta:active:not(:disabled){transform:translateY(-1px) scale(.98)}
+.scene-actions{position:absolute;z-index:4;right:2.4%;bottom:3.3%;display:flex;gap:13px;align-items:center;transition:opacity .2s}.scene-actions button{width:clamp(128px,15cqw,230px);aspect-ratio:5.9;min-height:40px;font-size:clamp(14px,1.45cqw,24px);transition:transform .2s}
+.scene-actions button:hover:not(:disabled){transform:translateY(-3px) rotate(-1deg)}.stage.is-busy .scene-actions{opacity:0;pointer-events:none}
+.spotlight-layer{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0}.spotlight-layer[hidden]{display:none}.spotlight-mask{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.device-art{position:absolute;left:55%;top:4%;width:38%;height:69%;opacity:0;isolation:isolate;transform:translateY(10px) rotate(1deg);will-change:opacity,transform}
+.device-art[data-device="prices"]{left:5%;top:22%;width:59%;height:47%}
+.device-art[data-device="dashboard"],.device-art[data-device="platform"]{left:62%;top:45%;width:33%;height:40%}
+.device-art[data-device="platform"]{left:63%;top:47%;width:32%;height:35%}
+.device-illustration{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 11px 15px #0005);user-select:none}
+.device-art[data-device="scale"] .price-illustration,.device-art[data-device="prices"] .scale-illustration{display:none}
+.device-art[data-device="dashboard"] .device-illustration:not(.dashboard-illustration),.device-art[data-device="platform"] .device-illustration:not(.platform-illustration){display:none}
+.device-art[data-device="scale"] .dashboard-illustration,.device-art[data-device="scale"] .platform-illustration,.device-art[data-device="prices"] .dashboard-illustration,.device-art[data-device="prices"] .platform-illustration{display:none}
+.device-art-aura{position:absolute;inset:9% 5%;z-index:-1;border:1px dashed #f6e5ac35;border-radius:50%;background:radial-gradient(ellipse,#f7e4a916,transparent 72%);transform:rotate(-8deg)}
+.device-art[data-device="prices"] .device-art-aura{inset:3% 0;border-radius:10% 6% 12% 8%;border-style:solid;transform:rotate(-3deg);background:#f7e4a90a}
+.device-art:before,.device-art:after{content:"";position:absolute;z-index:2;pointer-events:none}.device-art:before{width:10%;height:2.5%;left:11%;top:14%;background:#da9b58b3;transform:rotate(-29deg);clip-path:polygon(0 8%,95% 0,100% 93%,4% 100%)}.device-art:after{width:3%;aspect-ratio:1;right:2%;bottom:20%;border:1.8px solid #efcf8da1;transform:rotate(45deg)}
+.device-sparks{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#e5ba70;stroke-width:2.5;stroke-linecap:round;opacity:.85}
+.spotlight-caption{position:absolute;left:49%;top:76%;width:47.5%;aspect-ratio:6.4;margin:0;padding:.12em .65em .22em;color:#263f32;font-family:Taohuayuan,"Kaiti SC",KaiTi,cursive;font-size:clamp(17px,4.3cqw,76px);font-weight:400;line-height:1.2;letter-spacing:.035em;white-space:nowrap;opacity:0;text-shadow:none;transform:rotate(-.7deg)}
+.spotlight-caption:before{filter:drop-shadow(0 5px 5px #0004)}.spotlight-caption.plate-orange{color:#fff2d1;transform:rotate(.6deg)}
+.spotlight-caption.is-typing:after{content:"";display:inline-block;vertical-align:-.04em;width:2px;height:.83em;flex-shrink:0;background:currentColor;margin-left:.07em;animation:typing-caret .85s steps(1,end) infinite}
+.stage.is-touring .scene-actions{opacity:0;pointer-events:none}.scene-label{transition:opacity .45s}.stage.is-touring .scene-label{opacity:0}
+@keyframes typing-caret{0%,45%{opacity:1}46%,100%{opacity:0}}
+.loading{position:absolute;inset:0;z-index:9;background:#253c32ee;display:grid;place-items:center;color:#f4ead1;font-size:clamp(17px,2cqw,29px);letter-spacing:.05em}.loading[hidden]{display:none}.load-inner{text-align:center}.load-ring{width:28px;height:28px;margin:0 auto 16px;border:1px solid #f5efd933;border-top-color:#e6c687;border-radius:50%;animation:spin 1.2s linear infinite}.load-error button{display:block;margin:15px auto 0;border:1px solid #d9c69a;background:#f3efdf;color:#253e32;padding:9px 18px;font:inherit}.sr-only{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.scene-label{top:4%;left:3%;width:146px;font-size:15px;aspect-ratio:5.8}.cta-wrap{bottom:8%}.cta{width:240px;font-size:18px;min-height:44px}.scene-actions{gap:6px;right:3%;bottom:4%}.scene-actions button{width:132px;min-height:39px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <section class="experience" aria-label="新旧菜场交互对比">
+    <div class="stage" id="stage" aria-busy="false" tabindex="-1">
+      <img class="scene old-scene" id="oldImage" src="./old-market.webp" alt="改造前的旧菜场：斑驳的立柱、老式棚顶和台秤，两侧摆放着蔬菜。" draggable="false" aria-hidden="false" style="opacity: 1;">
+      <img class="scene new-scene" id="newImage" src="./new-market.webp" alt="改造后的智慧菜场：明亮棚顶、整洁地面、分类陈列的蔬菜、电子秤和电子价目大屏。" draggable="false" aria-hidden="true" style="opacity: 0;">
+      <img class="scene scene-extra dashboard-scene" id="dashboardScene" src="./dashboard-scene.webp" alt="菜场入口，群众围着智慧数据大屏指着屏幕交流。" draggable="false" aria-hidden="true">
+      <img class="scene scene-extra office-scene" id="officeScene" src="./office-scene.webp" alt="办公室内，管理人员操作电脑上的智慧管理平台。" draggable="false" aria-hidden="true">
+      <img id="plateImage" src="./caption-plates.webp" alt="" hidden="">
+      <canvas class="particles" id="particles" aria-hidden="true" width="1756" height="988"></canvas>
+      <div class="paper plate-cream scene-label" id="sceneLabel"><span id="labelText">改造前 · 旧菜场</span></div>
+      <div class="cta-wrap" id="ctaWrap"><button class="paper plate-orange cta" id="transformButton" type="button"><span>点击查看智慧菜场</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg></button></div>
+      <div class="scene-actions"><button class="paper plate-green" id="backButton" type="button" hidden="">返回旧菜场</button><button class="paper plate-bordered" id="replayButton" type="button" hidden="">重播焕新</button></div>
+      <div class="spotlight-layer" id="spotlightLayer" hidden="" aria-hidden="true">
+        <svg class="spotlight-mask" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="spotlightFeather" x="-15%" y="-15%" width="130%" height="130%"><fegaussianblur stdDeviation="4"></fegaussianblur></filter>
+            <mask id="marketSpotlightMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941" style="mask-type:luminance">
+              <rect width="1672" height="941" fill="white"></rect>
+              <circle id="spotlightHole" cx="415" cy="547" r="156" fill="black" filter="url(#spotlightFeather)"></circle>
+            </mask>
+          </defs>
+          <rect width="1672" height="941" fill="#07170f" fill-opacity=".8" mask="url(#marketSpotlightMask)"></rect>
+          <circle id="spotlightHalo" cx="415" cy="547" r="164" fill="none" stroke="#fff0be" stroke-width="1" opacity=".22"></circle>
+          <circle id="spotlightRing" cx="415" cy="547" r="156" fill="none" stroke="#fff0be" stroke-width="1.5" opacity=".77"></circle>
+          <path id="deviceConnector" d="M579 547 C710 547 725 375 900 375" fill="none" stroke="#f5dfa0" stroke-width="1.6" stroke-dasharray="4 9" opacity="0"></path>
+        </svg>
+        <div class="device-art" id="deviceArt" data-device="scale" aria-hidden="true">
+          <div class="device-art-aura"></div>
+          <img class="device-illustration scale-illustration" id="scaleArt" src="./scale-art.webp" alt="" draggable="false">
+          <img class="device-illustration price-illustration" id="priceArt" src="./price-art.webp" alt="" draggable="false">
+          <img class="device-illustration dashboard-illustration" id="dashboardArt" src="./dashboard-art.webp" alt="" draggable="false">
+          <img class="device-illustration platform-illustration" id="platformArt" src="./platform-art.webp" alt="" draggable="false">
+          <svg class="device-sparks" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true"><path d="M520 65l13-17m3 28l23-4m-38 18l13 11M45 470l-16-4m25 23l-9 17"></path></svg>
+        </div>
+        <p class="paper plate-cream spotlight-caption" id="spotlightCaption"><span id="spotlightName"></span></p>
+      </div>
+      <div class="loading" id="loading" hidden=""><div class="load-inner"><div class="load-ring"></div><span>正在载入菜场…</span></div></div>
+    </div>
+    <p class="sr-only" id="liveStatus" role="status" aria-live="polite">当前是改造前的旧菜场，可点击查看智慧菜场。</p>
+  </section>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const stage=$('stage'),canvas=$('particles'),oldImage=$('oldImage'),newImage=$('newImage');
+const plateImage=$('plateImage');
+// Keep the CSS variable short: browsers limit very large custom-property values.
+const plateURL=plateImage.src;
+document.documentElement.style.setProperty('--plate-image','url("'+plateURL+'")');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let renderer=null,current=0,busy=false,loaded=false,animationId=0;
+const clamp=x=>Math.max(0,Math.min(1,x));
+const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+function hash(i){const n=Math.sin(i*127.1+311.7)*43758.5453123;return n-Math.floor(n)}
+
+// Automatic device tour: overview, scale, a continuous move, then price display.
+// Coordinates are in the original illustration's 1672 x 941 reference frame.
+const spotlightLayer=$('spotlightLayer'),spotlightCaption=$('spotlightCaption'),spotlightName=$('spotlightName');
+const deviceArt=$('deviceArt'),deviceConnector=$('deviceConnector');
+const focusTargets=[{cx:415,cy:547,r:156,name:'①智能电子秤',device:'scale',left:49,top:76,width:47.5,connector:'M579 547 C710 547 725 375 900 375'},{cx:1316,cy:291,r:190,name:'②实时电子价目表',device:'prices',left:5.5,top:74.5,width:62,connector:'M1118 291 C1075 291 1110 430 1040 430'}];
+const screenTargets=[{cx:710,cy:320,r:270,name:'智慧数据大屏',device:'dashboard',left:60,top:78,width:37,connector:'M965 380 C1050 400 1090 510 1160 540'},{cx:650,cy:345,r:285,name:'智慧管理平台',device:'platform',left:59,top:79,width:38,connector:'M920 390 C1000 410 1070 510 1160 550'}];
+const dashboardScene=$('dashboardScene'),officeScene=$('officeScene');
+function setScene(scene,opacity,scale){scene.style.opacity=opacity;scene.style.transform='scale('+scale+')';scene.setAttribute('aria-hidden',String(opacity<.99))}
+function resetExtraScenes(){newImage.style.transform='scale(1)';setScene(dashboardScene,0,.9);setScene(officeScene,0,.9)}
+let tourFrame=0,tourState={active:false,phase:'idle',name:'',cx:415,cy:547,r:156};
+function placeSpotlight(cx,cy,r){
+ tourState.cx=cx;tourState.cy=cy;tourState.r=r;
+ for(const id of ['spotlightHole','spotlightRing','spotlightHalo']){const circle=$(id);circle.setAttribute('cx',cx.toFixed(2));circle.setAttribute('cy',cy.toFixed(2));circle.setAttribute('r',(r+(id==='spotlightHalo'?8:0)).toFixed(2))}
+}
+function setTourCaption(target,elapsed,interval,opacity=1){
+ const characters=Array.from(target.name),count=interval?Math.floor(Math.max(0,elapsed)/interval):characters.length;
+ const text=elapsed<0?'':characters.slice(0,Math.min(characters.length,count)).join('');
+ if(spotlightName.textContent!==text)spotlightName.textContent=text;
+ tourState.name=text;spotlightCaption.style.left=target.left+'%';spotlightCaption.style.top=target.top+'%';spotlightCaption.style.width=target.width+'%';spotlightCaption.style.opacity=text?opacity:0;
+ spotlightCaption.classList.toggle('plate-cream',target.device==='scale'||target.device==='dashboard');spotlightCaption.classList.toggle('plate-orange',target.device==='prices'||target.device==='platform');
+ spotlightCaption.classList.toggle('is-typing',elapsed>=0&&count<characters.length);
+}
+function setDeviceArt(target,opacity){
+ if(deviceArt.dataset.device!==target.device){deviceArt.dataset.device=target.device;deviceConnector.setAttribute('d',target.connector)}
+ deviceArt.style.opacity=opacity;deviceArt.style.transform='translateY('+((1-opacity)*12).toFixed(2)+'px) rotate('+(target.device==='scale'?1:-1)+'deg)';
+ deviceConnector.style.opacity=opacity*.62;
+}
+function stopFocusTour(){
+ cancelAnimationFrame(tourFrame);tourFrame=0;tourState.active=false;tourState.phase='idle';tourState.name='';
+ spotlightLayer.hidden=true;spotlightLayer.style.opacity=0;spotlightName.textContent='';spotlightCaption.classList.remove('is-typing');
+ deviceArt.style.opacity=0;deviceConnector.style.opacity=0;
+ resetExtraScenes();
+ stage.classList.remove('is-touring');$('backButton').disabled=busy;$('replayButton').disabled=busy||!loaded;
+}
+function startFocusTour(){
+ stopFocusTour();
+ if(current!==1)return;
+ const quiet=reducedMotion.matches,first=focusTargets[0],second=focusTargets[1],third=screenTargets[0],fourth=screenTargets[1];
+ const overview=0,enter=quiet?160:420,interval=quiet?0:110;
+ const firstBegin=overview+enter+60;
+ const firstEnd=firstBegin+Array.from(first.name).length*interval+1200;
+ const moveEnd=firstEnd+(quiet?200:900);
+ const secondBegin=moveEnd+80;
+ const secondEnd=secondBegin+Array.from(second.name).length*interval+1450;
+ const dashZoomEnd=secondEnd+(quiet?240:650);
+ const dashBegin=dashZoomEnd+180;
+ const dashEnd=dashBegin+Array.from(third.name).length*interval+1150;
+ const officeZoomEnd=dashEnd+(quiet?240:650);
+ const officeBegin=officeZoomEnd+180;
+ const officeEnd=officeBegin+Array.from(fourth.name).length*interval+1300;
+ const finish=officeEnd+(quiet?250:420);
+ const started=performance.now();let announcedFirst=false,announcedSecond=false;
+ tourState.active=true;tourState.phase=overview?'panorama':'enter';stage.classList.add('is-touring');
+ $('backButton').disabled=true;$('replayButton').disabled=true;
+ spotlightLayer.hidden=false;spotlightLayer.style.opacity=0;placeSpotlight(first.cx,first.cy,first.r);
+ setDeviceArt(first,0);
+ function frame(now){
+  const elapsed=now-started;
+  if(elapsed<overview){tourState.phase='panorama';spotlightLayer.style.opacity=0}
+  else{
+   spotlightLayer.style.opacity=smooth((elapsed-overview)/enter);
+   if(elapsed<firstEnd){
+    tourState.phase=elapsed<overview+enter?'enter':'scale';placeSpotlight(first.cx,first.cy,first.r);
+    setDeviceArt(first,smooth((elapsed-overview)/300)*(1-smooth((elapsed-(firstEnd-260))/260)));
+    setTourCaption(first,elapsed-firstBegin,interval,1-smooth((elapsed-(firstEnd-260))/260));
+   }else if(elapsed<moveEnd){
+    tourState.phase='moving';spotlightCaption.style.opacity=0;spotlightCaption.classList.remove('is-typing');spotlightName.textContent='';tourState.name='';
+    deviceArt.style.opacity=0;deviceConnector.style.opacity=0;
+    const t=clamp((elapsed-firstEnd)/(moveEnd-firstEnd));
+    const easing=quiet?(t<.5?0:1):(t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2);
+    placeSpotlight(first.cx+(second.cx-first.cx)*easing,first.cy+(second.cy-first.cy)*easing,first.r+(second.r-first.r)*easing);
+   }else if(elapsed<secondEnd){
+    tourState.phase='prices';placeSpotlight(second.cx,second.cy,second.r);
+    setDeviceArt(second,smooth((elapsed-moveEnd)/250)*(1-smooth((elapsed-(secondEnd-260))/260)));
+    setTourCaption(second,elapsed-secondBegin,interval,1-smooth((elapsed-(secondEnd-260))/260));
+   }else if(elapsed<dashZoomEnd){
+    tourState.phase='zoom-dashboard';
+    spotlightLayer.style.opacity=1-smooth((elapsed-secondEnd)/180);
+    deviceArt.style.opacity=0;spotlightCaption.style.opacity=0;
+    const t=smooth((elapsed-secondEnd)/(dashZoomEnd-secondEnd));
+    newImage.style.transform='scale('+(1+.16*t)+')';
+    setScene(dashboardScene,t,.9+.1*t);
+   }else if(elapsed<dashEnd){
+    tourState.phase='dashboard';setScene(dashboardScene,1,1);placeSpotlight(third.cx,third.cy,third.r);
+    spotlightLayer.style.opacity=smooth((elapsed-dashZoomEnd)/230);
+    setDeviceArt(third,smooth((elapsed-dashZoomEnd)/250)*(1-smooth((elapsed-(dashEnd-230))/230)));
+    setTourCaption(third,elapsed-dashBegin,interval,1-smooth((elapsed-(dashEnd-230))/230));
+   }else if(elapsed<officeZoomEnd){
+    tourState.phase='zoom-office';
+    spotlightLayer.style.opacity=1-smooth((elapsed-dashEnd)/180);
+    deviceArt.style.opacity=0;spotlightCaption.style.opacity=0;
+    const t=smooth((elapsed-dashEnd)/(officeZoomEnd-dashEnd));
+    setScene(dashboardScene,1,1+.14*t);
+    setScene(officeScene,t,.9+.1*t);
+   }else{
+    tourState.phase=elapsed<officeEnd?'platform':'exit';setScene(officeScene,1,1);placeSpotlight(fourth.cx,fourth.cy,fourth.r);
+    spotlightLayer.style.opacity=smooth((elapsed-officeZoomEnd)/230)*(1-smooth((elapsed-officeEnd)/(finish-officeEnd)));
+    setDeviceArt(fourth,smooth((elapsed-officeZoomEnd)/250)*(1-smooth((elapsed-(officeEnd-230))/230)));
+    setTourCaption(fourth,elapsed-officeBegin,interval,1-smooth((elapsed-(officeEnd-230))/230));
+   }
+   if(!announcedFirst&&elapsed>=firstBegin+Array.from(first.name).length*interval){announcedFirst=true;$('liveStatus').textContent=first.name}
+   if(!announcedSecond&&elapsed>=secondBegin+Array.from(second.name).length*interval){announcedSecond=true;$('liveStatus').textContent=second.name}
+  }
+  if(elapsed<finish&&current===1&&!busy){tourFrame=requestAnimationFrame(frame)}
+  else{
+   tourFrame=0;tourState.active=false;tourState.phase='complete';spotlightLayer.hidden=true;spotlightLayer.style.opacity=0;spotlightCaption.classList.remove('is-typing');
+   stage.classList.remove('is-touring');$('backButton').disabled=false;$('replayButton').disabled=false;
+   $('labelText').textContent='智慧管理平台';
+   $('liveStatus').textContent='已展示菜场数据大屏与智慧管理平台，画面停留在管理办公室。';
+   if(document.activeElement===stage)$('replayButton').focus({preventScroll:true});
+  }
+ }
+ tourFrame=requestAnimationFrame(frame);
+}
+
+// Each GPU particle is a tile sampled from the actual old/new illustration.
+// Positions scatter through a vortex, change texture in the cloud, then settle.
+function createWebGLRenderer(){
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false,preserveDrawingBuffer:false});
+ if(!gl)return null;
+ const vertex=`
+ precision highp float;
+ attribute vec2 a_uv; attribute vec4 a_random;
+ uniform vec2 u_resolution,u_pointer; uniform mediump vec2 u_grid;
+ uniform mediump float u_progress; uniform float u_pointScale;
+ varying mediump vec2 v_uv; varying mediump float v_rotation,v_scatter,v_alpha;
+ void main(){
+   float p=clamp(u_progress,0.,1.);
+   float delay=a_random.w*.065;
+   float q=clamp((p-delay)/(.935),0.,1.);
+   float launch=smoothstep(0.,.33,q);
+   float settle=smoothstep(.48,1.,q);
+   float scatter=launch*(1.-settle);
+   vec2 home=a_uv*u_resolution;
+   vec2 center=u_resolution*vec2(.5,.52);
+   vec2 rel=home-center;
+   float angle=(a_random.x-.5)*3.6+q*3.6;
+   mat2 rotation=mat2(cos(angle),-sin(angle),sin(angle),cos(angle));
+   vec2 drift=vec2(a_random.x-.5,a_random.y-.5)*u_resolution*vec2(.68,.68);
+   vec2 cloud=center+rotation*rel*.69+drift;
+   vec2 position=mix(home,cloud,scatter);
+   vec2 away=position-u_pointer*u_resolution;
+   float proximity=exp(-dot(away,away)/(u_resolution.x*u_resolution.x*.018));
+   position+=normalize(away+vec2(.1))*proximity*scatter*25.;
+   float floaty=sin(q*10.+a_random.z*6.2831)*scatter*8.;
+   position.y+=floaty;
+   gl_Position=vec4(position/u_resolution*2.-1.,0.,1.);
+   float size=u_resolution.x/u_grid.x;
+   float small=mix(.62,.98,a_random.z);
+   gl_PointSize=(size+1.1)*mix(1.,small,scatter)*u_pointScale;
+   v_uv=a_uv;
+   v_rotation=scatter*(a_random.z-.5)*5.;
+   v_scatter=scatter;
+   v_alpha=mix(1.,.94,scatter);
+ }`;
+ const fragment=`
+ precision mediump float;
+ uniform sampler2D u_old,u_new;
+ uniform mediump vec2 u_grid;
+ uniform mediump float u_progress;
+ varying mediump vec2 v_uv; varying mediump float v_rotation,v_scatter,v_alpha;
+ void main(){
+   vec2 local=vec2(gl_PointCoord.x,1.-gl_PointCoord.y)-.5;
+   float c=cos(v_rotation),s=sin(v_rotation);
+   local=mat2(c,-s,s,c)*local;
+   if(abs(local.x)>.5||abs(local.y)>.5)discard;
+   vec2 uv=clamp(v_uv+local/u_grid,vec2(0.),vec2(1.));
+   vec4 a=texture2D(u_old,uv),b=texture2D(u_new,uv);
+   float recolor=smoothstep(.27,.66,u_progress);
+   vec3 color=mix(a.rgb,b.rgb,recolor);
+   float light=sin(u_progress*3.14159)*.06*v_scatter;
+   gl_FragColor=vec4(color+vec3(light*.7,light,light*.55),v_alpha);
+ }`;
+ function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
+ const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+ const uniforms={};['resolution','grid','pointer','progress','pointScale','old','new'].forEach(n=>uniforms[n]=gl.getUniformLocation(program,'u_'+n));
+ const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+ const uv=gl.getAttribLocation(program,'a_uv'),random=gl.getAttribLocation(program,'a_random');
+ gl.enableVertexAttribArray(uv);gl.vertexAttribPointer(uv,2,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(random);gl.vertexAttribPointer(random,4,gl.FLOAT,false,24,8);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+ function texture(image,unit){const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return tex}
+ const textures=[texture(oldImage,0),texture(newImage,1)];
+ let cols=1,rows=1,count=0,pointer=[-.5,-.5],pointScale=1;
+ function resize(){const box=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.75);canvas.width=Math.round(box.width*dpr);canvas.height=Math.round(box.height*dpr);gl.viewport(0,0,canvas.width,canvas.height);cols=Math.max(24,Math.min(84,Math.round(box.width/19)));rows=Math.round(cols*canvas.height/canvas.width);count=cols*rows;const data=new Float32Array(count*6);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=y*cols+x,o=i*6;data[o]=(x+.5)/cols;data[o+1]=(y+.5)/rows;data[o+2]=hash(i+1);data[o+3]=hash(i+99);data[o+4]=hash(i+212);data[o+5]=hash(i+931)}gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);pointScale=1;gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);gl.uniform2f(uniforms.grid,cols,rows)}
+ resize();
+ return {type:'webgl',get count(){return count},resize,pointer(x,y){pointer=[x,1-y]},draw(p,from,to){gl.clear(gl.COLOR_BUFFER_BIT);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,textures[from]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,textures[to]);gl.uniform1i(uniforms.old,0);gl.uniform1i(uniforms.new,1);gl.uniform1f(uniforms.progress,p);gl.uniform1f(uniforms.pointScale,pointScale);gl.uniform2f(uniforms.pointer,...pointer);gl.drawArrays(gl.POINTS,0,count)}};
+}
+
+// Canvas fallback also uses actual image fragments, without a dependency.
+function createCanvasRenderer(){
+ let c=canvas,ctx=c.getContext('2d',{alpha:true});
+ if(!ctx){c=canvas.cloneNode(false);canvas.replaceWith(c);ctx=c.getContext('2d',{alpha:true})}
+ if(!ctx)return null;
+ const images=[oldImage,newImage];let tiles=[],cols=70,rows=40;
+ function resize(){const box=stage.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,1.25);c.width=Math.round(box.width*dpr);c.height=Math.round(box.height*dpr);cols=Math.min(70,Math.max(22,Math.round(box.width/23)));rows=Math.round(cols*c.height/c.width);tiles=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let i=y*cols+x;tiles.push({x,y,r:hash(i+1),s:hash(i+99),z:hash(i+212)})}}
+ resize();return {type:'canvas',element:c,get count(){return tiles.length},resize,pointer(){},draw(p,from,to){ctx.clearRect(0,0,c.width,c.height);const w=c.width/cols,h=c.height/rows;const spread=smooth(p/.33)*(1-smooth((p-.48)/.52)),mix=smooth((p-.27)/.39);for(const t of tiles){const x=t.x*w,y=t.y*h;const angle=(t.r-.5)*3.6+p*3.6,rx=x-c.width*.5,ry=y-c.height*.52;const cx=c.width*.5+(Math.cos(angle)*rx-Math.sin(angle)*ry)*.69+(t.r-.5)*c.width*.68,cy=c.height*.52+(Math.sin(angle)*rx+Math.cos(angle)*ry)*.69+(t.s-.5)*c.height*.68;const px=x+(cx-x)*spread,py=y+(cy-y)*spread,size=1-spread*(.08+t.z*.25);ctx.save();ctx.translate(px+w/2,py+h/2);ctx.rotate(spread*(t.z-.5)*5);const a=images[from],b=images[to];const sw=a.naturalWidth/cols,sh=a.naturalHeight/rows;ctx.globalAlpha=1;ctx.drawImage(a,t.x*sw,t.y*sh,sw,sh,-w*size/2,-h*size/2,w*size+1,h*size+1);if(mix){ctx.globalAlpha=mix;ctx.drawImage(b,t.x*b.naturalWidth/cols,t.y*b.naturalHeight/rows,b.naturalWidth/cols,b.naturalHeight/rows,-w*size/2,-h*size/2,w*size+1,h*size+1)}ctx.restore()}}};
+}
+let particleElement=canvas;
+function showImage(state){oldImage.style.opacity=state?0:1;newImage.style.opacity=state?1:0;oldImage.setAttribute('aria-hidden',String(Boolean(state)));newImage.setAttribute('aria-hidden',String(!state))}
+function updateUI(state){
+ current=state;showImage(state);
+ $('sceneLabel').classList.toggle('new',Boolean(state));
+ $('sceneLabel').classList.toggle('plate-cream',!state);
+ $('sceneLabel').classList.toggle('plate-green',Boolean(state));
+ $('labelText').textContent=state?'改造后 · 智慧菜场':'改造前 · 旧菜场';
+ $('ctaWrap').classList.toggle('hidden',Boolean(state));
+ $('transformButton').disabled=Boolean(state)||busy||!loaded;
+ $('backButton').hidden=!state;$('backButton').disabled=busy;
+ $('replayButton').hidden=!state;$('replayButton').disabled=busy||!loaded;
+ $('liveStatus').textContent=state?'改造完成：明亮棚顶、整齐蔬菜、干净地面、电子秤与电子价目屏。':'当前是改造前的旧菜场，可点击查看智慧菜场。';
+}
+function runTransition(to){
+ if(!loaded||busy||to===current)return;
+ stopFocusTour();
+ busy=true;stage.classList.add('is-busy');stage.setAttribute('aria-busy','true');$('transformButton').disabled=true;$('backButton').disabled=true;$('replayButton').disabled=true;$('ctaWrap').classList.add('hidden');$('liveStatus').textContent=to?'旧菜场正散成粒子，重新组成智慧菜场。':'正在返回旧菜场。';
+ const from=current;
+ const duration=reducedMotion.matches?240:(renderer?2600:450);
+ if(renderer&&!reducedMotion.matches){renderer.resize();renderer.draw(0,from,to);particleElement.style.opacity=1;oldImage.style.opacity=0;newImage.style.opacity=0}
+ const start=performance.now();
+ function frame(now){const p=clamp((now-start)/duration);
+   if(renderer&&!reducedMotion.matches){renderer.draw(p,from,to);const ending=smooth((p-.91)/.09);if(to)newImage.style.opacity=ending;else oldImage.style.opacity=ending;particleElement.style.opacity=1-ending}
+   else{oldImage.style.opacity=to?1-smooth(p):smooth(p);newImage.style.opacity=to?smooth(p):1-smooth(p)}
+   if(p<1){animationId=requestAnimationFrame(frame)}else{busy=false;stage.classList.remove('is-busy');stage.setAttribute('aria-busy','false');particleElement.style.opacity=0;updateUI(to);if(to){stage.focus({preventScroll:true});startFocusTour()}else $('transformButton').focus({preventScroll:true})}
+ }
+ animationId=requestAnimationFrame(frame);
+}
+$('transformButton').addEventListener('click',()=>runTransition(1));
+$('backButton').addEventListener('click',()=>runTransition(0));
+$('replayButton').addEventListener('click',()=>{if(busy||!loaded)return;stopFocusTour();updateUI(0);runTransition(1)});
+stage.addEventListener('pointermove',e=>{if(!renderer||!busy)return;const r=stage.getBoundingClientRect();renderer.pointer((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)});
+stage.addEventListener('pointerleave',()=>renderer?.pointer(-1,-1));
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();cancelAnimationFrame(animationId);stopFocusTour();renderer=null;busy=false;stage.classList.remove('is-busy');particleElement.style.opacity=0;stage.setAttribute('aria-busy','false');updateUI(current)});
+const observer=new ResizeObserver(()=>{if(renderer&&!busy)renderer.resize()});observer.observe(stage);
+function load(image){return new Promise((resolve,reject)=>{if(image.complete){image.naturalWidth?resolve():reject(new Error('image'));return}image.addEventListener('load',resolve,{once:true});image.addEventListener('error',reject,{once:true})})}
+Promise.all([load(oldImage),load(newImage),load(dashboardScene),load(officeScene),load(plateImage),load($('scaleArt')),load($('priceArt')),load($('dashboardArt')),load($('platformArt')),document.fonts.ready]).then(()=>{
+ try{renderer=createWebGLRenderer()}catch(error){console.warn('Particle renderer fallback:',error.message)}
+ if(!renderer){try{renderer=createCanvasRenderer();if(renderer?.element)particleElement=renderer.element}catch(error){console.warn('Static transition fallback:',error.message)}}
+ loaded=true;$('loading').hidden=true;stage.setAttribute('aria-busy','false');updateUI(0);
+ // Read-only diagnostics for checking offline/mobile rendering.
+ window.marketExperience={get state(){return{current,busy,ready:loaded,renderer:renderer?.type||'crossfade',particles:renderer?.count||0,reducedMotion:reducedMotion.matches,tour:{...tourState}}},transition:runTransition};
+}).catch(()=>{$('loading').classList.add('load-error');$('loading').innerHTML='<div class="load-inner">插画暂时未能载入<button type="button" onclick="location.reload()">重新载入</button></div>';$('liveStatus').textContent='插画加载失败，请重新载入。'});
+})();
+</script>
+</body>
+</html>

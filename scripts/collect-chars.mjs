@@ -70,7 +70,11 @@ const ascii = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^
 const extra = '①②③④⑤⑥⑦⑧⑨⑩“”‘’—…·、，。：；？！（）《》【】「」→←×✓⇄≈±°';
 const bodyAll = clean(new Set([...data.body, ...data.heading, ...srcChars]));
 const headingExtra = ascii + '①②③④⑤⑥⑦⑧⑨⑩“”‘’—…·、，。：；？！（）《》【】「」→←×±°';
-const headingAll = clean(new Set([...data.heading, ...[...headingExtra], '序尾声卷章第']));
+const embedPath = path.join(root, 'public/assets/s03-huanxin/index.html');
+const embedText = fs.existsSync(embedPath)
+  ? fs.readFileSync(embedPath, 'utf8').replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
+  : '';
+const headingAll = clean(new Set([...data.heading, ...embedText, ...[...headingExtra], '序尾声卷章第']));
 const bodyFinal = new Set([...bodyAll, ...ascii, ...extra]);
 
 const result = {

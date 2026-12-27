@@ -100,7 +100,7 @@ const stepsHtml = [
         <div class="scale-ui" id="scaleUi">
           <div class="scale-ui__left">
             <div class="scale-ui__display" id="scaleDisp">0.000 kg</div>
-            <img class="scale-ui__img" src="/assets/img/supplied/smart-scale.webp" alt="水彩电子秤" loading="lazy" decoding="async" />
+            <img class="scale-ui__img" src="/assets/img/supplied/smart-scale.webp" alt="水彩电子秤" fetchpriority="low" decoding="async" />
             <div class="scale-ui__dish" id="scaleDish"></div>
             <div class="scale-ui__chive" id="chive">
               ${artSlot('art-chive', '1/1', '一把韭菜', 'art-chive', '', '', true)}
@@ -110,9 +110,9 @@ const stepsHtml = [
           <div class="scale-ui__right">
             <span class="mini-tag">示意数据</span>
             <div class="scale-ui__rows" id="scaleRows">
-              <div><small>商品（识别）</small>韭菜</div>
-              <div><small>产地（细分）</small>上海浦东</div>
-              <div><small>单价</small>¥4.80 / kg</div>
+              <div><small>商品（识别）</small><span id="scaleName">—</span></div>
+              <div><small>产地（细分）</small><span id="scaleOrigin">—</span></div>
+              <div><small>单价</small><span id="scalePrice">—</span></div>
               <div><small>重量</small><span id="scaleW">— kg</span></div>
             </div>
             <div class="scale-ui__total"><span>应收（按实时重量）</span><b id="scaleTotal">¥ —</b></div>
@@ -173,7 +173,7 @@ const stepsHtml = [
     visual: `
       <div class="pn__panel pn__panel--plain" style="width:100%">
         <div class="bs">
-          <img src="/assets/img/supplied/data-screen.webp" alt="水彩风格的数字大屏" loading="lazy" decoding="async" />
+          <img src="/assets/img/prologue/screen.webp" alt="智慧农贸市场数据大屏（示意插画）" fetchpriority="low" decoding="async" />
           <div class="bs__chips"><span>交易统计</span><span>菜价走势</span><span>检测公示</span><span>热销排行</span></div>
         </div>
       </div>`,
@@ -185,7 +185,7 @@ const stepsHtml = [
     visual: `
       <div class="pn__panel pn__panel--plain" style="width:100%">
         <div class="pt">
-          <img src="/assets/img/supplied/price-screen.webp" alt="水彩风格的今日菜价屏" loading="lazy" decoding="async" />
+          <img src="/assets/img/supplied/price-screen.webp" alt="水彩风格的今日菜价屏" fetchpriority="low" decoding="async" />
           <span class="pt__sync">后台同步 → 摊位价签</span>
           <div class="pt__glow" aria-hidden="true"></div>
         </div>
@@ -198,7 +198,7 @@ const stepsHtml = [
     visual: `
       <div class="pn__panel pn__panel--plain" style="width:100%;height:100%">
         <div class="rc">
-          <div class="rc__slot"><img src="/assets/img/supplied/receipt.webp" alt="水彩风格的小票，带溯源二维码" loading="lazy" decoding="async" /></div>
+          <div class="rc__slot"><img src="/assets/img/supplied/receipt.webp" alt="水彩风格的小票，带溯源二维码" fetchpriority="low" decoding="async" /></div>
           <div class="rc__copy">
             <p>小票上关联着交易记录；扫一扫二维码，就能查询商品来源。</p>
             <a class="cta-btn rc__btn" href="#s06" data-goto="#s06">扫一扫，看看这块猪肉从哪里来</a>
@@ -221,7 +221,6 @@ export const ch1Panorama = {
         <div class="s-head__main">
           <span class="spread__no">05</span>
           <div class="s-head__title">
-            <p class="kicker">第一章 · 看不见的数据网络</p>
             <h2 class="title">一座菜场里，数据怎样流动？</h2>
             <p class="note pn__flow">数据录入与采集 → 后台汇总与分析 → 前端实时展示与查询</p>
           </div>
@@ -282,9 +281,6 @@ export const ch1Panorama = {
       railBtns.forEach((b) => b.classList.toggle('is-on', Number(b.dataset.go) === i));
       const flowRows = $$('#flow2 .flow2__row', section);
       if (i >= 1) flowRows.forEach((r) => r.classList.add('is-lit'));
-      if (i === 2) {
-        window.setTimeout(() => $$('#mn .mn__row', section).forEach((r, k) => window.setTimeout(() => r.classList.add('is-done'), 250 + k * 260)), 250);
-      }
     });
     railBtns.forEach((b) => b.addEventListener('click', () => handle.goTo(Number(b.dataset.go))));
     $$('.pn__hot', section).forEach((b) =>
@@ -316,6 +312,9 @@ export const ch1Panorama = {
     const dish = $('#scaleDish', section) as HTMLElement;
     const disp = $('#scaleDisp', section) as HTMLElement;
     const rows = $('#scaleRows', section) as HTMLElement;
+    const nameEl = $('#scaleName', section) as HTMLElement;
+    const originEl = $('#scaleOrigin', section) as HTMLElement;
+    const priceEl = $('#scalePrice', section) as HTMLElement;
     const wEl = $('#scaleW', section) as HTMLElement;
     const totalEl = $('#scaleTotal', section) as HTMLElement;
     const rec = $('#scaleRec', section) as HTMLElement;
@@ -333,6 +332,9 @@ export const ch1Panorama = {
       window.setTimeout(() => {
         disp.textContent = '0.750 kg';
         disp.classList.add('is-on');
+        nameEl.textContent = '韭菜';
+        originEl.textContent = '上海浦东';
+        priceEl.textContent = '¥4.80 / kg';
         wEl.textContent = '0.750 kg';
         totalEl.textContent = '¥ 3.60';
         doneBtn.disabled = false;
@@ -346,6 +348,9 @@ export const ch1Panorama = {
       ui.classList.remove('is-on');
       disp.textContent = '0.000 kg';
       disp.classList.remove('is-on');
+      nameEl.textContent = '—';
+      originEl.textContent = '—';
+      priceEl.textContent = '—';
       wEl.textContent = '— kg';
       totalEl.textContent = '¥ —';
       rec.classList.remove('is-on');
@@ -391,8 +396,12 @@ export const ch1Panorama = {
     chive.addEventListener('pointercancel', endDrag);
 
     // ③ 碎钞机
+    const mn = $('#mn', section) as HTMLElement;
     $$('#mn .mn__row', section).forEach((row) =>
-      row.addEventListener('click', () => row.classList.toggle('is-done'))
+      row.addEventListener('click', () => {
+        const on = row.classList.toggle('is-done');
+        if (on) mn.classList.add('is-revealed');
+      })
     );
   },
 };
@@ -410,9 +419,6 @@ export const ch1Trace = {
     <div class="tr__grid">
       <div class="tr__copy">
         <p class="lede">至此，从商品进入菜场，到一笔交易完成，相关信息已经被转化为一条条数据记录。而这些数据，还可以通过一张小小的购物小票被完整追溯。</p>
-        <div class="tr__actions">
-          <button class="cta-btn" id="trPlay" type="button">扫一扫，看看这块猪肉从哪里来</button>
-        </div>
       </div>
       <div class="tr__visual">
         <div class="tr__phone" id="trPhone">
@@ -431,6 +437,9 @@ export const ch1Trace = {
           <img class="tr__fruit" src="/assets/img/new/trace-fruit.webp" alt="乌中市集水果溯源页（已打码）：供应商、集市、摊位信息" loading="lazy" decoding="async" />
         </div>
       </div>
+      <div class="tr__actions tr__actions--row">
+        <button class="cta-btn" id="trPlay" type="button">扫一扫，看看这块猪肉从哪里来</button>
+      </div>
       <div class="tr__end">
         <p class="concl">数字化让食物的每一个关键环节都有据可查，那么，一块来路不明的猪肉就不再那么容易混上我们的餐桌。</p>
         <p class="concl">而这样的数字化探索，在上海已经持续了十年。</p>
@@ -439,28 +448,18 @@ export const ch1Trace = {
   </div>
 </section>`,
   init(root: ParentNode) {
+    const section = $('#s06', root) as HTMLElement;
     const phone = $('#trPhone', root) as HTMLElement;
     const paths = $$('.tr__path', root);
-    let played = false;
     const play = () => {
       paths.forEach((p) => p.classList.remove('is-on'));
       phone.classList.remove('is-scanning');
+      section.classList.add('is-played');
       void phone.offsetWidth;
       phone.classList.add('is-scanning');
       window.setTimeout(() => paths[0]?.classList.add('is-on'), prefersReduced() ? 0 : 900);
       window.setTimeout(() => paths[1]?.classList.add('is-on'), prefersReduced() ? 0 : 1700);
     };
     $('#trPlay', root)?.addEventListener('click', play);
-    if (prefersReduced()) {
-      paths.forEach((p) => p.classList.add('is-on'));
-    } else {
-      onVisible(phone, () => {
-        if (!played) {
-          played = true;
-          play();
-        }
-      }, { threshold: 0.4 });
-      phone.addEventListener('click', play);
-    }
   },
 };

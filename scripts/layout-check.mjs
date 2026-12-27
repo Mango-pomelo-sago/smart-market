@@ -106,7 +106,7 @@ for (const [w, h] of VIEWPORTS) {
     // 3) 文字压图（排除封面、占位说明、弹幕、粒子画布、全景热点标注与交互卡片）
     for (const s of document.querySelectorAll('section[data-screen]')) {
       if (s.classList.contains('spread--photo')) continue;
-      const media = Array.from(s.querySelectorAll('img, svg, canvas')).filter(isVisible).filter((m) => !m.closest('.book-frame, .rail, .chapbar, .pn__bg'));
+      const media = Array.from(s.querySelectorAll('img, svg, canvas')).filter(isVisible).filter((m) => !m.closest('.book-frame, .rail, .chapbar, .pn__bg, .inc-hero__bg'));
       const texts = Array.from(s.querySelectorAll('h1,h2,h3,p,li,button,label,figcaption,.tag,.note,.concl,.lede,.tl__year,.tl__stage-name,.mp__big,.big-text,.dotgrid-label,.lamps-big,.scale-ui__display,.dm__quotes,.cost__big,.ad__card p,.mp__visit-legend')).filter(isVisible).filter((t) => t.textContent.trim());
       for (const t of texts) {
         if (t.closest('.art-slot, .pn__hot, .pn__bg-ph, .cmp__fx, .dm__stage')) continue;

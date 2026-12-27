@@ -91,7 +91,7 @@ for (const [w, h] of VIEWPORTS) {
   const small = await page.evaluate(() => ({
     static: document.getElementById('s05').classList.contains('is-static'),
     overX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    s02: (() => { const s = document.getElementById('s02'); const i = s.querySelector('.spread__inner'); return i.scrollHeight - i.clientHeight; })(),
+    s02: (() => { const s = document.getElementById('s02'); return s.scrollHeight - s.clientHeight; })(),
   }));
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.waitForTimeout(700);

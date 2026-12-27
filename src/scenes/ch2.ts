@@ -42,14 +42,14 @@ export const ch2Timeline = {
 <section class="spread spread--pin" id="s08" data-screen="s08" data-chapter="ch2" data-frame="on" data-steps="4">
   <div class="pin__stage">
     <div class="spread__inner">
-      ${head('08', '第二章 · 十年发展历程', '从 2016 到 2026：上海智慧菜场的十年')}
+      ${head('08', '第二章 · 十年发展历程', '从 2016 到 2026：|上海智慧菜场的十年')}
       <div class="tl__stage">
         <div class="tl__steps" id="tlSteps">
           ${TIMELINE.map(
             (t, i) => `
           <div class="tl__step${i === 0 ? ' is-active' : ''}" data-step="${i}">
             <div class="tl__media">
-              ${artSlot(t.slot, '4/3', `${t.year} ${t.stage}：${t.text}`, 'art-slot--fill', `${t.year} ${t.stage}`, t.fallback)}
+              ${artSlot(t.slot, '4/3', `${t.year} ${t.stage}：${t.text}`, 'art-slot--fill', `${t.year} ${t.stage}`, t.fallback, true)}
             </div>
             <div class="tl__copy">
               <span class="tl__year">${t.year}</span>
@@ -374,7 +374,7 @@ const MK_VIEW: Record<string, string> = {
   gaoling: '256 308 78 58',
   guohe: '340 284 58 66',
   wuzhong: '290 350 60 80',
-  huamu: '420 356 68 58',
+  huamu: '330 265 320 292',
 };
 const MK_POS: Record<string, [number, number]> = {
   gaoling: [288, 338],
@@ -397,7 +397,7 @@ export const ch2Markets = {
         ${VISITED_MARKETS.map((m, i) => {
           const contain = m.fit === 'contain';
           const vars = `--fit:${m.fit};--pos:${m.pos};background:${m.mat === 'dark' ? '#0c1620' : 'var(--paper)'};${contain ? '--ix:7%;--iy:6%;--iw:86%;--ih:82%;' : ''}`;
-          return `<img ${i === 0 ? `src="${m.photo}"` : `data-src="${m.photo}"`} alt="${m.alt}" class="${i === 0 ? 'is-on' : ''}" style="${vars}" data-mk="${m.key}" loading="lazy" decoding="async" />`;
+          return `<img src="${m.photo}" alt="${m.alt}" class="${i === 0 ? 'is-on' : ''}" style="${vars}" data-mk="${m.key}" fetchpriority="low" decoding="async" />`;
         }).join('')}
         <div class="mk__photo-cap"><span id="mkCapName">${VISITED_MARKETS[0].name}</span><span id="mkCapMeta">${VISITED_MARKETS[0].district} · ${VISITED_MARKETS[0].address}</span></div>
       </div>
@@ -444,8 +444,6 @@ export const ch2Markets = {
     });
     const select = (key: string) => {
       const m = VISITED_MARKETS.find((x) => x.key === key) || VISITED_MARKETS[0];
-      const target = imgs.find((img) => img.dataset.mk === key);
-      if (target && !target.getAttribute('src')) target.src = target.dataset.src || '';
       imgs.forEach((img) => img.classList.toggle('is-on', img.dataset.mk === key));
       tabs.forEach((b) => {
         const on = b.dataset.mk === key;

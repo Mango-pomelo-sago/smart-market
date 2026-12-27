@@ -12,15 +12,40 @@ const dir = 'verify/interact'; fs.mkdirSync(dir, { recursive: true });
 const go = async (sel, extra = 0) => { await page.evaluate(([s, e]) => { const el = document.querySelector(s); window.scrollTo(0, el.offsetTop + e); }, [sel, extra]); await page.waitForTimeout(600); };
 
 // s02 final quote
-await go('#s02'); await page.waitForTimeout(2200);
+await page.evaluate(() => document.querySelector('.inc-voices').scrollIntoView({ block: 'center' })); await page.waitForTimeout(4300);
 await page.screenshot({ path: dir + '/s02-final.png' });
 console.log('s02 final:', await page.evaluate(() => document.querySelector('#incStage').className));
 
-// s03 toggle
+// s03 embedded 菜场焕新 interaction
 await go('#s03');
-await page.click('#cmpToggle'); await page.waitForTimeout(1400);
+const frame = page.frameLocator('.hx__frame');
+await page.waitForFunction(() => {
+  const f = document.querySelector('.hx__frame');
+  return f && f.contentWindow && f.contentWindow.marketExperience && f.contentWindow.marketExperience.state.ready;
+}, null, { timeout: 20000 });
+await frame.locator('#transformButton').click();
+await page.waitForFunction(() => {
+  const f = document.querySelector('.hx__frame');
+  const st = f && f.contentWindow && f.contentWindow.marketExperience && f.contentWindow.marketExperience.state;
+  return st && st.current === 1 && !st.busy;
+}, null, { timeout: 15000 });
+await page.waitForTimeout(600);
 await page.screenshot({ path: dir + '/s03-after.png' });
-console.log('s03 after:', await page.evaluate(() => ({ before: document.querySelector('#cmpBefore').className, after: document.querySelector('#cmpAfter').className, canvas: document.querySelector('#cmpCanvas').className })));
+console.log('s03 hx:', await page.evaluate(() => {
+  const f = document.querySelector('.hx__frame');
+  const d = f.contentDocument;
+  return { frame: !!f, current: f.contentWindow.marketExperience.state.current, backVisible: !d.querySelector('#backButton').hidden, newOpacity: d.querySelector('#newImage').style.opacity };
+}));
+await frame.locator('#backButton').click();
+await page.waitForFunction(() => {
+  const f = document.querySelector('.hx__frame');
+  const st = f && f.contentWindow && f.contentWindow.marketExperience && f.contentWindow.marketExperience.state;
+  return st && st.current === 0 && !st.busy;
+}, null, { timeout: 15000 });
+console.log('s03 back:', await page.evaluate(() => {
+  const f = document.querySelector('.hx__frame');
+  return { current: f.contentWindow.marketExperience.state.current, oldOpacity: f.contentDocument.querySelector('#oldImage').style.opacity };
+}));
 
 // s05 step0 subcard
 await page.evaluate(() => { const s = document.querySelector('#s05'); window.scrollTo(0, s.offsetTop + 10); });
@@ -31,22 +56,27 @@ await page.click('#pnSubClose');
 // s05 step2 (scale): use rail button
 await page.evaluate(() => document.querySelector('#pnRail button[data-go="1"]').click());
 await page.waitForTimeout(900);
+const scaleBefore = await page.evaluate(() => ({ name: document.querySelector('#scaleName').textContent, origin: document.querySelector('#scaleOrigin').textContent, price: document.querySelector('#scalePrice').textContent, btns: document.querySelectorAll('.scale-ui__btns button').length }));
 await page.click('#scaleDrop'); await page.waitForTimeout(900);
 await page.screenshot({ path: dir + '/s05-scale-dropped.png' });
 await page.click('#scaleDone'); await page.waitForTimeout(500);
 await page.screenshot({ path: dir + '/s05-scale-done.png' });
-console.log('scale:', await page.evaluate(() => ({ disp: document.querySelector('#scaleDisp').textContent, total: document.querySelector('#scaleTotal').textContent, rec: document.querySelector('#scaleRec').className })));
+console.log('scale before:', scaleBefore, 'after:', await page.evaluate(() => ({ disp: document.querySelector('#scaleDisp').textContent, name: document.querySelector('#scaleName').textContent, total: document.querySelector('#scaleTotal').textContent, rec: document.querySelector('#scaleRec').className })));
 
 // s05 step3 mincer
 await page.evaluate(() => document.querySelector('#pnRail button[data-go="2"]').click());
-await page.waitForTimeout(2200);
+await page.waitForTimeout(500);
+const mnBefore = await page.evaluate(() => ({ revealed: document.querySelector('#mn').classList.contains('is-revealed'), done: document.querySelectorAll('#mn .is-done').length }));
+await page.click('#mn .mn__row:nth-of-type(4)'); await page.waitForTimeout(900);
 await page.screenshot({ path: dir + '/s05-mincer.png' });
-console.log('mn done:', await page.evaluate(() => document.querySelectorAll('#mn .is-done').length));
+console.log('mn before:', mnBefore, 'after:', await page.evaluate(() => ({ revealed: document.querySelector('#mn').classList.contains('is-revealed'), done: document.querySelectorAll('#mn .is-done').length })));
 
-// s06 trace auto
-await go('#s06'); await page.waitForTimeout(1900);
+// s06 trace: hidden until button click
+await go('#s06'); await page.waitForTimeout(400);
+const trBefore = await page.evaluate(() => ({ played: document.querySelector('#s06').classList.contains('is-played'), paths: Array.from(document.querySelectorAll('.tr__path')).map((p) => p.className), imgOpacity: getComputedStyle(document.querySelector('#trPhone img')).opacity }));
+await page.click('#trPlay'); await page.waitForTimeout(2200);
 await page.screenshot({ path: dir + '/s06-played.png' });
-console.log('trace:', await page.evaluate(() => Array.from(document.querySelectorAll('.tr__path')).map((p) => p.className)));
+console.log('trace before:', trBefore, 'after:', await page.evaluate(() => ({ played: document.querySelector('#s06').classList.contains('is-played'), paths: Array.from(document.querySelectorAll('.tr__path')).map((p) => p.className), imgOpacity: getComputedStyle(document.querySelector('#trPhone img')).opacity })));
 
 // s09 step 2
 await page.evaluate(() => { const s = document.querySelector('#s09'); window.scrollTo(0, s.offsetTop + (s.offsetHeight - innerHeight) * 0.8); });

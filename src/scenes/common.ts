@@ -37,7 +37,6 @@ export function head(no: string, kicker: string, title: string, extra = '') {
   <div class="s-head__main">
     <span class="spread__no">${no}</span>
     <div class="s-head__title">
-      <p class="kicker">${kicker}</p>
       <h2 class="title">${breakTitle(title)}</h2>
     </div>
   </div>

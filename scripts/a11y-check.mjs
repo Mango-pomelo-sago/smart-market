@@ -14,7 +14,7 @@ const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrom
     overX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     height: document.documentElement.scrollHeight,
     stepsVisible: Array.from(document.querySelectorAll('.pn__step')).filter((e) => getComputedStyle(e).visibility === 'visible').length,
-    cmpBefore: !!document.querySelector('#cmpBefore'),
+    hxFrame: !!document.querySelector('#s03 iframe.hx__frame[title]'),
   }));
   console.log('reduced:', JSON.stringify(info), 'errors:', errs);
   await ctx.close();
