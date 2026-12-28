@@ -30,7 +30,7 @@ export const incidentScene = {
   <div class="inc-proof">
     <div class="inc-proof__inner">
       <header>
-        <h2>不该流入市场的病猪肉，却悄无声息地出现在普通百姓的餐桌上。</h2>
+        <h2>不该流入市场的病猪肉，<br />却悄无声息地出现在普通百姓的餐桌上。</h2>
         <p>不少消费者对日常购买的肉类食品产生了担忧。</p>
       </header>
       <div class="inc-proof__grid">
