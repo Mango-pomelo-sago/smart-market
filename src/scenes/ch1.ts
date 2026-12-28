@@ -201,7 +201,7 @@ const stepsHtml = [
           <div class="rc__slot"><img src="/assets/img/supplied/receipt.webp" alt="水彩风格的小票，带溯源二维码" fetchpriority="low" decoding="async" /></div>
           <div class="rc__copy">
             <p>小票上关联着交易记录；扫一扫二维码，就能查询商品来源。</p>
-            <a class="cta-btn rc__btn" href="#s06" data-goto="#s06">扫一扫，看看这块猪肉从哪里来</a>
+            <a class="cta-btn rc__btn" href="#s06" data-goto="#s06">扫一扫</a>
           </div>
         </div>
       </div>`,
@@ -438,7 +438,7 @@ export const ch1Trace = {
         </div>
       </div>
       <div class="tr__actions tr__actions--row">
-        <button class="cta-btn" id="trPlay" type="button">扫一扫，看看这块猪肉从哪里来</button>
+        <button class="cta-btn" id="trPlay" type="button">扫一扫</button>
       </div>
       <div class="tr__end">
         <p class="concl">数字化让食物的每一个关键环节都有据可查，那么，一块来路不明的猪肉就不再那么容易混上我们的餐桌。</p>

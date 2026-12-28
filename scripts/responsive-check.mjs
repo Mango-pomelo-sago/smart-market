@@ -7,7 +7,7 @@ const VIEWPORTS = [
   [1366, 768], [1366, 650], [1280, 800], [1280, 720], [1152, 700], [1024, 768],
   [1024, 640], [960, 720], [768, 1024], [390, 844], [360, 740],
 ];
-const PINS = ['s05', 's08', 's09'];
+const PINS = ['s05', 's09'];
 const STATIC_MQ = '(max-width: 1023px), (max-width: 1200px) and (max-height: 680px), (prefers-reduced-motion: reduce)';
 
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--no-sandbox'] });

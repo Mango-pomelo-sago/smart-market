@@ -16,7 +16,8 @@
     "fonts": "node scripts/collect-chars.mjs && python scripts/build-fonts.py",
     "fonts:check": "python scripts/build-fonts.py --check",
     "responsive": "node scripts/responsive-check.mjs",
-    "layout": "node scripts/layout-check.mjs"
+    "layout": "node scripts/layout-check.mjs",
+    "timeline": "node scripts/timeline-check.mjs"
   },
   "dependencies": {
     "d3-array": "^3.2.4",
