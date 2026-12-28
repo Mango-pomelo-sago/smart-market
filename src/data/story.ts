@@ -174,9 +174,13 @@ export const INTERVIEWS = [
   {
     key: 'guohe',
     name: '阳普国和',
-    data: null,
-    line: '数据待补',
-    source: '访谈视频整理中',
+    data: [
+      { label: '菜品', value: 74, note: '' },
+      { label: '环境', value: 15, note: '' },
+      { label: '其他', value: 11, note: '' },
+    ],
+    line: '菜品 > 环境 > 其他',
+    source: '线下访谈',
   },
   {
     key: 'wuzhong',

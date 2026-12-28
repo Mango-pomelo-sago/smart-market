@@ -46,7 +46,7 @@ export const ch3Screen = {
       <div class="dv__steps" id="dvSteps">
         <div class="dv__step" data-step="0">
           <div class="dv__copy">
-            <h3><em>①</em> 能用吗？</h3>
+            <h3><em>①</em> 首先，是否能用？</h3>
             <p>在我们走访的4家菜场里：<b>2家</b>的大屏需要维修或正在更新；<b>1家</b>的数据更新存在延迟或错误；<b>1家</b>的屏幕可正常使用，但放置在菜场内部的办公室里。</p>
             <p>与此同时，《菜场智慧化改造补贴政策支出绩效评价报告》中也指出：2025年，普陀区也存在1家菜场（甘泉农贸菜场）的电子大屏故障未及时修复，其数量占该区受扶持菜场的 <b>12.5%（1/8）</b>。</p>
           </div>
@@ -55,9 +55,9 @@ export const ch3Screen = {
               <div class="screen-status">
                 ${artSlot('ch3-screen-status', '4/3', '水彩风格数字大屏', '', '水彩风格数字大屏', '/assets/img/supplied/data-screen.webp')}
                 <ul>
-                  <li><b>2 家</b><span class="tag tag--warn">需维修 / 正在更新</span></li>
+                  <li><b>2 家</b><span class="tag tag--warn">维修或更新</span></li>
                   <li><b>1 家</b><span class="tag tag--warn">数据延迟或错误</span></li>
-                  <li class="is-ok"><b>1 家</b><span class="tag tag--ok">正常，但在办公室</span></li>
+                  <li class="is-ok"><b>1 家</b><span class="tag tag--ok">正常但在办公室</span></li>
                   <li><b>1/8</b><span>普陀 · 甘泉（报告）</span></li>
                 </ul>
               </div>
@@ -66,38 +66,22 @@ export const ch3Screen = {
         </div>
         <div class="dv__step" data-step="1">
           <div class="dv__copy">
-            <h3><em>②</em> 有人用吗？</h3>
+            <h3><em>②</em> 其次，是否有人用？</h3>
             <p>不同于我们的预期，尽管电子大屏的信息量丰富，但普通消费者的使用率却极低。即便是在高峰时段内：<b>停下来阅读电子大屏内容的人 ÷ 经过大屏的总人流 &lt; 5%</b>。</p>
+            <p>对此，不同菜场的管理人员给出了几乎一致的回答：<b>购买行为高度依赖稳定的熟人关系与日常习惯</b>。具体来说，菜市场通常与周边区域存在强绑定关系，日常客流基本上都是熟客；常来的居民大多有固定的光顾摊位，对菜价也比较熟悉，因此在大部分情况下并不需要获取大屏幕上显示的信息。</p>
           </div>
           <div class="dv__viz">
             <div class="dv__card">
               <div class="dotgrid-wrap">
                 <div class="dotgrid" aria-hidden="true">${dots(100, 4)}</div>
-                <div class="dotgrid-label"><b>&lt; 5%</b><span>每 100 位经过的人，驻足超过 5 秒的不到 5 位</span></div>
+                <div class="dotgrid-label"><b>&lt; 5%</b><span>每 100 人中，驻足超过 5 秒的不到 5 人</span></div>
               </div>
             </div>
           </div>
         </div>
         <div class="dv__step" data-step="2">
           <div class="dv__copy">
-            <h3><em>③</em> 为什么没人看？</h3>
-            <p>对此，不同菜场的管理人员给出了几乎一致的回答：<b>买行为高度依赖稳定的熟人关系与日常习惯</b>。菜市场通常与周边区域存在强绑定关系，日常客流基本上都是熟客；常来的居民大多有固定的光顾摊位，对菜价也比较熟悉，因此在大部分情况下并不需要获取大屏幕上显示的信息。</p>
-          </div>
-          <div class="dv__viz">
-            <div class="dv__card">
-              <div class="venn">
-                <span class="venn__gap">错位</span>
-                <div class="venn__cols">
-                  <div class="venn__col"><b>大屏预设的读者</b><span>想比价、查行情、第一次来的人</span></div>
-                  <div class="venn__col is-real"><b>实际经过的人</b><span>周边熟客 · 固定摊位 · 熟悉菜价</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="dv__step" data-step="3">
-          <div class="dv__copy">
-            <h3><em>④</em> 真的有用吗？</h3>
+            <h3><em>③</em> 最后，真的有用吗？</h3>
             <p>在部分菜场，大屏幕上“最新菜价”的滚动栏<b>仅展示市场方划定的特定摊位</b>，并未覆盖场内所有摊位；这就意味着，有时无论站在屏幕前等多久，可能也看不到自己想了解的品类价格。</p>
           </div>
           <div class="dv__viz">
@@ -130,22 +114,28 @@ export const ch3Price = {
       <div class="dv__steps">
         <div class="dv__step" data-step="0">
           <div class="dv__copy">
-            <h3><em>①</em> 能用吗？</h3>
-            <p>电子价目表是配备最整齐的一类设备：走访的四家菜场均已部署，<b>配备率达 100%</b>。但硬件齐全不等于实际可用：在其中一家菜场安装的 52 块屏幕中，现场仅 <b>8 块</b>正常显示，可用率约为 <b>15.4%</b>，其余屏幕均未处于正常显示状态。</p>
+            <h3><em>①</em> 首先，是否能用？</h3>
+            <p>电子价目表是配备最整齐的一类设备：走访的四家菜场均已部署，<b>配备率达 100%</b>。</p>
+            <p>但硬件齐全不等于实际可用：在其中一家菜场安装的 52 块屏幕中，现场仅 <b>8 块</b>正常显示，可用率约为 <b>15.4%</b>，其余屏幕均未处于正常显示状态。</p>
           </div>
           <div class="dv__viz">
             <div class="dv__card">
               <div class="lamps-wrap">
-                <div class="lamps" aria-hidden="true">${Array.from({ length: 52 }, (_, i) => `<i class="${i < 8 ? 'on' : ''}"></i>`).join('')}</div>
-                <div class="lamps-big"><b>8 / 52 = 15.4%</b><span>正常显示 / 安装总数</span></div>
+                <div class="lamps-big"><b>15.4%</b><span>52 块价目屏，只有 8 块正常显示</span></div>
+                <div class="lamps" id="lampGrid" aria-hidden="true">${Array.from({ length: 52 }, (_, i) => `<i class="${i < 8 ? 'on' : ''}"></i>`).join('')}</div>
+                <div class="lamps-filter" role="group" aria-label="筛选价目屏">
+                  <button type="button" data-lamp="all" class="is-on" aria-pressed="true">全部 52</button>
+                  <button type="button" data-lamp="on" aria-pressed="false">正常 8</button>
+                  <button type="button" data-lamp="off" aria-pressed="false">显示异常 44</button>
+                </div>
               </div>
             </div>
           </div>
         </div>
         <div class="dv__step" data-step="1">
           <div class="dv__copy">
-            <h3><em>②</em> 有人用吗？</h3>
-            <p>根据实地走访观察，我们发现，抬头查看价目表的现象整体极为少见：在少量抬头者中，<b>以批发商为主，约占 80%</b>；普通消费者占比很低，且大多数人抬头的目的以核实价格为主；一般来说，他们询价仍以口头提问为主。</p>
+            <h3><em>②</em> 其次，是否有人用？</h3>
+            <p>根据实地走访观察，我们发现，抬头查看价目表现象整体极为少见：在少量抬头者中，<b>以批发商为主，约占 80%</b>；普通消费者占比很低，且大多数人抬头的目的以核实价格为主；一般来说，他们询价仍以口头提问为主。</p>
           </div>
           <div class="dv__viz">
             <div class="dv__card">
@@ -160,6 +150,19 @@ export const ch3Price = {
     </div>
 </section>`,
   init(root: ParentNode) {
+    const grid = $('#lampGrid', root) as HTMLElement | null;
+    const buttons = $$('.lamps-filter button', root);
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const mode = (button as HTMLElement).dataset.lamp || 'all';
+        if (grid) grid.dataset.filter = mode;
+        buttons.forEach((b) => {
+          const on = b === button;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      });
+    });
   },
 };
 
@@ -177,19 +180,20 @@ export const ch3Scale = {
       <div class="dv__steps">
         <div class="dv__step" data-step="0">
           <div class="dv__copy">
-            <h3><em>①</em> 能用吗？</h3>
-            <p>作为投入最高的电子设备之一，电子秤的普及范围与使用情况确实表现优异：<b>配备率 100%、完好率 100%、使用率 100%</b>；部分以双语标注退换货、切块等商户能提供的服务及适用范围。</p>
+            <h3><em>①</em> 首先，是否能用？</h3>
+            <p>作为投入最高的电子设备之一，电子秤的普及范围与使用情况确实表现优异：<b>配备率 100%、完好率 100%、称重使用率 100%</b>。</p>
+            <p>部分以双语标注退换货、切块等商户能提供的服务及适用范围。</p>
           </div>
           <div class="dv__viz">
             <div class="dv__card">
               <div class="rings">
                 ${[
-                  ['配备率', 100, '/assets/img/supplied/smart-scale.webp'],
-                  ['完好率', 100, '/assets/img/supplied/service-scale.webp'],
-                  ['使用率', 100, ''],
+                  ['配备率', 100],
+                  ['完好率', 100],
+                  ['称重使用率', 100],
                 ]
                   .map(
-                    ([label, v, src]) => `
+                    ([label, v]) => `
                 <div class="ring">
                   <svg viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="24"/><circle class="fg" cx="30" cy="30" r="24"/></svg>
                   <b>${v}%</b><span>${label}</span>
@@ -203,7 +207,7 @@ export const ch3Scale = {
         </div>
         <div class="dv__step" data-step="1">
           <div class="dv__copy">
-            <h3><em>②</em> 折损在哪里？</h3>
+            <h3><em>②</em> 秤在用，屏幕却侧着</h3>
             <p>不过，值得注意的是，电子秤的使用率在部分菜场内存在明显折损：在我们走访的一家菜场中，<b>30% 的电子秤屏幕初始并未朝向消费者</b>，而是侧放在两个摊位之间，顾客视线处于中断状态；需顾客开口要求后，摊主才会把秤转过来。</p>
           </div>
           <div class="dv__viz">
@@ -220,17 +224,18 @@ export const ch3Scale = {
         </div>
         <div class="dv__step" data-step="2">
           <div class="dv__copy">
-            <h3><em>③</em> 有人用吗？</h3>
-            <p>在我们走访的四家菜场中，智慧功能的使用呈现出明显两极分化：有 <b>1 家</b>仅将电子秤用于称重，未启用其他任何智慧功能；另有 <b>2 家</b>则几乎所有摊位都在使用 AI 识别功能辅助菜品销售。同一座城市、同一轮改造之下：<b>一端是 0%，另一端是 100%</b>。</p>
+            <h3><em>③</em> 其次，是否有人用？</h3>
+            <p>在我们走访的四家菜场中，智慧功能的使用呈现出明显两极分化：<b>有 1 家仅将电子秤用于称重</b>，未启用其他任何智慧功能；<b>另有 2 家则几乎所有摊位都在使用 AI 识别功能辅助菜品销售</b>。</p>
           </div>
           <div class="dv__viz">
             <div class="dv__card">
-              <div class="polar">
-                <div class="polar__side"><b>0%</b><span>1 家 · 仅用于称重<br />未启用任何智慧功能</span></div>
-                <span class="polar__mid" aria-hidden="true">⇄</span>
-                <div class="polar__side is-hi"><b>100%</b><span>2 家 · 几乎所有摊位<br />使用 AI 识别辅助销售</span></div>
-                <div class="polar__bar" aria-hidden="true"></div>
+              <div class="shops" role="img" aria-label="四家菜场电子秤智慧功能：1 家只称重，2 家使用 AI 识别，1 家未说明">
+                <div class="shop is-plain"><span class="shop__awning"></span><b>只称重</b></div>
+                <div class="shop is-ai"><span class="shop__awning"></span><b>AI 识别</b></div>
+                <div class="shop is-ai"><span class="shop__awning"></span><b>AI 识别</b></div>
+                <div class="shop is-unknown"><span class="shop__awning"></span><b>未说明</b></div>
               </div>
+              <p class="note">每个摊棚代表一家菜场</p>
             </div>
           </div>
         </div>
@@ -265,14 +270,17 @@ export const ch3Receipt = {
       <div class="dv__steps">
         <div class="dv__step" data-step="0">
           <div class="dv__copy">
-            <h3><em>①</em> 有人用吗？</h3>
+            <h3><em>①</em> 首先，是否有人用？</h3>
             <p>在我们走访的 4 家菜场中，小票服务呈现出明显的缺位：<b>1 家菜场无法打印小票</b>；<b>3 家菜场不会主动向顾客提供小票</b>，仅在顾客明确提出要求时才会给出，但顾客要求小票这一事件的发生概率<b>接近 0%</b>。</p>
           </div>
           <div class="dv__viz">
             <div class="dv__card">
-              <div class="tags-row">
-                <span class="tag tag--warn">1 家 · 无法打印小票</span>
-                <span class="tag tag--dim">3 家 · 仅明确索要时才提供</span>
+              <div class="pie-wrap">
+                <div class="pie" role="img" aria-label="四家菜场小票服务：3 家索要才给，1 家无法打印"></div>
+                <ul class="pie__legend">
+                  <li><i style="background:var(--leaf)"></i><b>3 家</b>索要才给</li>
+                  <li><i style="background:var(--tomato)"></i><b>1 家</b>无法打印</li>
+                </ul>
               </div>
               <div class="big-text">≈ 0%</div>
               <p class="note" style="text-align:center">顾客主动索要小票的概率</p>
@@ -281,25 +289,16 @@ export const ch3Receipt = {
         </div>
         <div class="dv__step" data-step="1">
           <div class="dv__copy">
-            <h3><em>②</em> 多大程度上有用？</h3>
+            <h3><em>②</em> 其次，在多大程度上有用？</h3>
             <p>不同品类农产品的溯源深度存在明显差异：<b>蔬菜、水果</b>的溯源链条大多止步于批发市场，<b>肉类</b>则可依据实际取得的小票追溯至屠宰场环节。</p>
-          </div>
-          <div class="dv__viz">
-            <div class="dv__card">
-              <div class="depth">
-                <div class="depth__row"><b>蔬菜、水果</b><div class="depth__chain"><span>摊位</span><i>→</i><span class="end">批发市场</span><i>→</i><span class="stop">止步</span></div></div>
-                <div class="depth__row"><b>肉类</b><div class="depth__chain"><span>摊位</span><i>→</i><span>批发市场</span><i>→</i><span class="end">屠宰场</span></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="dv__step" data-step="2">
-          <div class="dv__copy">
-            <h3><em>③</em> 为什么止步批发市场？</h3>
             <p>而针对蔬菜溯源止步于批发市场的原因，结合走访与政府报告可知：目前<b>生产端追溯系统尚未建设完成</b>，加上蔬菜品种多、摊位多、来源广、市场人手不足，因此，无法完成蔬菜信息追溯，至多追溯至批发市场。</p>
           </div>
           <div class="dv__viz">
             <div class="dv__card">
+              <div class="depth">
+                <div class="depth__row"><b>蔬菜、水果</b><div class="depth__chain"><span>摊位</span><i>→</i><span class="end">批发市场</span><i>→</i><span class="stop">大多止步</span></div></div>
+                <div class="depth__row"><b>肉类</b><div class="depth__chain"><span>摊位</span><i>→</i><span>批发市场</span><i>→</i><span class="end">屠宰场</span></div></div>
+              </div>
               <div class="mindmap">
                 <span class="mindmap__center">蔬菜溯源 → 至多到批发市场</span>
                 <span class="mindmap__n is-block"><i>×</i>生产端追溯系统尚未建成</span>
@@ -323,11 +322,11 @@ export const ch3Supply = {
   id: 's16',
   chapter: 'ch3',
   nav: '03',
-  title: '“没法用，不想用”',
+  title: '没法用、不想用',
   html: `
 <section class="spread" id="s16" data-screen="s16" data-chapter="ch3" data-frame="on">
   <div class="spread__inner">
-    ${head('16', '第三章 · 供需端矛盾', '“没法用，不想用”')}
+    ${head('16', '第三章 · 走访小结', '没法用、不想用')}
     <div class="sd__grid">
       <div class="sd__diagram">
         <div class="sd__beam">
@@ -349,9 +348,9 @@ export const ch3Supply = {
             <text x="310" y="34" text-anchor="middle" font-size="13" fill="#F4EEDD">考核 · 设备配置</text>
           </svg>
           <div class="sd__nodes">
-            <div class="sd__node"><b>消费者</b>要价格、环境、商品本身<strong>60% / 30%</strong></div>
-            <div class="sd__node is-alt"><b>商户</b>担运维与设备成本<strong>2.26 / 3</strong></div>
-            <div class="sd__node"><b>长宁</b>培训 + 补贴后使用率<strong>40% → 85%</strong></div>
+            <div class="sd__node"><b>消费者</b>对改造的满意度<strong>2.27 / 3</strong></div>
+            <div class="sd__node is-alt"><b>商户</b>对改造的满意度<strong>2.26 / 3</strong></div>
+            <div class="sd__node"><b>长宁</b>培训与补贴后设备使用率<strong>40% → 85%</strong></div>
           </div>
         </div>
       </div>
@@ -359,9 +358,10 @@ export const ch3Supply = {
         <div class="sd__nums">
           <div><b>${SD.merchantSat} / 3</b>商户满意度（n=${SD.merchantN}）</div>
           <div><b>${SD.customerSat} / 3</b>顾客满意度（n=${SD.customerN}）</div>
-          <div><b>${SD.occupancy}</b>真如高陵出租率（改造前后）</div>
+          <div><b>${SD.occupancy}</b>真如高陵出租率（+5 个百分点）</div>
           <div><b>未显著提升</b>改造后客流（普陀区绩效报告）</div>
         </div>
+        <p class="sd__line">两组满意度均分仅差 0.01 分；样本较少。长宁区培训与补贴后设备使用率从 40% 升至 85%；两区指标来自不同调查，不能推及全市。</p>
       </div>
     </div>
     <p class="concl s16-end">没法用、不想用——这是智慧菜场几乎所有设备品类共同面对的问题。前者或许可以依赖投入与运维进行整改，但要想解决后者，就需要追问：消费者到底需要什么呢？</p>

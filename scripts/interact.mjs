@@ -87,16 +87,24 @@ await page.screenshot({ path: dir + '/s09-cov.png' });
 await go('#s10'); await page.click('#mkTabs button[data-mk="huamu"]'); await page.waitForTimeout(700);
 await page.screenshot({ path: dir + '/s10-huamu.png' });
 
-// s18 tabs
-await go('#s18'); await page.click('#ivTabs button[data-iv="guohe"]'); await page.waitForTimeout(400);
-await page.screenshot({ path: dir + '/s18-guohe.png' });
-await page.click('#ivTabs button[data-iv="wuzhong"]'); await page.waitForTimeout(400);
-console.log('iv wuzhong:', await page.evaluate(() => document.querySelector('#ivSide').textContent.replace(/\s+/g, ' ').slice(0, 80)));
+// s18 filters: three markets side by side
+await go('#s18'); await page.click('.iv__filters button[data-cat="1"]'); await page.waitForTimeout(400);
+console.log('s18 filter:', await page.evaluate(() => ({ filter: document.querySelector('#ivFarms').dataset.filter, dim: getComputedStyle(document.querySelector('#ivFarms .tom-grid i')).opacity })));
+await page.screenshot({ path: dir + '/s18-env.png' });
+await page.click('.iv__filters button[data-cat="-1"]'); await page.waitForTimeout(200);
 
-// s19 tabs
+// s19 cloud / market / topic / quote switching
 await go('#s19');
-for (const k of ['sankey', 'chord']) { await page.click(`#rvTabs button[data-rv="${k}"]`); await page.waitForTimeout(500); await page.screenshot({ path: `${dir}/s19-${k}.png` }); }
-console.log('s19 concl:', await page.evaluate(() => document.querySelector('#rvConcl').textContent));
+await page.click('#rvMarkets button[data-market="乌中市集"]'); await page.waitForTimeout(500);
+console.log('rv wuzhong:', await page.evaluate(() => ({ count: document.querySelector('#rvCount').textContent, picked: document.querySelector('#rvPicked').textContent, quote: document.querySelector('#rvQuote').textContent.replace(/\s+/g, ' ').slice(0, 50) })));
+await page.screenshot({ path: dir + '/s19-wuzhong.png' });
+await page.click('#rvTopics button[data-topic="环境"]'); await page.waitForTimeout(250);
+console.log('rv topic:', await page.evaluate(() => ({ picked: document.querySelector('#rvPicked').textContent, rating: document.querySelector('#rvRating').textContent })));
+await page.click('#rvMarkets button[data-market="全部菜场"]'); await page.waitForTimeout(500);
+await page.locator('#rvClouds text[data-word]').first().click(); await page.waitForTimeout(250);
+console.log('rv word:', await page.evaluate(() => ({ picked: document.querySelector('#rvPicked').textContent, nextHidden: document.querySelector('#rvNext').hidden })));
+await page.locator('#rvNext').click(); await page.waitForTimeout(200);
+console.log('s19 details:', await page.evaluate(() => document.querySelector('#rvLinks').textContent.slice(0, 40)));
 
 // s21 quiz
 await go('#s21'); await page.click('#qzCompare'); await page.waitForTimeout(300);
