@@ -120,7 +120,8 @@ function setScene(scene,opacity,scale){scene.style.opacity=opacity;scene.style.t
 function resetExtraScenes(){newImage.style.transform='scale(1)';setScene(dashboardScene,0,.9);setScene(officeScene,0,.9)}
 let tourFrame=0,tourState={active:false,phase:'idle',name:'',cx:415,cy:547,r:156};
 function placeSpotlight(cx,cy,r){
- tourState.cx=cx;tourState.cy=cy;tourState.r=r;
+ if(tourState.cx===cx&&tourState.cy===cy&&tourState.r===r&&tourState.positioned)return;
+ tourState.positioned=true;tourState.cx=cx;tourState.cy=cy;tourState.r=r;
  for(const id of ['spotlightHole','spotlightRing','spotlightHalo']){const circle=$(id);circle.setAttribute('cx',cx.toFixed(2));circle.setAttribute('cy',cy.toFixed(2));circle.setAttribute('r',(r+(id==='spotlightHalo'?8:0)).toFixed(2))}
 }
 function setTourCaption(target,elapsed,interval,opacity=1){
@@ -147,19 +148,19 @@ function startFocusTour(){
  stopFocusTour();
  if(current!==1)return;
  const quiet=reducedMotion.matches,first=focusTargets[0],second=focusTargets[1],third=screenTargets[0],fourth=screenTargets[1];
- const overview=0,enter=quiet?160:420,interval=quiet?0:110;
- const firstBegin=overview+enter+60;
- const firstEnd=firstBegin+Array.from(first.name).length*interval+1200;
- const moveEnd=firstEnd+(quiet?200:900);
- const secondBegin=moveEnd+80;
- const secondEnd=secondBegin+Array.from(second.name).length*interval+1450;
- const dashZoomEnd=secondEnd+(quiet?240:650);
- const dashBegin=dashZoomEnd+180;
- const dashEnd=dashBegin+Array.from(third.name).length*interval+1150;
- const officeZoomEnd=dashEnd+(quiet?240:650);
- const officeBegin=officeZoomEnd+180;
- const officeEnd=officeBegin+Array.from(fourth.name).length*interval+1300;
- const finish=officeEnd+(quiet?250:420);
+ const overview=0,enter=quiet?160:220,interval=quiet?0:65;
+ const firstBegin=overview+60;
+ const firstEnd=firstBegin+Array.from(first.name).length*interval+1080;
+ const moveEnd=firstEnd+(quiet?200:550);
+ const secondBegin=moveEnd+40;
+ const secondEnd=secondBegin+Array.from(second.name).length*interval+1180;
+ const dashZoomEnd=secondEnd+(quiet?240:490);
+ const dashBegin=dashZoomEnd+50;
+ const dashEnd=dashBegin+Array.from(third.name).length*interval+1080;
+ const officeZoomEnd=dashEnd+(quiet?240:490);
+ const officeBegin=officeZoomEnd+50;
+ const officeEnd=officeBegin+Array.from(fourth.name).length*interval+1190;
+ const finish=officeEnd+(quiet?250:300);
  const started=performance.now();let announcedFirst=false,announcedSecond=false;
  tourState.active=true;tourState.phase=overview?'panorama':'enter';stage.classList.add('is-touring');
  $('backButton').disabled=true;$('replayButton').disabled=true;
@@ -292,7 +293,7 @@ function createWebGLRenderer(){
  function texture(image,unit){const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return tex}
  const textures=[texture(oldImage,0),texture(newImage,1)];
  let cols=1,rows=1,count=0,pointer=[-.5,-.5],pointScale=1;
- function resize(){const box=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.75);canvas.width=Math.round(box.width*dpr);canvas.height=Math.round(box.height*dpr);gl.viewport(0,0,canvas.width,canvas.height);cols=Math.max(24,Math.min(84,Math.round(box.width/19)));rows=Math.round(cols*canvas.height/canvas.width);count=cols*rows;const data=new Float32Array(count*6);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=y*cols+x,o=i*6;data[o]=(x+.5)/cols;data[o+1]=(y+.5)/rows;data[o+2]=hash(i+1);data[o+3]=hash(i+99);data[o+4]=hash(i+212);data[o+5]=hash(i+931)}gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);pointScale=1;gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);gl.uniform2f(uniforms.grid,cols,rows)}
+ function resize(){const box=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.4);canvas.width=Math.round(box.width*dpr);canvas.height=Math.round(box.height*dpr);gl.viewport(0,0,canvas.width,canvas.height);cols=Math.max(24,Math.min(84,Math.round(box.width/19)));rows=Math.round(cols*canvas.height/canvas.width);count=cols*rows;const data=new Float32Array(count*6);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=y*cols+x,o=i*6;data[o]=(x+.5)/cols;data[o+1]=(y+.5)/rows;data[o+2]=hash(i+1);data[o+3]=hash(i+99);data[o+4]=hash(i+212);data[o+5]=hash(i+931)}gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);pointScale=1;gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);gl.uniform2f(uniforms.grid,cols,rows)}
  resize();
  return {type:'webgl',get count(){return count},resize,pointer(x,y){pointer=[x,1-y]},draw(p,from,to){gl.clear(gl.COLOR_BUFFER_BIT);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,textures[from]);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,textures[to]);gl.uniform1i(uniforms.old,0);gl.uniform1i(uniforms.new,1);gl.uniform1f(uniforms.progress,p);gl.uniform1f(uniforms.pointScale,pointScale);gl.uniform2f(uniforms.pointer,...pointer);gl.drawArrays(gl.POINTS,0,count)}};
 }
@@ -325,7 +326,7 @@ function runTransition(to){
  stopFocusTour();
  busy=true;stage.classList.add('is-busy');stage.setAttribute('aria-busy','true');$('transformButton').disabled=true;$('backButton').disabled=true;$('replayButton').disabled=true;$('ctaWrap').classList.add('hidden');$('liveStatus').textContent=to?'旧菜场正散成粒子，重新组成智慧菜场。':'正在返回旧菜场。';
  const from=current;
- const duration=reducedMotion.matches?240:(renderer?2600:450);
+ const duration=reducedMotion.matches?240:(renderer?1550:420);
  if(renderer&&!reducedMotion.matches){renderer.resize();renderer.draw(0,from,to);particleElement.style.opacity=1;oldImage.style.opacity=0;newImage.style.opacity=0}
  const start=performance.now();
  function frame(now){const p=clamp((now-start)/duration);

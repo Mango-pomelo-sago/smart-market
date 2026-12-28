@@ -5,6 +5,13 @@ import { INCIDENT } from '../data/story';
 /* ---------------- 02 事件引入 ---------------- */
 
 
+const reports = [
+  ['暗访上篇', '澎湃新闻', '记者跟踪运猪车，追查病猪如何进入定点屠宰厂', '34673610'],
+  ['暗访下篇', '澎湃新闻', '追踪濒死病猪宰销产业链（下）', '34674144'],
+  ['事件进展', '澎湃号 · 媒体', '四部门约谈哈尔滨市政府主要负责人，要求严肃追责', '34740224'],
+  ['媒体评论', '人民日报', '病猪事件追责升级，更要查透责任链', '34758775'],
+];
+
 export const incidentScene = {
   id: 's02',
   chapter: 'intro',
@@ -34,11 +41,14 @@ export const incidentScene = {
         <p>不少消费者对日常购买的食品产生了担忧...........</p>
       </header>
       <div class="inc-proof__grid">
-        ${[1, 2, 3, 4]
-          .map(
-            (i) => `<figure><img src="/assets/img/prologue/closeup-${i}.webp" alt="" loading="lazy" decoding="async" /></figure>`
-          )
-          .join('')}
+        ${reports.map(([tag,source,title,id],i)=>{
+          const url = 'https://www.thepaper.cn/newsDetail_forward_'+id;
+          return `<figure><img src="/assets/img/prologue/closeup-${i+1}.webp" alt="" loading="lazy" decoding="async" />
+            <a class="case-report" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${source}，${title}（新窗口打开）">
+              <span>${tag} ↗</span>
+              <div><small>${source}</small><strong>${title}</strong><u>${url}</u></div>
+            </a></figure>`;
+        }).join('')}
       </div>
     </div>
   </div>
@@ -150,7 +160,7 @@ export const compareScene = {
       </div>
     </header>
     <div class="hx__stage">
-      <iframe class="hx__frame" src="/assets/s03-huanxin/index.html" title="菜场焕新：从旧日烟火到智慧日常" loading="lazy"></iframe>
+      <iframe class="hx__frame" src="/assets/s03-huanxin/index.html" title="菜场焕新：从旧日烟火到智慧日常" loading="eager"></iframe>
     </div>
   </div>
 </section>`,

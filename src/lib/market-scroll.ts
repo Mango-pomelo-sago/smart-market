@@ -45,11 +45,12 @@ export function assistMarketScroll(scroll:Lenis, navigating:()=>boolean) {
         const a=positions[i-1],b=positions[i];
         if(target<=a || target>=b || b-a>innerHeight*1.1)continue;
         const distance=direction>0?target-a:b-target;
-        if(distance<72 || b-a-distance<8)return;
-        scroll.scrollTo(direction>0?b:a,{duration:.55,lerp:0,easing:t=>1-(1-t)**3});
+        const nearIntro = i <= 3;
+        if(distance<(nearIntro ? 42 : 72) || b-a-distance<8)return;
+        scroll.scrollTo(direction>0?b:a,{duration:nearIntro ? .4 : .55,lerp:0,easing:t=>1-(1-t)**3});
         break;
       }
-    },105);
+    },y<positions[3] ? 65 : 105);
   }
   scroll.on('virtual-scroll',({deltaY,event})=>{
     if(event.type==='wheel'&&!event.ctrlKey)assist(deltaY);

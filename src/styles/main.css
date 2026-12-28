@@ -1790,10 +1790,10 @@ body.scroll-lock { overflow: hidden; }
 #s01 :is(.cover__title,.cover__kicker) { white-space:pre-wrap; }
 #s02 .inc-proof h2 { translate:17.82px 18.41px; scale:1.4; }
 #s02 .inc-proof p { translate:-2.07px 710.22px; }
-#s02 .inc-proof__grid figure:nth-child(1) img { translate:-33.28px -21.12px; scale:.99; }
-#s02 .inc-proof__grid figure:nth-child(2) img { translate:127.63px 4.19px; scale:1.13; }
-#s02 .inc-proof__grid figure:nth-child(3) img { translate:-119.52px 5.91px; scale:1.13; }
-#s02 .inc-proof__grid figure:nth-child(4) img { translate:.24px 62.5px; scale:1.2; }
+#s02 .inc-proof__grid figure:nth-child(1) { translate:-33.28px -21.12px; scale:.99; }
+#s02 .inc-proof__grid figure:nth-child(2) { translate:127.63px 4.19px; scale:1.13; }
+#s02 .inc-proof__grid figure:nth-child(3) { translate:-119.52px 5.91px; scale:1.13; }
+#s02 .inc-proof__grid figure:nth-child(4) { translate:.24px 62.5px; scale:1.2; }
 #s02 .table-art img:first-child { translate:-64.9px 172.43px; }
 #s02 .neighbors { translate:-1.98px 82.3px; }
 #s04 .act-cover__no { translate:56.22px -162.67px; scale:1.2; }
@@ -1806,3 +1806,14 @@ body.scroll-lock { overflow: hidden; }
 #s05 .market-heading .market-kicker, #s05 .market-caption :is(h3,p), #s06 .trace-result figcaption { white-space:pre-wrap; min-height:1lh; }
 #s06 .trace-findings > strong { translate:116.99px 374.58px; scale:1.53; }
 #s06 .trace-screen img { translate:-2.69px -1.44px; }
+
+.inc-proof__grid figure { position:relative; }
+.case-report { position:absolute; inset:4% 3%; color:#fff9e7; text-decoration:none; }
+.case-report > span { position:absolute; bottom:7px; right:8px; background:#142e25ed; padding:5px 12px; border:1px solid #fff5cf80; border-radius:20px; font:17px/1.4 var(--font-sans); }
+.case-report > div { position:absolute; inset:0; display:grid; align-content:center; gap:10px; background:#112c25ee; padding:12px 24px; opacity:0; transition:opacity .22s; }
+.case-report:is(:hover,:focus-visible) > div { opacity:1; }
+.case-report:focus-visible { outline:3px solid #ffdf88; }
+.case-report small { color:#ffdf88; font:17px/1.3 var(--font-sans); }
+.case-report strong { font:700 22px/1.4 var(--editorial); }
+.case-report u { font:15px/1.35 system-ui; overflow-wrap:anywhere; color:#cae6cd; text-underline-offset:3px; }
+.market-editing .case-report { pointer-events:none; }
