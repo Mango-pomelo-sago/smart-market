@@ -1,7 +1,9 @@
+/// <reference types="vite/client" />
 import './styles/main.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { assistMarketScroll } from './lib/market-scroll';
 import { coverScene } from './scenes/cover';
 import { incidentScene, compareScene } from './scenes/intro';
 import { ch1Cover, ch1Panorama, ch1Trace } from './scenes/ch1';
@@ -72,13 +74,43 @@ function boot() {
   /* ---------- 平滑滚动 + ScrollTrigger ---------- */
   const reduce = prefersReduced();
   let lenis: Lenis | null = null;
+  let navigating = false;
   if (!reduce) {
-    lenis = new Lenis({ duration: 0.9, smoothWheel: true, touchMultiplier: 1.4 });
+    lenis = new Lenis({ lerp: 0.28, smoothWheel: true, wheelMultiplier: 2.15, touchMultiplier: 1.4 });
     lenis.on('scroll', ScrollTrigger.update);
+    assistMarketScroll(lenis, () => navigating);
+    const voices = document.querySelector<HTMLElement>('.neighbors')!;
+    const paper = document.querySelector<HTMLElement>('.neighbor-end')!;
+    // Sticky voices no longer report their original top. Measure the following page.
+    let previous = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const limit = Math.round(y + paper.getBoundingClientRect().top - window.innerHeight);
+      if (!navigating && previous <= limit && y > limit &&
+          !voices.classList.contains('finished') && !document.body.classList.contains('market-editing')) {
+        voices.classList.add('playing');
+        lenis!.scrollTo(limit, {immediate:true, force:true});
+        previous = limit;
+        return;
+      }
+      previous = y;
+    }, {capture:true, passive:true});
+    window.addEventListener('wheel', event => {
+      if (event.deltaY <= 0 || event.ctrlKey || navigating || voices.classList.contains('finished') ||
+          document.body.classList.contains('market-editing')) return;
+      if (Math.abs(paper.getBoundingClientRect().top - window.innerHeight) < 1) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, {capture:true, passive:false});
+    lenis.on('virtual-scroll', () => { navigating = false; });
     gsap.ticker.add((time) => lenis!.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-  setScroller(lenis ? (y: number) => lenis!.scrollTo(y, { duration: 0.9 }) : null);
+  setScroller(lenis ? (y: number) => {
+    navigating = true;
+    lenis!.scrollTo(y, { duration: .9, onComplete: () => { navigating = false; } });
+  } : null);
   const scrollToSel = (sel: string) => {
     const el = (typeof sel === 'string' ? document.querySelector(sel) : sel) as HTMLElement | null;
     if (!el) return;
@@ -257,3 +289,5 @@ function boot() {
 }
 
 boot();
+
+if (import.meta.env.DEV) void import('./editor');

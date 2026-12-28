@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230">
+<defs><filter id="ink"><feTurbulence baseFrequency=".18" numOctaves="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="3"/></filter></defs>
+<g fill="#1b3228" filter="url(#ink)">
+<path d="M7 68Q63 44 101 6L117 10Q153 41 213 55L202 70 176 79Q142 64 109 30Q71 68 28 88Z"/>
+<path d="M102 69Q89 62 102 48Q98 58 110 63L109 70ZM119 69Q112 63 118 57L126 70Z"/>
+<path fill-rule="evenodd" d="M69 89Q76 72 125 73T179 86Q171 118 141 126L140 131 102 133 101 127Q76 116 69 89ZM78 88Q117 102 171 86Q143 70 78 88Z"/>
+<path d="M45 95L65 92 64 191 102 179 106 190 58 219 44 214Z M68 139Q117 147 170 130L177 144Q145 157 119 158L103 147 99 161 70 155Z M107 151Q136 181 205 196L187 216Q142 205 97 158Z M140 178L172 150 186 162 149 184Z"/>
+</g></svg>
