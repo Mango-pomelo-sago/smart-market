@@ -21,11 +21,10 @@ function source(which:number) {
       <div class="source-illustration">
         <img src="${photo}art/art-chive.webp" alt="一束韭菜"><span>V-0526</span>
       </div>
-      <div class="source-file"><h3>${tag}${stamp}</h3>
+      <div class="source-file"><h3>${tag}${which===0?'':stamp}</h3>
       ${info.map((v,i)=>i%2?'':`<div style="--i:${i/2}"><span>${v}</span><b>${info[i+1]}</b></div>`).join('')}</div>
     </div>
-    <div class="source-route">${['进货登记','抽样快检','上架销售'].map((v,i)=>`<span class="${i===which?'current':''}">${v}</span>`).join('<i></i>')}</div>
-    <p class="device-note">供货记录和检测记录通过批次号关联。两条数据线会一起亮起。</p>`;
+    <div class="source-route">${['进货登记','抽样快检','上架销售'].map((v,i)=>`<span class="${i===which?'current':''}">${v}</span>`).join('<i></i>')}</div>`;
 }
 
 const scaleCost = COST.scales.reduce((sum,r)=>sum+r.total,0)/10000;
@@ -136,7 +135,7 @@ function central(){
   ];
   return heading('分散的记录，怎样汇成一张图？','管理平台用批次号连接进货与快检，再按商品、时间汇总价格和销量。每一笔交易都能改变当天的统计结果。')+`
     <div class="data-machine">
-      <div><h3>设备传入的记录${stamp}</h3>
+      <div><h3>设备传入的记录</h3>
       ${inputs.map(([tag,v,out],i)=>`<div class="feed-row" style="--i:${i}"><b>${tag}</b>　${v}<small>↳　${out}</small></div>`).join('')}</div>
       <div class="feed-conduit" aria-hidden="true">→</div>
       <div class="feed-charts">${trend()}${ranking()}</div>
@@ -145,7 +144,7 @@ function central(){
 function screen(){
   return heading('走进菜场，先看今天的行情','入口大屏接收管理平台的汇总结果。买菜的人能看到价格变化，也能查到今天哪些商品做过检测。')+`
     <div class="public-display">
-      <header><b>高陵万有集市　/　今日公示</b>${stamp}</header>
+      <header><b>高陵万有集市　/　今日公示</b></header>
       <div class="screen-total"><span>交易额　¥ <b>${money(sales())}</b></span><span>交易笔数　<b>${618+Number(sample.traded)}</b></span><span>快检公示　<b>韭菜 · 合格</b></span></div>
       <div class="display-charts">${trend()}${ranking()}</div>
       <div class="display-message">${sample.traded?'最新入账　12:09　韭菜 0.750 kg　+ ¥'+money(kg*sample.paidPrice):'最新入账　12:08　青菜 0.500 kg　+ ¥1.80'}</div>

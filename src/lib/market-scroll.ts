@@ -17,7 +17,6 @@ export function assistMarketScroll(scroll:Lenis, navigating:()=>boolean) {
     const limit=Math.round(ticket.getBoundingClientRect().top+scrollY);
     if(previousY<=limit && scrollY>limit && pending()){
       cancel();
-      ticket.classList.add('printing');
       scroll.scrollTo(limit,{immediate:true,force:true});
       previousY=limit;
       return;
