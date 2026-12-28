@@ -10,10 +10,10 @@ export const coverScene = {
   </figure>
   <div class="photo-scrim"></div>
   <div class="cover__inner">
-    <p class="cover__kicker">上海智慧菜场十年 · 数据报道</p>
-    <h1 class="cover__title"><em>“<span>智</span>”</em>在菜场，<br /><em>“<span>惠</span>”</em>在何处？</h1>
+    <p class="cover__kicker">数看上海智慧菜场十年  数据新闻报道</p>
+    <h1 class="cover__title">“<em><span>智</span></em>”在菜场，<br />     “<em><span>惠</span></em>”在何处？</h1>
   </div>
-  <p class="cover__hint">向下滑动，从一块猪肉说起</p>
+  <p class="cover__hint">向下滑动，让我们从一块猪肉说起</p>
   <img class="cover__basket" src="/assets/img/prints/market-basket.webp" alt="" aria-hidden="true" decoding="async" />
 </section>`,
   init() {},

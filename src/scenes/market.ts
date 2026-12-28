@@ -41,7 +41,7 @@ export const ch1Panorama = {
     <div class="market-stage">
       <div class="market-inner">
         <header class="market-heading">
-          <div><div class="market-kicker">普陀区 · 高陵万有集市　/　流程示意</div>
+          <div><div class="market-kicker"></div>
           <h2>智慧菜场全景</h2></div>
           <div class="market-steps" aria-label="数据流动的三个环节">
             ${phases.map(({title},i)=>`<button data-phase="${i}"><b>${format(i)}</b>${title}</button>`).join('<span>→</span>')}
@@ -93,7 +93,7 @@ export const ch1Panorama = {
       active=i;
       tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)));
       const {lead,text,action}=phases[i];
-      $('.market-caption div',section).innerHTML=`<h3>${lead}</h3><p>${text}</p>`;
+      $('.market-caption div',section).innerHTML=i===0 ? '<h3></h3><p></p>' : `<h3>${lead}</h3><p>${text}</p>`;
       forward.textContent=action+'　→';
       light();
     }

@@ -30,8 +30,8 @@ export const incidentScene = {
   <div class="inc-proof">
     <div class="inc-proof__inner">
       <header>
-        <h2>不该流入市场的病猪肉，<br />却悄无声息地出现在普通百姓的餐桌上。</h2>
-        <p>不少消费者对日常购买的肉类食品产生了担忧。</p>
+        <h2>不该流入市场的病猪肉，<br />却悄无声息地出现在普通百姓的餐桌上</h2>
+        <p>不少消费者对日常购买的食品产生了担忧...........</p>
       </header>
       <div class="inc-proof__grid">
         ${[1, 2, 3, 4]
@@ -46,7 +46,7 @@ export const incidentScene = {
   <div class="voice-scene neighbors">
     <img class="neighbor-left" src="/assets/img/prologue/grandma.webp" alt="" loading="lazy" />
     <img class="neighbor-right" src="/assets/img/prologue/grandpa.webp" alt="" loading="lazy" />
-    <small>居民心声 · 情境模拟</small>
+    <small hidden>居民心声 · 情境模拟</small>
     <div class="conversation">
       <p>每天都要买肉，谁知道自己有没有买到过这种猪肉？</p>
       <p>看起来都是正常的肉，我们普通老百姓怎么分辨？</p>

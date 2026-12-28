@@ -42,7 +42,7 @@ export const ch1Trace = {
     <div class="trace-result">
       <figure>
         <div class="trace-screen"><img src="/assets/img/new/trace-pork.webp" alt="小组扫码得到的肋排溯源页，显示售卖店铺、生产商和屠宰场信息" loading="lazy"><i></i></div>
-        <figcaption>小组实地扫码截图 · 联系方式已打码</figcaption>
+        <figcaption></figcaption>
       </figure>
       <div class="trace-findings">
         <div class="market-kicker">商品溯源　/　肋排</div>
