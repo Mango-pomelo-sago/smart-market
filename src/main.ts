@@ -8,8 +8,7 @@ import { coverScene } from './scenes/cover';
 import { incidentScene, compareScene } from './scenes/intro';
 import { ch1Cover, ch1Panorama, ch1Trace } from './scenes/ch1';
 import { ch2Cover, ch2Timeline, ch2Map, ch2Markets } from './scenes/ch2';
-import { ch3Cover, ch3Screen, ch3Price, ch3Scale, ch3Receipt, ch3Supply } from './scenes/ch3';
-import { ch4Cover, ch4Interviews, ch4Reviews, ch4Danmaku } from './scenes/ch4';
+import { reportScenes, reportTarget } from './scenes/report';
 import { endingQuiz, endingAdvice, endingSources } from './scenes/ending';
 import { NOTES } from './data/notes';
 import { initModal, openModal } from './lib/modal';
@@ -31,16 +30,7 @@ const SCENES: any[] = [
   ch2Timeline,
   ch2Map,
   ch2Markets,
-  ch3Cover,
-  ch3Screen,
-  ch3Price,
-  ch3Scale,
-  ch3Receipt,
-  ch3Supply,
-  ch4Cover,
-  ch4Interviews,
-  ch4Reviews,
-  ch4Danmaku,
+  ...reportScenes,
   endingQuiz,
   endingAdvice,
   endingSources,
@@ -112,16 +102,16 @@ function boot() {
     lenis!.scrollTo(y, { duration: .9, onComplete: () => { navigating = false; } });
   } : null);
   const scrollToSel = (sel: string) => {
-    const el = (typeof sel === 'string' ? document.querySelector(sel) : sel) as HTMLElement | null;
+    const el = (typeof sel === 'string' ? (reportTarget(sel) || document.querySelector(sel)) : sel) as HTMLElement | null;
     if (!el) return;
-    scrollToY(el.getBoundingClientRect().top + window.scrollY, reduce);
+    scrollToY(el.getBoundingClientRect().top + window.scrollY - (el.getRootNode() === document ? 0 : 68), reduce);
   };
   document.addEventListener('click', (e) => {
     const a = (e.target as HTMLElement).closest('a[href^="#"], [data-goto]') as HTMLElement | null;
     if (!a) return;
     const sel = a.dataset.goto || a.getAttribute('href');
     if (!sel || sel === '#') return;
-    if (document.querySelector(sel)) {
+    if (reportTarget(sel) || document.querySelector(sel)) {
       e.preventDefault();
       scrollToSel(sel);
       const panel = $('#chapbarPanel') as HTMLElement | null;
@@ -158,6 +148,7 @@ function boot() {
     { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
   );
   sections.forEach((s) => io.observe(s));
+  reportScenes.forEach(s => io.observe(reportTarget("#" + s.id)!));
 
   // 顶部紧凑章节条
   chapbarPanel.innerHTML = CHAPTERS.map((c) => {
