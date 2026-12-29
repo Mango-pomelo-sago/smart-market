@@ -1,0 +1,54 @@
+#s14 .counter-story {
+  width:100vw;position:relative;left:50%;margin-left:-50vw;
+  height:calc(100svh - 66px);min-height:730px;isolation:isolate;
+  display:grid;grid-template-columns:56% 1fr;align-items:center;
+  overflow:hidden;background:#fbf4df url(/assets/report/3.webp) center/760px;color:#163f36;
+}
+.counter-art{position:relative;height:100%;isolation:isolate}
+.counter-art:before,.counter-art:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+.counter-art:before{background:url(/assets/report/water-market.webp) center/cover;filter:saturate(.86) blur(1.3px);opacity:.82}
+.counter-art:after{right:-1px;background:linear-gradient(90deg,transparent 60%,#fbf4e2aa 85%,#fbf4e2);mix-blend-mode:normal}
+.counter-art{mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.counter-wood{position:absolute;inset:58% -5% 0 0;background:linear-gradient(#87552940,transparent 14%,#ffdfaf40 65%,#79462c30),repeating-linear-gradient(177deg,#6f311c2b 0 1px,transparent 1.5px 7px),repeating-linear-gradient(#e1b176 0 30px,#a66a35 31px,#ffe4b9 33px,#eec38a 34px 68px);transform:perspective(470px) rotateX(45deg) scale(1.6);transform-origin:top;z-index:-1}
+.counter-shadow{position:absolute;width:65%;height:20%;bottom:15%;left:17%;background:radial-gradient(ellipse closest-side,#371b0ac9,#57361f6b 57%,transparent);transform:rotate(4deg);pointer-events:none}
+.counter-model{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-6px;display:grid;place-items:center}
+.counter-model:active{cursor:grabbing}
+.counter-model img{width:55%;pointer-events:none}
+.counter-model canvas{width:100%;height:100%;position:absolute;inset:0;display:block}
+.counter-dial{position:absolute;bottom:5%;left:49%;transform:translateX(-50%);border-radius:36px;padding:8px 10px 8px 24px;background:#132f29ec;color:#fffbeb;display:flex;gap:16px;align-items:center;white-space:nowrap;font-size:17px}
+.counter-dial button{color:#ffda85;background:none;border:none;border-left:1px solid #fff5;border-radius:0;padding:1px 15px}
+.counter-copy{width:calc(100% - 152px);max-width:548px;padding-left:2%;margin-top:-6px}
+.counter-kicker{font-size:16px;letter-spacing:.16em;color:#9d432a;font-weight:600;display:flex;align-items:center;gap:18px}
+.counter-kicker:after{content:'';height:1px;background:#bba883;flex:1}
+.counter-copy h2{font:clamp(52px,4.15vw,72px)/1.19 MarketBrush,KaiTi,serif;margin:25px 0 23px;letter-spacing:.015em}
+.counter-copy p{font:21px/1.9 "NotoSerifSC",serif;text-wrap:pretty}
+.counter-copy p b,.counter-key span:first-child{color:#b14d2d}
+.counter-tally{display:grid;grid-template-columns:repeat(20,1fr);gap:10px 6px;margin:29px 0 14px}
+.counter-tally i{height:20px;position:relative;color:#38705a}
+.counter-tally i:before{content:'';display:block;height:13px;background:currentColor;border-radius:2px;box-shadow:inset 0 0 0 1px #0001}
+.counter-tally i:after{content:'';display:block;width:62%;height:6px;background:currentColor;clip-path:polygon(35% 0,65% 0,65% 65%,100% 65%,100% 100%,0 100%,0 65%,35% 65%);margin:auto}
+.counter-tally i.edge{color:#bc502d;transform:skewY(-10deg) scaleX(.55)}
+.counter-key{display:flex;gap:36px;font-size:16px;align-items:center;border-bottom:1px solid #36574540;padding-bottom:17px}
+.counter-key b{font:600 24px Georgia}
+.counter-key span:before{content:'';display:inline-block;width:10px;height:10px;background:currentColor;margin-right:8px}
+.counter-choices{display:flex;gap:12px;margin:24px 0 13px}
+.counter-choices button{padding:7px 22px;font-size:17px;border-color:#31584870;line-height:1.5}
+.counter-choices button[aria-pressed=true]{color:#fff5dd;background:#1d4a3d}
+.counter-caption{font-size:18px;min-height:44px}
+.counter-copy small{font-size:14px;color:#6b725f}
+#s14 .counter-records{margin:18px auto 0;padding:0 0 15px;border-bottom:1px dashed #30513e44}
+#s14 .counter-records summary{font-size:16px}
+#s14 .counter-records .scene{padding:20px 0}
+@media(prefers-reduced-motion:no-preference){
+ .counter-story.entered .counter-tally i{animation:stand-up .46s calc(var(--i)*24ms) backwards}
+ @keyframes stand-up{from{opacity:0;translate:0 11px}}
+}
+.counter-tags{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .18s}
+.counter-tags[hidden]{display:none}
+.counter-story.parallax .counter-art:before{
+  inset:-10%;animation:counter-drift linear both;
+  animation-timeline:view();animation-range:entry 0% exit 100%;
+}
+@keyframes counter-drift{from{transform:translateY(-7%)}to{transform:translateY(7%)}}
+.counter-story.parallax .counter-copy{animation:counter-enter linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+@keyframes counter-enter{from{opacity:.12;transform:translateY(50px)}to{opacity:1;transform:none}}

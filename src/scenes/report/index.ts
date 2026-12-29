@@ -1,3 +1,4 @@
+import { installCounter } from './counter.js';
 import watercolor from './watercolor.css?raw';
 import pages from './pages.html?raw';
 import layout from './layout.css?raw';
@@ -17,6 +18,7 @@ function mount() {
   report.innerHTML = `<style>:host{display:block;isolation:isolate} .paper{letter-spacing:normal;text-align:start}${layout}
 ${watercolor}</style><div class="paper">${pages}</div>`;
   initReport(report);
+  installCounter(report);
   report.querySelector('.end')!.id = 's20';
   reportScenes.forEach(({id,chapter}) => {
     const target = reportTarget('#' + id)!;
