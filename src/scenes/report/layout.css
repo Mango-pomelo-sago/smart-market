@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
-.paper{margin:0;background:#f7f1df url(/assets/report/3.webp) center/760px;color:#293b2d;font:17px/1.85 "Microsoft YaHei",sans-serif;--red:#ae452d;--line:#34482e44;--green:#396048}
+.paper{margin:0;background:#f7f1df url(/assets/report/3.webp) center/760px;color:#293b2d;font:17px/1.85 "SourceHanSansCN","Noto Sans CJK SC",sans-serif;--red:#ae452d;--line:#34482e44;--green:#396048}
 nav{position:sticky;top:0;z-index:5;background:#faf5e7f7;border-bottom:1px solid var(--line)}
 nav div,section,header,footer{width:min(1080px,90%);margin:auto}
 nav div,.flex,.tabs{display:flex;align-items:center;gap:14px}
@@ -157,7 +157,7 @@ section{padding:36px 0}
 }
 
 .fruit svg{overflow:visible}
-.fruit text{font-family:"Microsoft YaHei",sans-serif}
+.fruit text{font-family:"SourceHanSansCN","Noto Sans CJK SC",sans-serif}
 #garden{scroll-margin-top:76px}
 
 .paper{--green:#395e46;--red:#a7452e;color:#283e30}

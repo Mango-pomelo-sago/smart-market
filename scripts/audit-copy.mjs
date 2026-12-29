@@ -1,7 +1,7 @@
 // 文案审计：把页面上的每行可见文字与脚本正文、核查台账逐条比对
-import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
+import { launch, storyFrame } from './lib/browser.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const norm = (s) =>
@@ -19,11 +19,12 @@ const wl = fs.existsSync(wlPath) ? fs.readFileSync(wlPath, 'utf8').split('\n').m
 const uiPath = path.join(root, 'content/ui-whitelist.txt');
 const ui = fs.existsSync(uiPath) ? fs.readFileSync(uiPath, 'utf8').split('\n').map(norm).filter(Boolean) : [];
 
-const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--no-sandbox'] });
+const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 await page.goto(process.env.URL || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
 await page.waitForTimeout(900);
-const data = await page.evaluate(() => {
+const frame = await storyFrame(page, { wait: 0 });
+const data = await frame.evaluate(() => {
   const out = {};
   for (const s of document.querySelectorAll('section[data-screen]')) {
     const lines = s.innerText.split('\n').map((x) => x.trim()).filter((x) => x.length >= 6);

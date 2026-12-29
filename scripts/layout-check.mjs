@@ -1,11 +1,11 @@
 // 版式检查：标题断句点、段落孤字、文字压图、文字溢出
-import { chromium } from 'playwright-core';
+import { launch, storyFrame } from './lib/browser.mjs';
 
 const URL = process.env.URL || 'http://127.0.0.1:4173/';
 const VIEWPORTS = [[1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080], [390, 844]];
 const PUNCT = '，。：；？！、”’》」';
 
-const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--no-sandbox'] });
+const browser = await launch();
 let fails = 0;
 
 for (const [w, h] of VIEWPORTS) {
@@ -13,7 +13,8 @@ for (const [w, h] of VIEWPORTS) {
   const page = await ctx.newPage();
   await page.goto(URL, { waitUntil: 'networkidle' });
   await page.waitForTimeout(700);
-  const res = await page.evaluate(({ punct, desktop }) => {
+  const frame = await storyFrame(page, { wait: 0 });
+  const res = await frame.evaluate(({ punct, desktop }) => {
     const out = { breaks: [], orphans: [], overlaps: [], overflows: [], overlapCTRL: [], microcopy: [] };
     const isVisible = (el) => {
       const cs = getComputedStyle(el);

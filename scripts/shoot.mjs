@@ -1,7 +1,7 @@
 // 截图与尺寸检查：node scripts/shoot.mjs [viewports] [--all]
-import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
+import { launch, storyFrame } from './lib/browser.mjs';
 
 const URL = process.env.URL || 'http://127.0.0.1:4173/';
 const outDir = path.resolve(import.meta.dirname, '../verify/screens');
@@ -32,11 +32,7 @@ const filter = args.filter((a) => a.includes('x'));
 const shootAll = args.includes('--all');
 const onlyIds = args.filter((a) => a.startsWith('s')).map((s) => s.toLowerCase());
 
-const browser = await chromium.launch({
-  executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  headless: true,
-  args: ['--no-sandbox', '--disable-gpu', '--font-render-hinting=none'],
-});
+const browser = await launch({ args: ['--no-sandbox', '--disable-gpu', '--font-render-hinting=none'] });
 
 const results = [];
 for (const vp of VIEWPORTS) {
@@ -48,7 +44,8 @@ for (const vp of VIEWPORTS) {
   page.on('pageerror', (e) => errors.push('PAGEERROR ' + e.message));
   await page.goto(URL, { waitUntil: 'networkidle' });
   await page.waitForTimeout(900);
-  const layout = await page.evaluate(() => ({
+  const frame = await storyFrame(page, { wait: 0 });
+  const layout = await frame.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
     clientWidth: document.documentElement.clientWidth,
     scrollHeight: document.documentElement.scrollHeight,
@@ -63,15 +60,15 @@ for (const vp of VIEWPORTS) {
 
   for (const sec of layout.sections) {
     if (onlyIds.length && !onlyIds.includes(sec.id)) continue;
-    const single = page.locator('#' + sec.id);
-    const steps = await page.evaluate((id) => {
+    const single = frame.locator('#' + sec.id);
+    const steps = await frame.evaluate((id) => {
       const s = document.getElementById(id);
       if (!s) return 1;
       const st = Number(s.dataset.steps || 1);
       return s.classList.contains('is-static') ? 1 : st;
     }, sec.id);
     for (let step = 0; step < steps; step++) {
-      await page.evaluate(({ id, step, steps: n }) => {
+      await frame.evaluate(({ id, step, steps: n }) => {
         const s = document.getElementById(id);
         if (!s) return;
         const range = s.offsetHeight - window.innerHeight;
@@ -81,11 +78,11 @@ for (const vp of VIEWPORTS) {
       await page.waitForTimeout(step === 0 ? 650 : 900);
       const suffix = steps > 1 ? `-${step + 1}` : '';
       if (shootAll || vp.name === '1440x900' || onlyIds.length) {
-        await page.screenshot({ path: path.join(dir, `${sec.id}${suffix}.png`), fullPage: false });
+        await frame.locator('body').screenshot({ path: path.join(dir, `${sec.id}${suffix}.png`) });
       }
       // 记录主内容是否溢出视口（非 pin 场景，桌面端）
       if (!sec.pin && vp.width >= 1024) {
-        const over = await page.evaluate((id) => {
+        const over = await frame.evaluate((id) => {
           const s = document.getElementById(id);
           const r = s.getBoundingClientRect();
           const inner = s.querySelector('.spread__inner');
@@ -98,9 +95,9 @@ for (const vp of VIEWPORTS) {
     }
   }
   if (vp.name === '1440x900' || vp.name === '390x844') {
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await frame.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(400);
-    await page.screenshot({ path: path.join(dir, '_cover.png') });
+    await frame.locator('body').screenshot({ path: path.join(dir, '_cover.png') });
   }
   await ctx.close();
 }
