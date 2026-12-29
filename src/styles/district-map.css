@@ -54,3 +54,24 @@
 .atlas-map.zoomed .atlas-dot text { font-size:5px; }
 .atlas-dot circle { filter:drop-shadow(0 2px 2px #7f34152a); }
 .atlas-dot.over circle,.atlas-dot.chosen circle { stroke:#903621; }
+
+/* 版图：以截至所选年份的累计入选家数为每个区填色。圆点仅保留给原脚本计算标签位置。 */
+#s09 .atlas-map path{transition:fill .5s ease,stroke .15s ease}
+#s09 .atlas-map path.chosen,#s09 .atlas-map path.over{
+  stroke:#214f42;stroke-width:3.4;filter:drop-shadow(0 2px 3px #1b403b44)
+}
+#s09 .atlas-dot{pointer-events:none}
+#s09 .atlas-dot circle{display:none}
+#s09 .atlas-key{display:block;bottom:10px;right:0;padding:8px 10px;
+  background:#faf7eddd;border-radius:7px;font:14px/1.4 var(--font-sans);color:#24493f}
+#s09 .atlas-key-scale{display:flex;gap:8px;align-items:center;margin-top:4px}
+#s09 .atlas-key-scale span{display:flex;align-items:center;gap:3px;white-space:nowrap;font-size:12px}
+#s09 .atlas-key-scale i{width:13px;height:12px;border-radius:2px;margin:0;
+  border:1px solid #805d4a44;display:inline-block}
+#s09 .atlas-key-scale span:nth-child(1) i{background:#d6ded6}
+#s09 .atlas-key-scale span:nth-child(2) i{background:#f4d9cb}
+#s09 .atlas-key-scale span:nth-child(3) i{background:#e9b19d}
+#s09 .atlas-key-scale span:nth-child(4) i{background:#d77e65}
+#s09 .atlas-key-scale span:nth-child(5) i{background:#b85236}
+#s09 .atlas-key-scale span:nth-child(6) i{background:#87392e}
+#s09 .atlas-map.zoomed .atlas-key{display:none}

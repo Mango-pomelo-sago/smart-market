@@ -46,7 +46,7 @@ export const ch2Map={
     </svg>
     <div class="atlas-tip" hidden></div>
     <button class="atlas-zoom">＋ 放大中心城区</button>
-    <div class="atlas-key"><i></i><i></i><i></i>累计入选家数</div>
+    <div class="atlas-key" aria-label="累计入选家数，颜色越深数量越多"><span>累计入选家数</span><div class="atlas-key-scale"><span><i></i>0</span><span><i></i>1–4</span><span><i></i>5–9</span><span><i></i>10–19</span><span><i></i>20–39</span><span><i></i>40+</span></div></div>
   </div>
   <div class="atlas-controls">
     <button class="atlas-play" aria-label="按年播放">▶</button>
@@ -60,6 +60,7 @@ export const ch2Map={
   const all=(s:string)=>Array.from(el.querySelectorAll<HTMLElement>(s));
   const map=get('.atlas-map'),svg=map.querySelector('svg')!,tip=get('.atlas-tip');
   const play=get('.atlas-play'),list=get('.atlas-detail ol');
+  const paths=all('.atlas-map path[data-zone]');
   const dots=all('.atlas-dot'),buttons=all('.atlas-index button'),targets=all('[data-zone]');
   let year:number=last,selected=-1,hover=-1,timer=0,zoom=false,timeMode=false;
   const count=(i:number)=>zones[i].rows.filter(m=>m.year<=year).length;
@@ -87,6 +88,8 @@ export const ch2Map={
     zones.forEach(({name},i)=>{
       const n=count(i);
       buttons[i].querySelector('b')!.textContent=String(n);
+      paths[i].style.fill = n === 0 ? '#d6ded6' : n < 5 ? '#f4d9cb' : n < 10 ? '#e9b19d'
+        : n < 20 ? '#d77e65' : n < 40 ? '#b85236' : '#87392e';
       const radius=Math.sqrt(n)*2.6;
       dots[i].querySelector('circle')!.setAttribute('r',String(radius));
       const label=dots[i].querySelector('text')!;
