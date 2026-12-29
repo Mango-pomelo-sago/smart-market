@@ -56,7 +56,9 @@ for (const f of srcFiles) for (const c of fs.readFileSync(f, 'utf8')) srcChars.a
 
 const clean = (set) => {
   const out = new Set();
+  const fallbackOnly = new Set(['↻']); // 刷新图标由系统字体回退，正文字体不含此符号
   for (const c of set) {
+    if (fallbackOnly.has(c)) continue;
     const cp = c.codePointAt(0);
     if (cp < 0x20 || (cp >= 0x7f && cp < 0xa0)) continue; // 控制字符
     if (cp >= 0xfe00 && cp <= 0xfe0f) continue; // variation selector

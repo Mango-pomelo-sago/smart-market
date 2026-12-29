@@ -25,10 +25,15 @@ await page.goto(process.env.URL || 'http://127.0.0.1:4173/', { waitUntil: 'netwo
 await page.waitForTimeout(900);
 const data = await page.evaluate(() => {
   const out = {};
-  for (const s of document.querySelectorAll('section[data-screen]')) {
-    const lines = s.innerText.split('\n').map((x) => x.trim()).filter((x) => x.length >= 6);
-    out[s.id] = Array.from(new Set(lines));
-  }
+  const collect = (root, sel) => {
+    for (const s of root.querySelectorAll(sel)) {
+      const lines = s.innerText.split('\n').map((x) => x.trim()).filter((x) => x.length >= 6);
+      out[s.id] = Array.from(new Set(lines));
+    }
+  };
+  collect(document, 'section[data-screen]');
+  const report = document.getElementById('market-report')?.shadowRoot;
+  if (report) collect(report, 'section[id]');
   return out;
 });
 await browser.close();

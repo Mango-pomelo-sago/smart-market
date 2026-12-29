@@ -1,6 +1,6 @@
 // Keep viewport units, media queries and scroll animations in one desktop coordinate system.
 const url = new URL(location.href);
-if (window !== window.parent && url.searchParams.has('desktop-frame')) {
+if (url.searchParams.has('flat') || (window !== window.parent && url.searchParams.has('desktop-frame'))) {
   void import('./main');
 } else {
   const width = 1600, height = 900;
