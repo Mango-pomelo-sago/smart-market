@@ -1,5 +1,5 @@
-import { chromium } from 'playwright-core';
-const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--no-sandbox'] });
+import { launch, storyFrame } from './lib/browser.mjs';
+const b = await launch();
 // 1) reduced motion
 {
   const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
@@ -8,7 +8,8 @@ const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrom
   page.on('pageerror', (e) => errs.push(e.message));
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(700);
-  const info = await page.evaluate(() => ({
+  const frame = await storyFrame(page, { wait: 0 });
+  const info = await frame.evaluate(() => ({
     staticPins: document.querySelectorAll('.spread--pin.is-static').length,
     totalPins: document.querySelectorAll('.spread--pin').length,
     overX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -25,7 +26,8 @@ const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrom
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(700);
-  const res = await page.evaluate(() => {
+  const frame = await storyFrame(page, { wait: 0 });
+  const res = await frame.evaluate(() => {
     const bad = [];
     for (const s of document.querySelectorAll('section[data-screen]')) {
       const r = s.getBoundingClientRect();
@@ -43,7 +45,7 @@ const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrom
     return { overX: document.documentElement.scrollWidth > document.documentElement.clientWidth, sw: document.documentElement.scrollWidth, bad: bad.slice(0, 15) };
   });
   console.log('360:', JSON.stringify(res));
-  await page.screenshot({ path: 'verify/screens/360x740/_cover.png' });
+  await frame.locator('body').screenshot({ path: 'verify/screens/360x740/_cover.png' });
   await ctx.close();
 }
 // 3) keyboard: tab to first interactive, arrow keys on slider in quiz
@@ -52,14 +54,15 @@ const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrom
   const page = await ctx.newPage();
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(500);
-  await page.evaluate(() => document.querySelector('#qz3').scrollIntoView({ block: 'center' }));
+  const frame = await storyFrame(page, { wait: 0 });
+  await frame.evaluate(() => document.querySelector('#qz3').scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(500);
-  await page.focus('#qz3');
-  const before = await page.inputValue('#qz3');
+  await frame.focus('#qz3');
+  const before = await frame.inputValue('#qz3');
   await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
-  const after = await page.inputValue('#qz3');
+  const after = await frame.inputValue('#qz3');
   await page.keyboard.press('Tab');
-  const focus = await page.evaluate(() => document.activeElement?.id || document.activeElement?.className);
+  const focus = await frame.evaluate(() => document.activeElement?.id || document.activeElement?.className);
   console.log('keyboard slider:', before, '->', after, 'next focus:', focus);
   await ctx.close();
 }
