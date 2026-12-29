@@ -1,3 +1,4 @@
+import { initWatercolor } from './watercolor.js';
 import { SCREEN_STOP, SCALE_ORIENTATION, RECEIPT_OBS, USE_LADDER, INTERVIEW_COUNTS, INTERVIEW_TOTAL, fmt } from '../../data/observations';
 import { FOOD_SAFETY_2026Q3 } from '../../data/food-safety';
 export function initReport(root) {
@@ -158,7 +159,8 @@ $('#s16 details').before(make('ladder-wrap','<h3>四家走访 · 使用率折损
 const ivtotal=make('iv-total','<span>三家合计（四家走访中的 3 家）：'+INTERVIEW_TOTAL.people+' 位受访者 · '+INTERVIEW_TOTAL.mentions+' 次提及（菜品 '+INTERVIEW_TOTAL.items.菜品+' / 环境 '+INTERVIEW_TOTAL.items.环境+' / 其他 '+INTERVIEW_TOTAL.items.其他+'）</span>')
 $('#farms').after(ivtotal)
 }
-const partsToShow=all('header>*,.scene>*,.pair>*,#farms>div,.cloudgrid>*,iframe').filter(x=>!x.matches('.pair,#farms,.cloudgrid,#tip,.sidecol'))
+initWatercolor(root, { $, all, line, box, tabs, tomato, textAt })
+const partsToShow=all('header:not(.film)>*,.scene>*,.pair>*,#farms>div,.cloudgrid>*,iframe').filter(x=>!x.matches('.pair,#farms,.cloudgrid,#tip,.sidecol'))
 const io=new IntersectionObserver(items=>items.forEach(({target:t,isIntersecting:on})=>{if(on){t.classList.add('read');io.unobserve(t)}}),{rootMargin:'0px 0px -9% 0px'})
 partsToShow.forEach((t,i)=>{t.classList.add('reveal');t.style.setProperty('--lag',Math.min(3,[...t.parentElement.children].indexOf(t))*85+'ms');io.observe(t)})
 let progress=document.createElement('div');progress.className='progress';$('nav').append(progress)

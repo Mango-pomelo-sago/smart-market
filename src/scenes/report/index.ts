@@ -1,3 +1,4 @@
+import watercolor from './watercolor.css?raw';
 import pages from './pages.html?raw';
 import layout from './layout.css?raw';
 import { initReport } from './interactions.js';
@@ -13,7 +14,8 @@ const titles = ['智慧菜场存在哪些问题？','电子大屏','电子价目
 
 function mount() {
   report = document.getElementById('market-report')!.attachShadow({mode:'open'});
-  report.innerHTML = `<style>:host{display:block;isolation:isolate} .paper{letter-spacing:normal;text-align:start}${layout}</style><div class="paper">${pages}</div>`;
+  report.innerHTML = `<style>:host{display:block;isolation:isolate} .paper{letter-spacing:normal;text-align:start}${layout}
+${watercolor}</style><div class="paper">${pages}</div>`;
   initReport(report);
   report.querySelector('.end')!.id = 's20';
   reportScenes.forEach(({id,chapter}) => {
